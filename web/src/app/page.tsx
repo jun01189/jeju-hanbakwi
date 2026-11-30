@@ -11,6 +11,7 @@ export default function HomePage() {
       <section className="space-y-4 pt-2">
         <h1 className="text-3xl font-extrabold md:text-4xl">{BRAND.greeting}</h1>
         <p className="text-muted">{BRAND.description}</p>
+        <p className="text-sm text-muted">만든 사람: {BRAND.author}</p>
         <SearchBar />
       </section>
 

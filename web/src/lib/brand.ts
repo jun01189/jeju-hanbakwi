@@ -5,4 +5,6 @@ export const BRAND = {
   description:
     "취향에 맞는 제주 관광지를 찾아볼 수 있어요.",
   greeting: "어디로 한 바퀴 돌까요?",
+  // 메인 화면에 보이는 만든 사람 이름
+  author: "이상용",
 };
