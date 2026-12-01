@@ -1,0 +1,269 @@
+{
+  "langs": [
+    {"code": "en", "label": "English"},
+    {"code": "zh-TW", "label": "繁體中文"},
+    {"code": "zh", "label": "简体中文"},
+    {"code": "ja", "label": "日本語"}
+  ],
+  "themes": {
+    "바다": {"en": "Sea", "ja": "海", "zh": "大海", "zh-TW": "大海"},
+    "오름": {"en": "Volcanic cones", "ja": "火山の丘", "zh": "火山丘", "zh-TW": "火山丘"},
+    "숲": {"en": "Forest", "ja": "森", "zh": "森林", "zh-TW": "森林"},
+    "시장": {"en": "Markets", "ja": "市場", "zh": "市场", "zh-TW": "市場"},
+    "역사": {"en": "Heritage", "ja": "歴史", "zh": "历史", "zh-TW": "歷史"},
+    "카페": {"en": "Tea & cafés", "ja": "お茶とカフェ", "zh": "茶与咖啡", "zh-TW": "茶與咖啡"}
+  },
+  "picks": [
+    {"title": "성산일출봉", "theme": "오름", "seogwipo": true,
+     "name": {"en": "Seongsan Ilchulbong (Sunrise Peak)", "ja": "城山日出峰", "zh": "城山日出峰", "zh-TW": "城山日出峰"},
+     "blurb": {"en": "A crater that rose out of the sea. Thirty minutes of stairs, then the whole east coast below you.",
+               "ja": "海から突き出た噴火口。階段を30分のぼると、東海岸が一望できます。",
+               "zh": "从海中隆起的火山口。爬30分钟台阶，东海岸尽收眼底。",
+               "zh-TW": "從海中隆起的火山口。爬30分鐘階梯，東海岸盡收眼底。"}},
+    {"title": "새별오름", "theme": "오름", "seogwipo": false,
+     "name": {"en": "Saebyeol Oreum", "ja": "セビョルオルム", "zh": "晓星岳", "zh-TW": "曉星岳"},
+     "blurb": {"en": "A grassy volcanic cone that turns silver with pampas grass in autumn.",
+               "ja": "秋にはススキで銀色に染まる、草におおわれた火山の丘。",
+               "zh": "长满青草的火山丘，秋天被芒草染成一片银色。",
+               "zh-TW": "長滿青草的火山丘，秋天被芒草染成一片銀色。"}},
+    {"title": "협재해수욕장", "theme": "바다", "seogwipo": false,
+     "name": {"en": "Hyeopjae Beach", "ja": "挟才海水浴場", "zh": "挟才海水浴场", "zh-TW": "挾才海水浴場"},
+     "blurb": {"en": "Shallow emerald water and white sand, with Biyangdo island right in front.",
+               "ja": "遠浅のエメラルド色の海と白い砂浜。目の前に飛揚島が浮かびます。",
+               "zh": "浅浅的翡翠色海水和白沙滩，飞扬岛就在眼前。",
+               "zh-TW": "淺淺的翡翠色海水和白沙灘，飛揚島就在眼前。"}},
+    {"title": "우도", "theme": "바다", "seogwipo": false,
+     "name": {"en": "Udo Island", "ja": "牛島", "zh": "牛岛", "zh-TW": "牛島"},
+     "blurb": {"en": "A small island fifteen minutes by ferry. Circle it by bike and stop for peanut ice cream.",
+               "ja": "フェリーで15分の小さな島。自転車で一周して、ピーナッツアイスをどうぞ。",
+               "zh": "乘渡轮15分钟就到的小岛。骑车环岛一圈，再来一份花生冰淇淋。",
+               "zh-TW": "搭渡輪15分鐘就到的小島。騎車環島一圈，再來一份花生冰淇淋。"}},
+    {"title": "용머리해안", "theme": "바다", "seogwipo": true,
+     "name": {"en": "Yongmeori Coast", "ja": "龍頭海岸", "zh": "龙头海岸", "zh-TW": "龍頭海岸"},
+     "blurb": {"en": "Layered sandstone cliffs you walk along at sea level. Open only when the tide and waves allow.",
+               "ja": "地層が重なる崖の下を、波打ちぎわに沿って歩きます。潮と波しだいで入場できない日があります。",
+               "zh": "沿着层层叠叠的砂岩崖壁在海边行走。只有潮水和海浪允许时才开放。",
+               "zh-TW": "沿著層層疊疊的砂岩崖壁在海邊行走。只有潮水和海浪允許時才開放。"}},
+    {"title": "사려니숲길", "theme": "숲", "seogwipo": false,
+     "name": {"en": "Saryeoni Forest Path", "ja": "サリョニの森の道", "zh": "思连伊林荫道", "zh-TW": "思連伊林蔭道"},
+     "blurb": {"en": "A flat red-earth trail under tall cedars. Quiet even in high season.",
+               "ja": "背の高い杉の下を行く、平らな赤土の道。混む季節でも静かです。",
+               "zh": "高大柳杉下平坦的红土小路，旺季也很安静。",
+               "zh-TW": "高大柳杉下平坦的紅土小路，旺季也很安靜。"}},
+    {"title": "천지연폭포", "theme": "숲", "seogwipo": true,
+     "name": {"en": "Cheonjiyeon Waterfall", "ja": "天地淵の滝", "zh": "天地渊瀑布", "zh-TW": "天地淵瀑布"},
+     "blurb": {"en": "A short walk through subtropical forest to a waterfall that is lit up at night.",
+               "ja": "亜熱帯の森を少し歩くと現れる滝。夜はライトアップされます。",
+               "zh": "穿过亚热带树林走一小段就到的瀑布，夜晚有灯光。",
+               "zh-TW": "穿過亞熱帶樹林走一小段就到的瀑布，夜晚有燈光。"}},
+    {"title": "동문재래시장", "theme": "시장", "seogwipo": false,
+     "name": {"en": "Dongmun Traditional Market", "ja": "東門在来市場", "zh": "东门传统市场", "zh-TW": "東門傳統市場"},
+     "blurb": {"en": "Jeju City's oldest market. Tangerines by day, a street-food night market after dark.",
+               "ja": "済州市でいちばん古い市場。昼はみかん、夜は屋台の夜市。",
+               "zh": "济州市最老的市场。白天买橘子，晚上逛小吃夜市。",
+               "zh-TW": "濟州市最老的市場。白天買橘子，晚上逛小吃夜市。"}},
+    {"title": "성읍민속마을", "theme": "역사", "seogwipo": true,
+     "name": {"en": "Seongeup Folk Village", "ja": "城邑民俗村", "zh": "城邑民俗村", "zh-TW": "城邑民俗村"},
+     "blurb": {"en": "Thatched houses and black stone walls where people still live.",
+               "ja": "今も人が暮らす、かやぶき屋根と黒い石垣の村。",
+               "zh": "至今仍有人居住的茅草屋和黑石墙村落。",
+               "zh-TW": "至今仍有人居住的茅草屋和黑石牆村落。"}},
+    {"title": "오설록 티뮤지엄", "theme": "카페", "seogwipo": true,
+     "name": {"en": "Osulloc Tea Museum", "ja": "オソルロク ティーミュージアム", "zh": "雪绿茶博物馆", "zh-TW": "雪綠茶博物館"},
+     "blurb": {"en": "Green tea fields to the horizon, and a café that serves the tea grown in them.",
+               "ja": "見わたすかぎりの茶畑と、その茶葉を味わえるカフェ。",
+               "zh": "一望无际的绿茶田，还有用这里的茶叶做饮品的咖啡馆。",
+               "zh-TW": "一望無際的綠茶田，還有用這裡的茶葉做飲品的咖啡館。"}}
+  ],
+  "menu": [
+    {"korean": "몸국", "roman": "Momguk", "wrong": "Body Soup",
+     "name": {"en": "Gulfweed and pork soup", "ja": "ホンダワラと豚だしのスープ", "zh": "马尾藻猪肉汤", "zh-TW": "馬尾藻豬肉湯"},
+     "what": {"en": "\"Mom\" is the Jeju word for gulfweed, a seaweed. It does not mean \"body\". The seaweed is simmered in pork broth.",
+              "ja": "「モム」は済州の言葉で、海藻のホンダワラのこと。「体」ではありません。豚のだしで煮込んだスープです。",
+              "zh": "“몸”是济州话里的马尾藻（一种海藻），不是“身体”。把它放进猪肉高汤里熬煮。",
+              "zh-TW": "「몸」是濟州話的馬尾藻（一種海藻），不是「身體」。把它放進豬肉高湯裡熬煮。"}},
+    {"korean": "깅이죽", "roman": "Gingijuk", "wrong": "Gingyi porridge",
+     "name": {"en": "Small-crab porridge", "ja": "小ガニのおかゆ", "zh": "小螃蟹粥", "zh-TW": "小螃蟹粥"},
+     "what": {"en": "\"Gingi\" is the Jeju word for a small shore crab. The crabs are ground and cooked into rice porridge.",
+              "ja": "「キンイ」は済州の言葉で、磯にいる小さなカニのこと。すりつぶしてお米と煮たおかゆです。",
+              "zh": "“깅이”是济州话里的小螃蟹。把螃蟹磨碎，和米一起熬成粥。",
+              "zh-TW": "「깅이」是濟州話的小螃蟹。把螃蟹磨碎，和米一起熬成粥。"}},
+    {"korean": "기름떡", "roman": "Gireumtteok", "wrong": "Oil rice cake",
+     "name": {"en": "Pan-fried sweet rice cake", "ja": "油で焼いた甘いもち", "zh": "油煎糯米糕", "zh-TW": "油煎糯米糕"},
+     "what": {"en": "Glutinous rice dough fried in oil and dusted with sugar. A sweet snack, not an oily one.",
+              "ja": "もち米の生地を油で焼き、砂糖をまぶしたおやつです。",
+              "zh": "把糯米面团用油煎熟，再撒上砂糖的小点心。",
+              "zh-TW": "把糯米糰用油煎熟，再撒上砂糖的小點心。"}},
+    {"korean": "놈삐뼈국", "roman": "Nomppi-ppyeoguk", "wrong": "Nomppi Bone Soup",
+     "name": {"en": "Pork bone and radish soup", "ja": "豚骨と大根のスープ", "zh": "猪骨萝卜汤", "zh-TW": "豬骨蘿蔔湯"},
+     "what": {"en": "\"Nomppi\" is the Jeju word for radish. Pork bones and radish are simmered together.",
+              "ja": "「ノムピ」は済州の言葉で大根のこと。豚の骨と大根をいっしょに煮込みます。",
+              "zh": "“놈삐”是济州话里的萝卜。把猪骨和萝卜一起炖煮。",
+              "zh-TW": "「놈삐」是濟州話的蘿蔔。把豬骨和蘿蔔一起燉煮。"}},
+    {"korean": "고기국수", "roman": "Gogi-guksu", "wrong": null,
+     "name": {"en": "Pork noodle soup", "ja": "豚肉のせ温麺", "zh": "猪肉汤面", "zh-TW": "豬肉湯麵"},
+     "what": {"en": "Wheat noodles in pork broth, topped with slices of boiled pork.",
+              "ja": "豚だしのスープに小麦の麺を入れ、ゆで豚をのせます。",
+              "zh": "猪肉高汤里放小麦面条，上面铺几片白切猪肉。",
+              "zh-TW": "豬肉高湯裡放小麥麵條，上面鋪幾片白切豬肉。"}},
+    {"korean": "돔베고기", "roman": "Dombe-gogi", "wrong": null,
+     "name": {"en": "Boiled pork served on a board", "ja": "まな板にのせたゆで豚", "zh": "砧板白切猪肉", "zh-TW": "砧板白切豬肉"},
+     "what": {"en": "\"Dombe\" is the Jeju word for a cutting board. Boiled pork is sliced and served on it.",
+              "ja": "「トムベ」は済州の言葉でまな板のこと。ゆでた豚肉を切って、そのままのせて出します。",
+              "zh": "“돔베”是济州话里的砧板。把煮好的猪肉切片，直接放在砧板上端出来。",
+              "zh-TW": "「돔베」是濟州話的砧板。把煮好的豬肉切片，直接放在砧板上端出來。"}},
+    {"korean": "자리물회", "roman": "Jari-mulhoe", "wrong": null,
+     "name": {"en": "Cold raw damselfish soup", "ja": "スズメダイの冷たい刺身スープ", "zh": "雀鲷冷汤生鱼片", "zh-TW": "雀鯛冷湯生魚片"},
+     "what": {"en": "Sliced raw jari, a small damselfish, in a cold broth with vegetables. A summer dish.",
+              "ja": "小さなスズメダイ（チャリ）の刺身を、野菜といっしょに冷たいスープでいただく夏の料理です。",
+              "zh": "把小雀鲷切成生鱼片，和蔬菜一起泡在冰凉的汤里，是夏天的菜。",
+              "zh-TW": "把小雀鯛切成生魚片，和蔬菜一起泡在冰涼的湯裡，是夏天的菜。"}},
+    {"korean": "빙떡", "roman": "Bingtteok", "wrong": null,
+     "name": {"en": "Buckwheat roll with radish", "ja": "そば粉の大根巻き", "zh": "荞麦萝卜卷", "zh-TW": "蕎麥蘿蔔捲"},
+     "what": {"en": "A thin buckwheat pancake rolled around seasoned shredded radish.",
+              "ja": "薄く焼いたそば粉の生地で、味つけした千切り大根を巻いたものです。",
+              "zh": "用薄薄的荞麦饼卷起调过味的萝卜丝。",
+              "zh-TW": "用薄薄的蕎麥餅捲起調過味的蘿蔔絲。"}}
+  ],
+  "links": [
+    {"label": {"en": "Visit Jeju (official tourism site)", "ja": "Visit Jeju（済州観光公社の公式サイト）", "zh": "Visit Jeju（济州观光公社官方网站）", "zh-TW": "Visit Jeju（濟州觀光公社官方網站）"},
+     "url": {"en": "https://www.visitjeju.net/en", "ja": "https://www.visitjeju.net/jp", "zh": "https://www.visitjeju.net/cn", "zh-TW": "https://www.visitjeju.net/zh"}},
+    {"label": {"en": "VisitKorea (Korea Tourism Organization)", "ja": "VisitKorea（韓国観光公社）", "zh": "VisitKorea（韩国旅游发展局）", "zh-TW": "VisitKorea（韓國觀光公社）"},
+     "url": {"en": "https://english.visitkorea.or.kr", "ja": "https://japanese.visitkorea.or.kr", "zh": "https://chinese.visitkorea.or.kr", "zh-TW": "https://big5chinese.visitkorea.or.kr"}},
+    {"label": {"en": "Jeju Bus Information System (routes and arrivals)", "ja": "済州バス情報システム（路線・到着案内）", "zh": "济州公交信息系统（线路和到站信息）", "zh-TW": "濟州公車資訊系統（路線和到站資訊）"},
+     "url": {"en": "https://bus.jeju.go.kr", "ja": "https://bus.jeju.go.kr", "zh": "https://bus.jeju.go.kr", "zh-TW": "https://bus.jeju.go.kr"}}
+  ],
+  "quiz": [
+    {"id": "q1",
+     "text": {"en": "What do you want to see first?", "ja": "まず何を見たいですか？", "zh": "你最想先看什么？", "zh-TW": "你最想先看什麼？"},
+     "options": [
+       {"theme": "바다", "label": {"en": "Emerald beaches", "ja": "エメラルド色のビーチ", "zh": "翡翠色的海滩", "zh-TW": "翡翠色的海灘"}},
+       {"theme": "오름", "label": {"en": "A sunrise from a crater", "ja": "火口からの日の出", "zh": "火山口上的日出", "zh-TW": "火山口上的日出"}},
+       {"theme": "숲", "label": {"en": "Quiet forest trails", "ja": "静かな森の道", "zh": "安静的林间小路", "zh-TW": "安靜的林間小路"}}
+     ]},
+    {"id": "q2",
+     "text": {"en": "How do you like to spend an afternoon?", "ja": "午後はどう過ごしたいですか？", "zh": "下午想怎么过？", "zh-TW": "下午想怎麼過？"},
+     "options": [
+       {"theme": "시장", "label": {"en": "Markets and street food", "ja": "市場と屋台グルメ", "zh": "逛市场、吃小吃", "zh-TW": "逛市場、吃小吃"}},
+       {"theme": "카페", "label": {"en": "Tea with a view", "ja": "景色を眺めながらお茶", "zh": "看着风景喝茶", "zh-TW": "看著風景喝茶"}},
+       {"theme": "역사", "label": {"en": "Old villages and their stories", "ja": "古い村とその物語", "zh": "老村落和它们的故事", "zh-TW": "老村落和它們的故事"}}
+     ]},
+    {"id": "q3",
+     "text": {"en": "Pick one photo to take home.", "ja": "持ち帰りたい一枚は？", "zh": "选一张想带回家的照片。", "zh-TW": "選一張想帶回家的照片。"},
+     "options": [
+       {"theme": "바다", "label": {"en": "Waves on black lava rock", "ja": "黒い溶岩に打ち寄せる波", "zh": "海浪拍打黑色熔岩", "zh-TW": "海浪拍打黑色熔岩"}},
+       {"theme": "오름", "label": {"en": "The view from the top", "ja": "頂上からの眺め", "zh": "山顶的风景", "zh-TW": "山頂的風景"}},
+       {"theme": "카페", "label": {"en": "A cup of green tea in the fields", "ja": "茶畑で飲む緑茶", "zh": "茶田里的一杯绿茶", "zh-TW": "茶田裡的一杯綠茶"}}
+     ]}
+  ],
+  "text": {
+    "en": {
+      "labels": {
+        "why": "Why Jeju", "quiz": "Find your Jeju", "quiz_hint": "Pick one answer for each question.",
+        "result": "Your Jeju is", "retry": "Start over", "picks": "Places to start with",
+        "tips": "Good to know", "detail": "See details", "more": "See more places like this",
+        "korean_note": "Place pages are in Korean for now.",
+        "menu": "Read the menu", "menu_hint": "Jeju dishes that translation apps get wrong. Show the Korean name when you order.",
+        "wrong": "Apps say", "map": "Open in Google Maps", "korean": "Korean name", "seogwipo": "Seogwipo",
+        "links": "Official sites", "learning": "Student project. Not official travel information."
+      },
+      "hero": {"title": "An island made by a volcano, an hour from Seoul", "body": "Lava cliffs, tangerine fields and women who dive for a living. Meet Jeju and Seogwipo, its southern coast, before you book."},
+      "reasons": [
+        {"title": "World Heritage nature", "body": "Hallasan, Seongsan Ilchulbong and the lava tubes are a UNESCO World Natural Heritage site."},
+        {"title": "The haenyeo", "body": "Women divers who harvest the sea without air tanks. Their culture is on UNESCO's Intangible Cultural Heritage list."},
+        {"title": "An island you can circle", "body": "A coast road and the Jeju Olle walking trails run all the way around. Every stretch looks different."},
+        {"title": "Food you only get here", "body": "Black pork, fresh seafood and tangerines picked the same morning."}
+      ],
+      "tips": [
+        {"title": "Getting there", "body": "Fly into Jeju International Airport (CJU). From Seoul it takes about an hour."},
+        {"title": "Getting around", "body": "Buses reach most sights. To rent a car you need an International Driving Permit that is valid in Korea."},
+        {"title": "Maps", "body": "In Korea, Google Maps gives public-transit routes only. For walking or driving directions, use Naver Map or KakaoMap."},
+        {"title": "Paying", "body": "Cards work almost everywhere. Carry a little cash for traditional markets."},
+        {"title": "Weather", "body": "Jeju is windy. Rain is heaviest from late June through July, and typhoons can pass in late summer."},
+        {"title": "Before you book", "body": "Visa and K-ETA rules depend on your nationality and they change. Check the official sites first."},
+        {"title": "Need help?", "body": "Call 1330, the Korea Travel Hotline. It answers in several languages."}
+      ]
+    },
+    "ja": {
+      "labels": {
+        "why": "済州島の魅力", "quiz": "あなたにぴったりの済州島", "quiz_hint": "質問ごとに一つ選んでください。",
+        "result": "あなたの済州島は", "retry": "もう一度", "picks": "まず行きたい場所",
+        "tips": "知っておきたいこと", "detail": "くわしく見る", "more": "似た場所をもっと見る",
+        "korean_note": "各スポットのページは、いまのところ韓国語です。",
+        "menu": "メニューを読む", "menu_hint": "翻訳アプリではうまく訳せない済州の料理です。注文するときは韓国語の名前を見せてください。",
+        "wrong": "アプリの訳", "map": "Googleマップで開く", "korean": "韓国語の名前", "seogwipo": "西帰浦",
+        "links": "公式サイト", "learning": "学習用の作品です。公式の観光案内ではありません。"
+      },
+      "hero": {"title": "ソウルから1時間、火山がつくった島", "body": "溶岩の海岸、みかん畑、海にもぐる海女さん。予約する前に、済州島と南の町・西帰浦をのぞいてみましょう。"},
+      "reasons": [
+        {"title": "世界自然遺産", "body": "漢拏山、城山日出峰、溶岩洞窟はユネスコの世界自然遺産です。"},
+        {"title": "海女（ヘニョ）", "body": "酸素ボンベを使わずに海にもぐる女性たち。その文化はユネスコ無形文化遺産に登録されています。"},
+        {"title": "ぐるりと一周できる島", "body": "海岸道路と済州オルレの道が島を一周しています。区間ごとに景色が変わります。"},
+        {"title": "ここだけの味", "body": "黒豚、とれたての海の幸、その日の朝に摘んだみかん。"}
+      ],
+      "tips": [
+        {"title": "行き方", "body": "済州国際空港（CJU）へ。ソウルからは約1時間です。"},
+        {"title": "島内の移動", "body": "バスで主な観光地に行けます。レンタカーには韓国で有効な国際運転免許証が必要です。"},
+        {"title": "地図アプリ", "body": "韓国ではGoogleマップの経路案内は公共交通だけです。徒歩や車の道案内にはNAVERマップかカカオマップを使ってください。"},
+        {"title": "支払い", "body": "ほとんどの場所でカードが使えます。市場用に少し現金があると安心です。"},
+        {"title": "天気", "body": "風の強い島です。6月下旬から7月は雨が多く、夏の終わりには台風が通ることがあります。"},
+        {"title": "予約の前に", "body": "ビザやK-ETAの決まりは国籍によって異なり、変わることがあります。公式サイトで確認してください。"},
+        {"title": "困ったときは", "body": "1330（韓国観光案内電話）へ。複数の言語で案内しています。"}
+      ]
+    },
+    "zh": {
+      "labels": {
+        "why": "为什么是济州", "quiz": "找到你的济州", "quiz_hint": "每个问题选一个答案。",
+        "result": "你的济州是", "retry": "重新开始", "picks": "先从这些地方开始",
+        "tips": "出发前须知", "detail": "查看详情", "more": "查看更多类似的地方",
+        "korean_note": "景点页面目前只有韩语。",
+        "menu": "看懂菜单", "menu_hint": "翻译软件常常译错的济州菜。点菜时把韩语名字给店员看。",
+        "wrong": "软件译成", "map": "在 Google 地图中打开", "korean": "韩语名字", "seogwipo": "西归浦",
+        "links": "官方网站", "learning": "这是学习用的作品，不是官方旅游信息。"
+      },
+      "hero": {"title": "距首尔一小时，火山造就的岛", "body": "熔岩海岸、橘子园，还有以潜水为生的海女。订票之前，先来看看济州和南边的西归浦。"},
+      "reasons": [
+        {"title": "世界自然遗产", "body": "汉拿山、城山日出峰和熔岩洞窟是联合国教科文组织世界自然遗产。"},
+        {"title": "海女", "body": "不带氧气瓶潜入海中采集海产的女性。海女文化已列入联合国教科文组织非物质文化遗产名录。"},
+        {"title": "可以环绕一圈的岛", "body": "海岸公路和济州偶来小路环绕全岛，每一段的风景都不一样。"},
+        {"title": "只有这里才有的味道", "body": "黑猪肉、新鲜海鲜，还有当天早上摘的橘子。"}
+      ],
+      "tips": [
+        {"title": "怎么去", "body": "飞往济州国际机场（CJU）。从首尔出发约一小时。"},
+        {"title": "岛内交通", "body": "公交车可到大部分景点。租车需要在韩国有效的国际驾照。"},
+        {"title": "地图软件", "body": "在韩国，Google 地图只能查公共交通路线。步行或开车导航请用 Naver 地图或 KakaoMap。"},
+        {"title": "支付", "body": "几乎所有地方都能刷卡。逛传统市场时带一点现金。"},
+        {"title": "天气", "body": "济州风大。6月下旬到7月雨水最多，夏末可能有台风经过。"},
+        {"title": "订票之前", "body": "签证和K-ETA的规定因国籍而异，而且会变化。请先查看官方网站。"},
+        {"title": "需要帮助时", "body": "拨打1330韩国旅游咨询热线，提供多种语言服务。"}
+      ]
+    },
+    "zh-TW": {
+      "labels": {
+        "why": "為什麼是濟州", "quiz": "找到你的濟州", "quiz_hint": "每個問題選一個答案。",
+        "result": "你的濟州是", "retry": "重新開始", "picks": "先從這些地方開始",
+        "tips": "出發前須知", "detail": "查看詳情", "more": "查看更多類似的地方",
+        "korean_note": "景點頁面目前只有韓文。",
+        "menu": "看懂菜單", "menu_hint": "翻譯 App 常常翻錯的濟州料理。點餐時把韓文名字給店員看。",
+        "wrong": "App 翻成", "map": "在 Google 地圖中開啟", "korean": "韓文名字", "seogwipo": "西歸浦",
+        "links": "官方網站", "learning": "這是學習用的作品，不是官方旅遊資訊。"
+      },
+      "hero": {"title": "距首爾一小時，火山造就的島", "body": "熔岩海岸、橘子園，還有以潛水為生的海女。訂票之前，先來看看濟州和南邊的西歸浦。"},
+      "reasons": [
+        {"title": "世界自然遺產", "body": "漢拏山、城山日出峰和熔岩洞窟是聯合國教科文組織世界自然遺產。"},
+        {"title": "海女", "body": "不帶氧氣瓶潛入海中採集海產的女性。海女文化已列入聯合國教科文組織非物質文化遺產名錄。"},
+        {"title": "可以環繞一圈的島", "body": "海岸公路和濟州偶來小路環繞全島，每一段的風景都不一樣。"},
+        {"title": "只有這裡才有的味道", "body": "黑豬肉、新鮮海鮮，還有當天早上摘的橘子。"}
+      ],
+      "tips": [
+        {"title": "怎麼去", "body": "飛往濟州國際機場（CJU）。從首爾出發約一小時。"},
+        {"title": "島內交通", "body": "公車可到大部分景點。租車需要在韓國有效的國際駕照。"},
+        {"title": "地圖 App", "body": "在韓國，Google 地圖只能查大眾運輸路線。步行或開車導航請用 Naver 地圖或 KakaoMap。"},
+        {"title": "付款", "body": "幾乎所有地方都能刷卡。逛傳統市場時帶一點現金。"},
+        {"title": "天氣", "body": "濟州風大。6月下旬到7月雨水最多，夏末可能有颱風經過。"},
+        {"title": "訂票之前", "body": "簽證和K-ETA的規定因國籍而異，而且會變動。請先查看官方網站。"},
+        {"title": "需要幫助時", "body": "撥打1330韓國旅遊諮詢熱線，提供多種語言服務。"}
+      ]
+    }
+  }
+}
