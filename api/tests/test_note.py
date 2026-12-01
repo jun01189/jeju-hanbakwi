@@ -104,3 +104,36 @@ def test_flower_course_adds_season_stop(client):
 
 def test_unknown_course_is_404(client):
     assert client.get("/note/courses/nope").status_code == 404
+
+
+def test_trip_still_works_without_db(client, repo, monkeypatch):
+    """DB 에 닿지 못해도 코스는 돌려주고, 정류장에는 사진 · 좌표를 붙이지 않습니다."""
+    def broken(titles):
+        raise RuntimeError("DB 없음")
+
+    monkeypatch.setattr(repo, "list_by_titles", broken)
+    response = client.post("/note/trip", json={"style": "자연", "companion": "친구", "season": "봄"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["best"]["stops"] and all(stop["spot"] is None for stop in body["best"]["stops"])
+
+
+def test_trip_works_when_db_is_not_configured(client):
+    """DB 설정(SUPABASE_URL)이 아예 없을 때도 코스를 돌려줍니다. (배포 직후 DB 연결 전)"""
+    import main
+    from deps import get_optional_repo
+
+    main.app.dependency_overrides[get_optional_repo] = lambda: None
+    try:
+        body = client.post("/note/trip", json={"style": "문화·역사", "companion": "혼자", "season": "겨울"}).json()
+        assert body["best"]["id"] in ("seolmundae", "yeongju")
+        assert all(stop["spot"] is None for stop in body["best"]["stops"])
+    finally:
+        main.app.dependency_overrides.pop(get_optional_repo)
+
+
+def test_get_optional_repo_returns_none_without_settings():
+    """conftest 가 Supabase 설정을 비워 두므로, 진짜 함수는 None 을 돌려줘야 합니다."""
+    from deps import get_optional_repo
+
+    assert get_optional_repo() is None

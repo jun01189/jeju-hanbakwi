@@ -1,8 +1,10 @@
 """「제주 술 이야기 노트」 주소. 누구나 볼 수 있습니다. (일은 services/note.py, 자료는 data/note.json)"""
 
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from repo import get_repo
+from deps import get_optional_repo
 from schemas import (
     NoteCourse,
     NoteHome,
@@ -20,6 +22,7 @@ from schemas import (
 from services import note
 from services.photos import with_photo_addresses
 
+log = logging.getLogger("note")
 router = APIRouter(prefix="/note", tags=["제주 술 이야기 노트"])
 
 
@@ -72,13 +75,19 @@ def trip_questions():
 
 def _with_spots(courses: list[dict], season: str | None, request: Request, repo) -> list[dict]:
     # 정류장 이름을 DB 관광지와 한 번에 맞춰 봅니다. 일정에는 DB 에 있는 장소만 이어 붙입니다.
-    spots = with_photo_addresses(repo.list_by_titles(note.stop_titles(courses, season)), request)
+    # DB 에 닿지 못해도 코스(이름 · 설명)는 data/note.json 에 있으므로, 사진 · 좌표 없이라도 돌려줍니다.
+    try:
+        rows = repo.list_by_titles(note.stop_titles(courses, season)) if repo else []
+    except Exception as error:  # DB 가 없거나 꺼져 있을 때
+        log.warning("코스 정류장의 관광지를 불러오지 못해 이름만 보냅니다: %s", error)
+        rows = []
+    spots = with_photo_addresses(rows, request)
     by_title = {spot["title"]: spot for spot in spots}
     return [note.attach_spots(course, season, by_title) for course in courses]
 
 
 @router.post("/trip", response_model=NoteTripResult)
-def trip(answer: NoteTripAnswer, request: Request, repo=Depends(get_repo)):
+def trip(answer: NoteTripAnswer, request: Request, repo=Depends(get_optional_repo)):
     """여행 취향 3문항으로 코스를 추천합니다. 첫째가 추천 코스, 나머지는 다른 코스입니다."""
     ranked = _with_spots(note.rank_courses(answer.model_dump()), answer.season, request, repo)
     data = note.load_data()
@@ -91,7 +100,7 @@ def trip(answer: NoteTripAnswer, request: Request, repo=Depends(get_repo)):
 
 
 @router.get("/courses/{course_id}", response_model=NoteCourse)
-def course(course_id: str, request: Request, season: str | None = None, repo=Depends(get_repo)):
+def course(course_id: str, request: Request, season: str | None = None, repo=Depends(get_optional_repo)):
     """저장·공유한 코스를 다시 열 때 씁니다."""
     found = note.find_course(course_id)
     if not found:

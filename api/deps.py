@@ -3,13 +3,27 @@
 FastAPI 의 Depends(...) 에 넣는 함수입니다. 주소는 "무엇이 필요한지"만 적고,
 실제로 무엇을 줄지는 여기서 정합니다. 그래서 테스트에서는 가짜로 바꿔 끼울 수 있습니다.
 
-  DB           → repo.get_repo
+  DB           → repo.get_repo (DB 없이도 돌아야 하는 주소는 아래 get_optional_repo)
   로그인 확인  → auth.get_current_user
   날씨         → 아래 get_weather_service
   AI 에게 묻기 → 아래 get_ai_asker · get_key_checker
 """
 
+import logging
+
+from repo import get_repo
 from services import plan_ai, weather
+
+log = logging.getLogger("deps")
+
+
+def get_optional_repo():
+    """DB 연결을 돌려주되, DB 설정이 없으면 None. (DB 없이도 일부라도 보여 줄 수 있는 주소에서 씁니다)"""
+    try:
+        return get_repo()
+    except RuntimeError as error:
+        log.warning("DB 설정이 없어 DB 없이 진행합니다: %s", error)
+        return None
 
 
 def get_weather_service():
