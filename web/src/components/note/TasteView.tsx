@@ -23,11 +23,9 @@ const FIT_TONE: Record<string, string> = {
   "도수 미확인": "text-primary-dark",
 };
 
-/** 얇은 선 슬라이더 한 줄: 이름 · 현재 값 / 슬라이더 / 양 끝 말 */
+/** 얇은 선 슬라이더 한 줄: 양 끝 말(드라이 ↔ 달콤) · 현재 값 / 슬라이더 */
 function TasteSlider({
   label,
-  low,
-  high,
   min,
   max,
   value,
@@ -35,8 +33,6 @@ function TasteSlider({
   onChange,
 }: {
   label: string;
-  low: string;
-  high: string;
   min: number;
   max: number;
   value: number;
@@ -61,10 +57,6 @@ function TasteSlider({
         style={{ "--fill": fill } as React.CSSProperties}
         aria-valuetext={`${label} ${shown}`}
       />
-      <span className="flex justify-between text-[11px] text-muted">
-        <span>{low}</span>
-        <span>{high}</span>
-      </span>
     </label>
   );
 }
@@ -83,71 +75,53 @@ function Credit({ photo }: { photo: NoteCategoryPhoto | null }) {
   );
 }
 
-/** [확인]을 누른 순간의 맛 구조로 결과를 불러옵니다. 확인할 때마다 새로 만들어져 그 값으로 한 번 부릅니다 */
+/** [확인]을 누른 순간의 맛 구조로 가장 잘 맞는 술 딱 한 개를 사진과 함께 보여 줍니다 */
 function TasteResult({ answer, info }: { answer: NoteTasteAnswer; info: NoteTasteInfo }) {
   const state = useApi(`note:taste:${JSON.stringify(answer)}`, () => postNoteTaste(answer));
-  const photoOf = (categoryId: string) => info.categories.find((c) => c.id === categoryId)?.photo ?? null;
 
   return (
     <Loadable {...state}>
-      {(res) => (
-        <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm">
-          <div className="relative aspect-[16/9] bg-basalt">
-            <Photo photo={res.category.photo} className="absolute inset-0 h-full w-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-basalt/90 via-basalt/30 to-transparent" aria-hidden="true" />
-            <div className="absolute inset-x-0 bottom-0 space-y-1 p-6 text-white">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">Your Taste · {res.category_match}%</p>
-              <h2 className="text-2xl font-bold md:text-3xl">{res.category.name}</h2>
-              <p className="text-sm text-white/80">{res.category.like}</p>
+      {(res) => {
+        const drink = res.drinks[0]; // 규칙대로 고른 1순위 — 가장 맞는 분류 안에서 도수가 가장 가까운 술
+        return (
+          <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr]">
+            <div className="relative aspect-[4/3] bg-basalt md:aspect-auto md:min-h-[420px]">
+              <Photo photo={res.category.photo} className="absolute inset-0 h-full w-full" />
+              <span className="absolute left-4 top-4 rounded-pill bg-white/90 px-3 py-1 text-[11px] font-semibold text-ink">{res.category.name}</span>
             </div>
-          </div>
 
-          <div className="space-y-5 p-6">
-            {/* 내가 고른 맛 ↔ 이 분류의 맛 — 한 줄씩 짧게 */}
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs sm:grid-cols-4">
-              {info.axes.map((axis) => {
-                const mine = answer[axis.key as NoteAxisKey];
-                const theirs = res.category.profile[axis.key as NoteAxisKey];
-                return (
-                  <div key={axis.key} className="space-y-1">
+            <div className="flex flex-col gap-5 p-6 md:p-8">
+              <div className="space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">My Jeju Sool · 맛 구조 일치 {res.category_match}%</p>
+                <h2 className="text-3xl font-bold md:text-4xl">{drink.name}</h2>
+                <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-serif text-2xl text-primary">{abvText(drink.abv)}</span>
+                  <span className={`text-sm ${FIT_TONE[drink.abv_fit] ?? "text-muted"}`}>{drink.abv_fit}</span>
+                </p>
+                <p className="text-sm text-muted">{res.category.like}</p>
+              </div>
+
+              <dl className="divide-y divide-line border-y border-line text-sm">
+                {info.axes.map((axis) => (
+                  <div key={axis.key} className="flex items-center justify-between gap-3 py-2">
                     <dt className="text-muted">{axis.label}</dt>
-                    <dd className="flex items-baseline gap-1 font-serif">
-                      <span className="text-lg text-primary">{mine}</span>
-                      <span className="text-muted">/ {theirs}</span>
+                    <dd className="font-serif">
+                      <span className="text-primary">{answer[axis.key as NoteAxisKey]}</span>
+                      <span className="text-muted"> / {res.category.profile[axis.key as NoteAxisKey]}</span>
                     </dd>
                   </div>
-                );
-              })}
-            </dl>
-            <p className="-mt-2 text-[11px] text-muted">내가 고른 값 / 이 분류의 맛 구조 (0~5)</p>
+                ))}
+              </dl>
+              <p className="-mt-3 text-[11px] text-muted">내가 고른 값 / 이 술이 속한 분류의 맛 구조 (0~5)</p>
 
-            <ol className="space-y-2">
-              {res.drinks.map((drink, i) => (
-                <li key={drink.id} className="flex items-center gap-3 rounded-card border border-line p-2 pr-4">
-                  <Photo photo={photoOf(drink.category_id)} className="h-14 w-14 shrink-0 rounded-[10px]" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">
-                      <span className="mr-1.5 font-serif text-gold">{i + 1}</span>
-                      {drink.name}
-                    </p>
-                    <p className="truncate text-xs text-muted">{drink.category_name}</p>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <p className="font-serif text-lg leading-none">{abvText(drink.abv)}</p>
-                    <p className={`mt-1 text-[11px] ${FIT_TONE[drink.abv_fit] ?? "text-muted"}`}>{drink.abv_fit}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <div className="space-y-1 border-t border-line pt-3">
-              <Credit photo={res.category.photo} />
-              <p className="text-[10px] text-muted">{res.photo_note}</p>
-              <p className="text-[10px] text-muted">{res.note}</p>
+              <div className="mt-auto space-y-1">
+                <Credit photo={res.category.photo} />
+                <p className="text-[10px] text-muted">{res.photo_note}</p>
+              </div>
             </div>
-          </div>
-        </article>
-      )}
+          </article>
+        );
+      }}
     </Loadable>
   );
 }
@@ -196,8 +170,6 @@ export function TasteView() {
                     <TasteSlider
                       key={axis.key}
                       label={axis.label}
-                      low={axis.low}
-                      high={axis.high}
                       min={0}
                       max={5}
                       value={answer[axis.key as NoteAxisKey]}
@@ -206,9 +178,7 @@ export function TasteView() {
                     />
                   ))}
                   <TasteSlider
-                    label="도수"
-                    low="낮게"
-                    high="높게"
+                    label="도수  낮게 ↔ 높게"
                     min={1}
                     max={5}
                     value={answer.abv}

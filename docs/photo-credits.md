@@ -75,16 +75,17 @@
 | 첫 화면 메인 | 푸른 저녁, 수국 너머 성산일출봉 | Basile Morin · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg |
 | 첫 화면 풍경 띠 | 하늘에서 본 성산일출봉 | Korea.net / Korean Culture and Information Service · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg |
 
-## 취향으로 찾기 — 취향 분류 대표 이미지 (2026-12-01)
+## 취향으로 찾기 — 취향 분류 대표 이미지 (2026-12-01 교체)
 
-실제 제품 사진이 아니라 분류를 보여 주는 대표 이미지입니다(화면에도 표시). 자료는 `api/data/note.json` 의 `wine_finder.categories[].photo`.
+추천된 제품의 실제 사진이 아니라, 그 분류의 술을 보여 주는 대표 이미지입니다(화면에도 표시). 상표가 보이지 않는 사진만 골랐습니다.
+자료는 `api/data/note.json` 의 `wine_finder.categories[].photo`.
 
 | 분류 | 사진 | 저작자 · 라이선스 | 원본 |
 |---|---|---|---|
-| 달콤하고 과일향이 풍부한 술 | 제주 한라봉 | Matt Kieffer · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Jeju_hallabong.jpg |
-| 상큼하고 산미가 있는 술 | 귤 단면 | Ivar Leidus · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mandarins_-_whole_and_halved.jpg |
-| 부드럽고 묵직한 술 | 막걸리 한 사발 | jinho kim · CC0 | https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg |
-| 은은한 곡물향과 전통적인 풍미의 술 | 가파도 청보리밭 | Jjw · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Barley_field_at_Gapa_Island.jpg |
-| 깔끔하고 드라이한 증류주 | 구리 증류기 | Cmyk4317 · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Copper_Pot_Stills.jpg |
+| 달콤하고 과일향이 풍부한 술 | 호박빛 스위트 와인 한 잔 | Charles Haynes · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:A_glass_of_Tokaji.jpg |
+| 상큼하고 산미가 있는 술 | 옅은 금빛 화이트 와인 한 잔 | JIP · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Glass_of_dessert_wine_at_Deliroom_Ukkohauki.jpg |
+| 부드럽고 묵직한 술 | 사발에 담긴 막걸리 | jinho kim · CC0 | https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg |
+| 은은한 곡물향과 전통적인 풍미의 술 | 맑은 곡주를 담는 흰 잔 | Culture Japon · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Japanese_sake_glass_(sakazuki).jpg |
+| 깔끔하고 드라이한 증류주 | 튤립 잔의 맑은 증류주 | Carsten Tolkmit · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:A_glass_of_tasty_grappa.jpg |
 | 과일향과 강렬한 풍미의 증류주 | 과실 증류주 한 잔 | Mike Finn · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Glass_of_brandy.jpg |
-| 독특한 향과 개성이 강한 술 | 볶은 커피 원두 | Daniel Schwen · CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Coffee_Beans_macro_1.jpg |
+| 독특한 향과 개성이 강한 술 | 커피 향의 칵테일 한 잔 | Missvain · CC0 | https://commons.wikimedia.org/wiki/File:Espresso_martini_-_November_2024_-_Sarah_Stierch.jpg |

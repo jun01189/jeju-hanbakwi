@@ -217,7 +217,7 @@ def test_get_optional_repo_returns_none_without_settings():
 def test_category_photos_are_credited_and_marked_representative(client):
     """대표 이미지는 공개 라이선스 사진만 — 저작자 · 라이선스 · 원본 주소가 있고, 실제 제품 사진이 아니라고 밝힙니다."""
     body = client.get("/note/taste").json()
-    assert "실제 제품 사진이 아닙니다" in body["photo_note"]
+    assert "실제 사진이 아닙니다" in body["photo_note"]
     for category in body["categories"]:
         photo = category["photo"]
         if category["id"] == "other":
@@ -228,3 +228,10 @@ def test_category_photos_are_credited_and_marked_representative(client):
         assert photo["source"].startswith("https://commons.wikimedia.org/wiki/File:") and photo["alt"]
     result = client.post("/note/taste", json={"sweet": 5, "sour": 2, "body": 2, "intensity": 4, "abv": 2}).json()
     assert result["category"]["photo"]["url"] and result["photo_note"]
+
+
+def test_axes_are_named_by_both_ends(client):
+    """맛 구조는 양 끝 말로 부릅니다: 드라이 ↔ 달콤 · 부드러운 ↔ 상큼한 · 가벼운 ↔ 묵직한 · 은은한 ↔ 강렬한"""
+    axes = client.get("/note/taste").json()["axes"]
+    assert [a["label"] for a in axes] == ["드라이 ↔ 달콤", "부드러운 ↔ 상큼한", "가벼운 ↔ 묵직한", "은은한 ↔ 강렬한"]
+    assert all(a["label"] == f'{a["low"]} ↔ {a["high"]}' for a in axes)

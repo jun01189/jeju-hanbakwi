@@ -11,7 +11,7 @@ export default function TastePage() {
       <section className="space-y-2">
         <h1 className="text-2xl font-extrabold md:text-3xl">취향으로 찾기</h1>
         <p className="max-w-2xl text-muted">
-          와인을 고르듯 단맛 · 산미 · 바디감 · 향 · 도수의 높낮이로, 제주 전통주 33종 가운데 나에게 맞는 술을 찾아보세요.
+          와인을 고르듯 드라이 ↔ 달콤 · 부드러운 ↔ 상큼한 · 가벼운 ↔ 묵직한 · 은은한 ↔ 강렬한, 그리고 도수를 골라 제주 전통주 33종 가운데 나에게 맞는 술 한 가지를 찾아보세요.
         </p>
       </section>
       <AdultOnly>

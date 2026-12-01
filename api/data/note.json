@@ -651,25 +651,25 @@
     "axes": [
       {
         "key": "sweet",
-        "label": "단맛",
+        "label": "드라이 ↔ 달콤",
         "low": "드라이",
         "high": "달콤"
       },
       {
         "key": "sour",
-        "label": "산미",
+        "label": "부드러운 ↔ 상큼한",
         "low": "부드러운",
         "high": "상큼한"
       },
       {
         "key": "body",
-        "label": "바디감",
+        "label": "가벼운 ↔ 묵직한",
         "low": "가벼운",
         "high": "묵직한"
       },
       {
         "key": "intensity",
-        "label": "향의 강도",
+        "label": "은은한 ↔ 강렬한",
         "low": "은은한",
         "high": "강렬한"
       }
@@ -741,10 +741,10 @@
           }
         ],
         "photo": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Jeju_hallabong.jpg/960px-Jeju_hallabong.jpg",
-          "alt": "제주 감귤나무에 열린 한라봉",
-          "credit": "Matt Kieffer · CC BY-SA 2.0 · Wikimedia Commons",
-          "source": "https://commons.wikimedia.org/wiki/File:Jeju_hallabong.jpg"
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/A_glass_of_Tokaji.jpg/960px-A_glass_of_Tokaji.jpg",
+          "alt": "호박빛 스위트 와인 한 잔",
+          "credit": "Charles Haynes · CC BY-SA 2.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:A_glass_of_Tokaji.jpg"
         }
       },
       {
@@ -779,10 +779,10 @@
           }
         ],
         "photo": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Mandarins_-_whole_and_halved.jpg/960px-Mandarins_-_whole_and_halved.jpg",
-          "alt": "반으로 자른 귤과 귤 조각",
-          "credit": "Ivar Leidus · CC BY-SA 4.0 · Wikimedia Commons",
-          "source": "https://commons.wikimedia.org/wiki/File:Mandarins_-_whole_and_halved.jpg"
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Glass_of_dessert_wine_at_Deliroom_Ukkohauki.jpg/960px-Glass_of_dessert_wine_at_Deliroom_Ukkohauki.jpg",
+          "alt": "옅은 금빛 화이트 와인 한 잔",
+          "credit": "JIP · CC BY-SA 4.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Glass_of_dessert_wine_at_Deliroom_Ukkohauki.jpg"
         }
       },
       {
@@ -885,10 +885,10 @@
           }
         ],
         "photo": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Barley_field_at_Gapa_Island.jpg/960px-Barley_field_at_Gapa_Island.jpg",
-          "alt": "가파도의 푸른 청보리밭",
-          "credit": "Jjw · CC BY-SA 4.0 · Wikimedia Commons",
-          "source": "https://commons.wikimedia.org/wiki/File:Barley_field_at_Gapa_Island.jpg"
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Japanese_sake_glass_%28sakazuki%29.jpg/960px-Japanese_sake_glass_%28sakazuki%29.jpg",
+          "alt": "맑은 곡주를 담는 흰 잔",
+          "credit": "Culture Japon · CC BY-SA 4.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Japanese_sake_glass_(sakazuki).jpg"
         }
       },
       {
@@ -929,10 +929,10 @@
           }
         ],
         "photo": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Copper_Pot_Stills.jpg/960px-Copper_Pot_Stills.jpg",
-          "alt": "구리 증류기가 늘어선 증류소",
-          "credit": "Cmyk4317 · CC BY-SA 4.0 · Wikimedia Commons",
-          "source": "https://commons.wikimedia.org/wiki/File:Copper_Pot_Stills.jpg"
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/A_glass_of_tasty_grappa.jpg/960px-A_glass_of_tasty_grappa.jpg",
+          "alt": "튤립 잔에 담긴 맑은 증류주",
+          "credit": "Carsten Tolkmit from Kiel, Germany · CC BY-SA 2.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:A_glass_of_tasty_grappa.jpg"
         }
       },
       {
@@ -1029,10 +1029,10 @@
           }
         ],
         "photo": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Coffee_Beans_macro_1.jpg/960px-Coffee_Beans_macro_1.jpg",
-          "alt": "볶은 커피 원두",
-          "credit": "Daniel Schwen · CC BY 3.0 · Wikimedia Commons",
-          "source": "https://commons.wikimedia.org/wiki/File:Coffee_Beans_macro_1.jpg"
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Espresso_martini_-_November_2024_-_Sarah_Stierch.jpg/960px-Espresso_martini_-_November_2024_-_Sarah_Stierch.jpg",
+          "alt": "커피 향의 칵테일 한 잔",
+          "credit": "Missvain · CC0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Espresso_martini_-_November_2024_-_Sarah_Stierch.jpg"
         }
       },
       {
@@ -1060,10 +1060,10 @@
     ],
     "note": "술 목록과 도수는 제공받은 제주 전통주 목록 기준이며, 같은 이름이라도 제품·양조장·출시 시기에 따라 다를 수 있습니다. 맛 구조(단맛·산미·바디감·향)는 술 하나하나의 측정값이 아니라 취향 분류의 일반적인 경향입니다. '미확인' 도수와 기타 분류의 맛 정보는 양조장 확인이 필요합니다.",
     "rule": [
-      "1. 맛 구조(단맛 · 산미 · 바디감 · 향의 강도)가 가장 가까운 취향 분류를 먼저 고릅니다.",
+      "1. 맛 구조(드라이 ↔ 달콤 · 부드러운 ↔ 상큼한 · 가벼운 ↔ 묵직한 · 은은한 ↔ 강렬한)가 가장 가까운 취향 분류를 먼저 고릅니다.",
       "2. 향의 결을 골랐다면, 결이 다른 분류는 한 단계 뒤로 밀립니다.",
       "3. 고른 분류 안에서 술은 원하는 도수에 가까운 순서로 보여 줍니다. 도수는 분류를 바꾸지 않고, 맛 구조가 거의 같을 때만 순서를 가릅니다."
     ],
-    "photo_note": "사진은 취향 분류를 보여 주는 대표 이미지이며, 실제 제품 사진이 아닙니다. (위키미디어 공용의 공개 라이선스 사진, 저작자 표시)"
+    "photo_note": "사진은 그 취향 분류의 술을 보여 주는 대표 이미지이며, 추천된 제품의 실제 사진이 아닙니다. (위키미디어 공용의 공개 라이선스 사진, 저작자 표시)"
   }
 }
