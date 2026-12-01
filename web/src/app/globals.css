@@ -16,11 +16,11 @@
   --color-moss: #5d6b55; /* 오름의 이끼빛: 보조 포인트 */
   --color-olive: #46512c; /* 올리브(귤잎 · 오름): 첫 화면 제목 · 버튼 */
   --color-olive-dark: #343d1f; /* 올리브 버튼 눌림 · 호버 */
-  --color-ink: #2b2820; /* 본문 글자 (나무빛 먹색) */
-  --color-muted: #6c6455; /* 보조 글자 (마른 풀빛 회갈색) */
-  --color-line: #d9cfbf; /* 테두리 (리넨 결) */
-  --color-sand: #e9e1d4; /* 페이지 바탕 (첫 화면 사진의 하늘 · 무명천 사이 리넨빛) — 이름은 그대로 두고 값만 바꿈 */
-  --color-surface: #fdfbf7; /* 카드 바탕 (리넨 위 흰 종이) */
+  --color-ink: #1c2324; /* 본문 글자 (현무암 먹색) */
+  --color-muted: #5f6b6a; /* 보조 글자 (바다 안개 속 회색) */
+  --color-line: #d3dcda; /* 테두리 (옅은 회청색) */
+  --color-sand: #e6ecea; /* 페이지 바탕 (제주 바다 안개) — 아이보리 · 크림 · 리넨 같은 따뜻한 미색은 쓰지 않음(요청 규칙) */
+  --color-surface: #ffffff; /* 카드 바탕 (흰색) */
 
   --radius-card: 14px;
   --radius-pill: 999px;
@@ -32,15 +32,15 @@
 }
 
 /*
-  페이지 바탕: 첫 화면 사진에서 뽑은 리넨빛 위에 아주 옅은 빛 번짐 세 겹.
-  왼쪽 위는 사진의 바다 안개, 오른쪽은 귤잎 올리브, 아래는 귤빛 — 스크롤해도 바탕은 고정됩니다.
+  페이지 바탕: 제주 바다 안개(회청색) 위에 아주 옅은 빛 번짐 세 겹 — 아이보리 · 크림 계열은 쓰지 않습니다.
+  왼쪽 위는 제주 바다의 청록, 오른쪽은 와인빛, 아래는 오름의 이끼빛 — 스크롤해도 바탕은 고정됩니다.
 */
 body {
   background-color: var(--color-sand);
   background-image:
-    radial-gradient(1200px 700px at 0% 0%, rgb(218 211 206 / 0.55), transparent 60%),
-    radial-gradient(1000px 800px at 100% 35%, rgb(161 156 113 / 0.16), transparent 60%),
-    radial-gradient(1200px 600px at 30% 100%, rgb(214 140 60 / 0.08), transparent 65%);
+    radial-gradient(1200px 700px at 0% 0%, rgb(44 90 84 / 0.14), transparent 60%),
+    radial-gradient(1000px 800px at 100% 35%, rgb(123 30 44 / 0.06), transparent 60%),
+    radial-gradient(1200px 600px at 30% 100%, rgb(93 107 85 / 0.10), transparent 65%);
   background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
