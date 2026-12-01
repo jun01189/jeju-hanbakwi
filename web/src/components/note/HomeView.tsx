@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useNoteHome } from "@/hooks/useNote";
 import { BRAND, NOTE_MENU } from "@/lib/brand";
-import { BAND_PHOTO, HERO_PHOTO, photoSrcSet } from "@/lib/note/photos";
+import { BAND_PHOTO, photoSrcSet } from "@/lib/note/photos";
 
 // 사진 · 어두운 띠는 화면 끝까지 펼치지 않고, 다른 구역과 같은 본문 폭 안에 둥근 모서리 상자로 둡니다.
 // (창 전체 폭 · 화면 높이 88% 로 두었더니 배경이 너무 커서 구역끼리 균형이 맞지 않았습니다)
@@ -33,7 +33,7 @@ const MENU_NOTES = [
   "오름과 바다, 신화를 지나는 양조장 여행 코스",
 ];
 
-function PhotoCredit({ photo, className = "" }: { photo: typeof HERO_PHOTO; className?: string }) {
+function PhotoCredit({ photo, className = "" }: { photo: typeof BAND_PHOTO; className?: string }) {
   return (
     <a
       href={photo.source}
@@ -48,32 +48,29 @@ function PhotoCredit({ photo, className = "" }: { photo: typeof HERO_PHOTO; clas
 
 export function HomeView() {
   const { data } = useNoteHome();
-  const hero = photoSrcSet(HERO_PHOTO);
   const band = photoSrcSet(BAND_PHOTO);
 
   return (
     <div className="space-y-14 md:space-y-20">
-      {/* ── 메인 비주얼 ── */}
-      <section className={`${PANEL} flex h-[62svh] min-h-[420px] max-h-[560px] items-end bg-basalt`}>
+      {/* ── 메인 비주얼 — 밝은 제주 풍경(한라산 · 바다 · 현무암 돌담 · 유채) 위 술병 사진, 왼쪽에 올리브빛 글자 ── */}
+      <section className={`${PANEL} flex h-[62svh] min-h-[440px] max-h-[580px] items-center bg-[#efe9df]`}>
         <img
-          src={hero.src}
-          srcSet={hero.srcSet}
-          sizes="100vw"
-          alt={HERO_PHOTO.alt}
+          src="/hero/jeju-brewery.webp"
+          alt="제주 바다와 한라산을 배경으로 놓인 막걸리 · 맑은 술 병과 잔, 귤"
           fetchPriority="high"
-          className="hero-zoom absolute inset-0 h-full w-full object-cover object-[50%_60%]"
+          className="hero-zoom absolute inset-0 h-full w-full object-cover object-[78%_50%] md:object-[95%_50%] xl:object-[70%_50%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/40 to-basalt/10" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-r from-basalt/60 to-transparent" aria-hidden="true" />
+        {/* 왼쪽 글자가 잘 읽히도록 사진의 밝은 하늘빛을 왼쪽으로 조금 더 펼칩니다 (휴대폰은 아래쪽까지) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#f4efe6]/95 via-[#f4efe6]/85 to-[#f4efe6]/50 md:via-[#f4efe6]/45 md:to-transparent" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#f4efe6]/80 via-transparent to-transparent md:hidden" aria-hidden="true" />
 
-        <div className="relative w-full px-5 pb-8 sm:px-8 md:px-12 md:pb-14">
-          <div className="rise-in max-w-2xl space-y-6 text-white">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.35em] text-gold">
-              <span className="h-px w-10 bg-gold" aria-hidden="true" />
+        <div className="relative w-full px-6 sm:px-10 md:px-14">
+          <div className="rise-in max-w-xl space-y-6 border-l border-olive/50 pl-6 text-olive md:pl-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">
               Jeju<span className="hidden sm:inline"> · {BRAND.tagline}</span>
             </p>
-            <h1 className="break-keep text-3xl font-bold leading-[1.15] sm:text-4xl md:text-6xl">{data?.hero.title ?? BRAND.name}</h1>
-            <div className="space-y-1 break-keep font-serif text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
+            <h1 className="break-keep text-3xl font-bold leading-[1.15] sm:text-4xl md:text-5xl xl:text-6xl">{data?.hero.title ?? BRAND.name}</h1>
+            <div className="space-y-1 break-keep font-serif text-base leading-relaxed text-ink/80 sm:text-lg">
               {(data?.hero.poem ?? []).map((line) => (
                 <p key={line}>{line}</p>
               ))}
@@ -81,20 +78,19 @@ export function HomeView() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/taste"
-                className="inline-flex items-center gap-2 rounded-pill bg-white px-6 py-3 text-sm font-semibold text-basalt transition-colors hover:bg-gold hover:text-white"
+                className="inline-flex items-center gap-2 rounded-pill bg-olive px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-olive-dark"
               >
                 내 취향의 제주 술 찾기 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link
                 href="/trip"
-                className="inline-flex items-center gap-2 rounded-pill border border-white/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-pill border border-olive/60 bg-white/50 px-6 py-3 text-sm font-semibold text-olive backdrop-blur-sm transition-colors hover:bg-white/80"
               >
                 양조장 여행 코스
               </Link>
             </div>
           </div>
         </div>
-        <PhotoCredit photo={HERO_PHOTO} className="absolute bottom-3 right-4 hidden md:block" />
       </section>
 
       {/* ── 소개 한 줄 ── */}

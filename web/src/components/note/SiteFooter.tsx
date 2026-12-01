@@ -7,7 +7,7 @@ import { ServerStatusBadge } from "@/components/ServerStatusBadge";
 import { useNoteHome } from "@/hooks/useNote";
 import { BRAND } from "@/lib/brand";
 import { setAdult } from "@/lib/note/storage";
-import { BAND_PHOTO, HERO_PHOTO } from "@/lib/note/photos";
+import { BAND_PHOTO } from "@/lib/note/photos";
 import type { NoteNotice } from "@/lib/types";
 
 const FALLBACK: NoteNotice = {
@@ -37,10 +37,6 @@ export function SiteFooter() {
           <p>{notice.brand_use}</p>
           <p>
             사진:{" "}
-            <a href={HERO_PHOTO.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-              {HERO_PHOTO.credit}
-            </a>
-            {" · "}
             <a href={BAND_PHOTO.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
               {BAND_PHOTO.credit}
             </a>
