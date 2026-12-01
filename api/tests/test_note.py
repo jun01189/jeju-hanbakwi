@@ -1,6 +1,10 @@
 """제주 술 이야기 노트(/note) — 기획안의 다섯 메뉴와 지킬 원칙."""
 
+from pathlib import Path
+
 from services import note
+
+WEB_DRINKS = Path(__file__).resolve().parents[2] / "web" / "public" / "drinks"
 
 
 # ---------- 기획안 원칙: 기업 확인 전 값은 지어내지 않는다 ----------
@@ -248,12 +252,15 @@ def test_drink_photos_match_name_and_never_borrow_another_drink(client):
     assert all(d["photo_missing"] for d in without)
     for d in with_photo:
         photo = d["photo"]
-        assert photo["url"].startswith("https://thesool.com/common/imageView.do?targetId=PR")
-        assert photo["product_url"].endswith(photo["url"].split("targetId=")[1].split("&")[0])
+        assert photo["url"] == f'/drinks/{photo["product_id"]}.jpg'  # 웹에 저장한 복사본
+        assert photo["product_url"].endswith(photo["product_id"])
+        assert (WEB_DRINKS / f'{photo["product_id"]}.jpg').is_file(), photo["product_id"]  # 사진 파일이 실제로 있어야 함
+        assert d["facts"] and d["facts"]["kind"] and d["facts"]["volume"]
         assert "더술닷컴" in photo["credit"] and d["maker"]
         # 더술닷컴 제품명에 우리 목록의 이름이 (띄어쓰기를 빼고) 들어 있어야 합니다
         assert d["name"].replace(" ", "") in photo["listed_name"].replace(" ", ""), (d["name"], photo["listed_name"])
     # 같은 이름이라도 도수가 다르면 다른 제품: 고소리술 29% 와 40%
+    assert all(d["facts"] is None for d in without)
     gosori = {d["abv"]: d["photo"]["url"] for d in drinks if d["name"] == "고소리술"}
     assert gosori[29] != gosori[40]
     assert "더술닷컴" in body["drink_photo_note"]

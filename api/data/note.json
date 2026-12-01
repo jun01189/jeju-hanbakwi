@@ -728,12 +728,18 @@
             "abv": 11,
             "maker": "제주샘주",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000323&targetNm=PRODUCT",
+              "url": "/drinks/PR00000323.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000323",
               "listed_name": "니모메",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000323"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "약주, 청주",
+              "ingredients": "백미, 누룩, 감귤 진피, 효모",
+              "volume": "375ml"
+            }
           },
           {
             "no": 2,
@@ -742,12 +748,18 @@
             "abv": 12,
             "maker": "㈜시트러스",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000414&targetNm=PRODUCT",
+              "url": "/drinks/PR00000414.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000414",
               "listed_name": "혼디주",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000414"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "과실주",
+              "ingredients": "제주산감귤, 백설탕, 구연산, 무수아황산",
+              "volume": "330ml"
+            }
           },
           {
             "no": 3,
@@ -756,12 +768,18 @@
             "abv": 21,
             "maker": "제주샘주",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001255&targetNm=PRODUCT",
+              "url": "/drinks/PR00001255.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001255",
               "listed_name": "바띠",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001255"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": null,
+              "volume": "375ml"
+            }
           }
         ],
         "photo": {
@@ -790,7 +808,8 @@
             "abv": 8,
             "maker": null,
             "photo": null,
-            "photo_missing": "더술닷컴에 같은 이름의 제품이 없습니다(가장 가까운 '패치배치 만다린'은 다른 제품)."
+            "photo_missing": "더술닷컴에 같은 이름의 제품이 없습니다(가장 가까운 '패치배치 만다린'은 다른 제품).",
+            "facts": null
           },
           {
             "no": 5,
@@ -799,12 +818,18 @@
             "abv": 12,
             "maker": "제주곶밭",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001198&targetNm=PRODUCT",
+              "url": "/drinks/PR00001198.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001198",
               "listed_name": "만다린약주",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001198"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "약주, 청주",
+              "ingredients": "정제수, 멥쌀(국내산), 감귤농축액, 진피(감귤껍질), 귤꽃, 한라봉과피, 당유자 과피, 계피, 밀누룩(우리밀)",
+              "volume": "375ml"
+            }
           },
           {
             "no": 6,
@@ -813,12 +838,18 @@
             "abv": 12,
             "maker": "시트러스",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000389&targetNm=PRODUCT",
+              "url": "/drinks/PR00000389.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000389",
               "listed_name": "마셔블랑",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000389"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "과실주",
+              "ingredients": "감귤과즙, 백설탕, 액상효모, 무수아황산",
+              "volume": "750ml"
+            }
           }
         ],
         "photo": {
@@ -847,7 +878,8 @@
             "abv": null,
             "maker": null,
             "photo": null,
-            "photo_missing": "더술닷컴의 '우도 땅콩 전통주'는 이름과 양조장이 달라 넣지 않았습니다."
+            "photo_missing": "더술닷컴의 '우도 땅콩 전통주'는 이름과 양조장이 달라 넣지 않았습니다.",
+            "facts": null
           },
           {
             "no": 8,
@@ -856,7 +888,8 @@
             "abv": null,
             "maker": null,
             "photo": null,
-            "photo_missing": "더술닷컴에 등록된 제품이 없습니다."
+            "photo_missing": "더술닷컴에 등록된 제품이 없습니다.",
+            "facts": null
           },
           {
             "no": 9,
@@ -865,12 +898,18 @@
             "abv": 12,
             "maker": "이시보 양조장",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001104&targetNm=PRODUCT",
+              "url": "/drinks/PR00001104.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001104",
               "listed_name": "연하",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001104"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "탁주(고도)",
+              "ingredients": "쌀(국내산), 누룩(국내산), 백년초(제주산), 진피(제주산), 정제수",
+              "volume": "330ml"
+            }
           },
           {
             "no": 10,
@@ -879,12 +918,18 @@
             "abv": 15,
             "maker": "농업회사법인 (주)덕두도가",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001278&targetNm=PRODUCT",
+              "url": "/drinks/PR00001278.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001278",
               "listed_name": "덕두도가 탁주 15도",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001278"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "탁주(저도)",
+              "ingredients": "찹쌀(완도산), 쌀(완도산), 누룩(국내산), 국(완도산), 효모, 정제수 / 밀 함유",
+              "volume": "500ml"
+            }
           },
           {
             "no": 11,
@@ -893,12 +938,18 @@
             "abv": 16,
             "maker": "농업회사법인 (주)덕두도가",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001279&targetNm=PRODUCT",
+              "url": "/drinks/PR00001279.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001279",
               "listed_name": "덕두도가 약주 16도",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001279"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "약주, 청주",
+              "ingredients": "찹쌀(완도산), 쌀(완도산), 누룩(국내산), 국(완도산), 효모, 정제수 / 밀 함유",
+              "volume": "375ml"
+            }
           }
         ],
         "photo": {
@@ -927,12 +978,18 @@
             "abv": 12,
             "maker": "술다끄는집",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000337&targetNm=PRODUCT",
+              "url": "/drinks/PR00000337.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000337",
               "listed_name": "성읍민속마을 오메기술",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000337"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "약주, 청주",
+              "ingredients": "좁쌀, 누룩",
+              "volume": "375ml"
+            }
           },
           {
             "no": 13,
@@ -941,12 +998,18 @@
             "abv": 13,
             "maker": "제주샘주",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000292&targetNm=PRODUCT",
+              "url": "/drinks/PR00000292.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000292",
               "listed_name": "오메기술 (13% · 15%)",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000292"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "약주, 청주",
+              "ingredients": "쌀, 차조, 입국, 누룩, 효모, 효소, 청호, 조릿대, 감초, 정제수",
+              "volume": "375ml"
+            }
           },
           {
             "no": 14,
@@ -955,12 +1018,18 @@
             "abv": 15,
             "maker": "제주샘주",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000292&targetNm=PRODUCT",
+              "url": "/drinks/PR00000292.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000292",
               "listed_name": "오메기술 (13% · 15%)",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000292"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "약주, 청주",
+              "ingredients": "쌀, 차조, 입국, 누룩, 효모, 효소, 청호, 조릿대, 감초, 정제수",
+              "volume": "375ml"
+            }
           },
           {
             "no": 15,
@@ -969,12 +1038,18 @@
             "abv": 15,
             "maker": "술도가 제주바당",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000293&targetNm=PRODUCT",
+              "url": "/drinks/PR00000293.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000293",
               "listed_name": "맑은바당",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000293"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "약주, 청주",
+              "ingredients": "쌀(국내산), 국(밀누룩)",
+              "volume": "375ml"
+            }
           },
           {
             "no": 16,
@@ -983,12 +1058,18 @@
             "abv": 16,
             "maker": "제주고소리술익는집",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000328&targetNm=PRODUCT",
+              "url": "/drinks/PR00000328.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000328",
               "listed_name": "오메기 맑은술",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000328"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "약주, 청주",
+              "ingredients": "좁쌀, 햅쌀, 정제수, 누룩",
+              "volume": "500ml"
+            }
           },
           {
             "no": 17,
@@ -997,12 +1078,18 @@
             "abv": 16,
             "maker": "제주곶밭",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001393&targetNm=PRODUCT",
+              "url": "/drinks/PR00001393.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001393",
               "listed_name": "제주곶밭 제주메밀 맑은술",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001393"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "약주, 청주",
+              "ingredients": "정제수, 쌀, 증류원액(쌀100%), 볶은메밀, 누룩, 효모",
+              "volume": "375ml"
+            }
           }
         ],
         "photo": {
@@ -1031,12 +1118,18 @@
             "abv": 25,
             "maker": "술도가제주바당",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001296&targetNm=PRODUCT",
+              "url": "/drinks/PR00001296.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001296",
               "listed_name": "성산포소주",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001296"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "정제수, 쌀(국내산), 입국, 효모",
+              "volume": "360ml"
+            }
           },
           {
             "no": 19,
@@ -1045,12 +1138,18 @@
             "abv": 29,
             "maker": "제주샘주",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000998&targetNm=PRODUCT",
+              "url": "/drinks/PR00000998.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000998",
               "listed_name": "고소리술 (29% · 40%)",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000998"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "리큐르/기타주류",
+              "ingredients": "쌀, 차조, 입국, 누룩, 효모, 효소, 정제수, 스테비올 배당체",
+              "volume": "375ml"
+            }
           },
           {
             "no": 20,
@@ -1059,12 +1158,18 @@
             "abv": 40,
             "maker": "제주샘주",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000573&targetNm=PRODUCT",
+              "url": "/drinks/PR00000573.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000573",
               "listed_name": "고소리술 40%",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000573"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "백미, 차조, 입국, 누룩, 효모(팽창제), 정제효소, 스테비올배당체(감미료), 정제수",
+              "volume": "400-500ml"
+            }
           },
           {
             "no": 21,
@@ -1073,12 +1178,18 @@
             "abv": 40,
             "maker": "술도가제주바당",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000522&targetNm=PRODUCT",
+              "url": "/drinks/PR00000522.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000522",
               "listed_name": "메밀이슬",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000522"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "메밀(제주산), 입국(국내산), 효모, 정제수",
+              "volume": "500ml"
+            }
           }
         ],
         "photo": {
@@ -1107,12 +1218,18 @@
             "abv": 25,
             "maker": "농업회사법인 주식회사 시트러스",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001404&targetNm=PRODUCT",
+              "url": "/drinks/PR00001404.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001404",
               "listed_name": "미상25",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001404"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "감귤(제주산)증류주원액, 정제수, 스테비올배당체",
+              "volume": "350ml"
+            }
           },
           {
             "no": 23,
@@ -1121,12 +1238,18 @@
             "abv": 25,
             "maker": "시트러스",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000503&targetNm=PRODUCT",
+              "url": "/drinks/PR00000503.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000503",
               "listed_name": "귀감",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000503"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "제주산 감귤과즙, 백설탕, 액상효모, 스테비올배당체, 무수아황산",
+              "volume": "350ml"
+            }
           },
           {
             "no": 24,
@@ -1135,12 +1258,18 @@
             "abv": 40,
             "maker": "술도가제주바당",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000520&targetNm=PRODUCT",
+              "url": "/drinks/PR00000520.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000520",
               "listed_name": "키위술",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000520"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "그린키위, 골드키위",
+              "volume": "500ml"
+            }
           },
           {
             "no": 25,
@@ -1149,12 +1278,18 @@
             "abv": 40,
             "maker": "백록주가",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001272&targetNm=PRODUCT",
+              "url": "/drinks/PR00001272.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001272",
               "listed_name": "별그리안 초설감",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001272"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "감귤(제주산), 거조효모, 설탕, 정제수",
+              "volume": "350ml"
+            }
           },
           {
             "no": 26,
@@ -1163,7 +1298,8 @@
             "abv": 40,
             "maker": null,
             "photo": null,
-            "photo_missing": "더술닷컴에 등록된 제품이 없습니다('신례명주'만 있음)."
+            "photo_missing": "더술닷컴에 등록된 제품이 없습니다('신례명주'만 있음).",
+            "facts": null
           },
           {
             "no": 27,
@@ -1172,12 +1308,18 @@
             "abv": 50,
             "maker": "시트러스",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000533&targetNm=PRODUCT",
+              "url": "/drinks/PR00000533.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000533",
               "listed_name": "신례명주",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000533"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "제주산감귤, 감귤 증류주",
+              "volume": "750ml"
+            }
           }
         ],
         "photo": {
@@ -1206,12 +1348,18 @@
             "abv": 16,
             "maker": "토향",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000612&targetNm=PRODUCT",
+              "url": "/drinks/PR00000612.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000612",
               "listed_name": "녹고의 눈물",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000612"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "리큐르/기타주류",
+              "ingredients": "섬오가피",
+              "volume": "500ml"
+            }
           },
           {
             "no": 29,
@@ -1220,12 +1368,18 @@
             "abv": 40,
             "maker": "술도가제주바당",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000519&targetNm=PRODUCT",
+              "url": "/drinks/PR00000519.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000519",
               "listed_name": "제주낭만",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000519"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "쌀, 백도라지",
+              "volume": "500ml"
+            }
           },
           {
             "no": 30,
@@ -1234,12 +1388,18 @@
             "abv": 40,
             "maker": "제주커피수목원",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000523&targetNm=PRODUCT",
+              "url": "/drinks/PR00000523.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000523",
               "listed_name": "커피냑",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000523"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "커피생두, 백설탕, 효모, 정제수, 클로로겐산",
+              "volume": "200ml"
+            }
           },
           {
             "no": 31,
@@ -1248,12 +1408,18 @@
             "abv": 45,
             "maker": "제주샘주",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000553&targetNm=PRODUCT",
+              "url": "/drinks/PR00000553.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000553",
               "listed_name": "세우리",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000553"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "증류주",
+              "ingredients": "산양삼, 하수오, 구기자, 쌀",
+              "volume": "700ml"
+            }
           }
         ],
         "photo": {
@@ -1277,12 +1443,18 @@
             "abv": 14,
             "maker": "왕지케양조장",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00001197&targetNm=PRODUCT",
+              "url": "/drinks/PR00001197.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001197",
               "listed_name": "무박이일",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00001197"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "리큐르/기타주류",
+              "ingredients": "전조비수리(야관문), 정제수, 포도당, 효모",
+              "volume": "375ml"
+            }
           },
           {
             "no": 33,
@@ -1291,12 +1463,18 @@
             "abv": 16,
             "maker": "왕지케양조장",
             "photo": {
-              "url": "https://thesool.com/common/imageView.do?targetId=PR00000600&targetNm=PRODUCT",
+              "url": "/drinks/PR00000600.jpg",
               "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000600",
               "listed_name": "어우야",
-              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보",
+              "product_id": "PR00000600"
             },
-            "photo_missing": null
+            "photo_missing": null,
+            "facts": {
+              "kind": "리큐르/기타주류",
+              "ingredients": "야관문(제주산), 정제수, 포도당, 효모",
+              "volume": "365ml"
+            }
           }
         ],
         "photo": null
@@ -1309,6 +1487,6 @@
       "3. 고른 분류 안에서 술은 원하는 도수에 가까운 순서로 보여 줍니다. 도수는 분류를 바꾸지 않고, 맛 구조가 거의 같을 때만 순서를 가릅니다."
     ],
     "photo_note": "사진은 그 취향 분류의 술을 보여 주는 대표 이미지이며, 추천된 제품의 실제 사진이 아닙니다. (위키미디어 공용의 공개 라이선스 사진, 저작자 표시)",
-    "drink_photo_note": "술 사진은 더술닷컴의 같은 이름 · 같은 도수 제품 사진을 원본 주소 그대로 보여 줍니다(학습용, 출처 표시). 같은 이름의 제품을 찾지 못한 술은 사진을 넣지 않았습니다."
+    "drink_photo_note": "술 사진과 종류 · 원재료 · 용량은 더술닷컴(농림축산식품부 · 한국농수산식품유통공사)에서 같은 이름 · 같은 도수 제품을 찾아 옮긴 것입니다(학습용, 출처 표시). 같은 이름의 제품을 찾지 못한 술은 사진을 넣지 않았습니다."
   }
 }

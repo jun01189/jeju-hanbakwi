@@ -120,7 +120,8 @@ export type NoteQuestion = { key: string; question: string; options: { value: st
 // 와인처럼 고르는 취향 찾기 (GET/POST /note/taste)
 export type NoteAxisKey = "sweet" | "sour" | "body" | "intensity";
 export type NoteFinderProfile = Record<NoteAxisKey, number>;
-export type NoteDrinkPhoto = { url: string; product_url: string; listed_name: string; credit: string };
+export type NoteDrinkPhoto = { url: string; product_id: string; product_url: string; listed_name: string; credit: string };
+export type NoteDrinkFacts = { kind: string | null; ingredients: string | null; volume: string | null };
 export type NoteDrink = {
   no: number;
   id: string;
@@ -129,6 +130,7 @@ export type NoteDrink = {
   maker: string | null;
   photo: NoteDrinkPhoto | null; // 이름 · 도수가 맞는 더술닷컴 제품 사진. 없으면 null
   photo_missing: string | null;
+  facts: NoteDrinkFacts | null; // 더술닷컴 제품 정보의 종류 · 원재료 · 용량
 };
 export type NoteCategoryPhoto = { url: string; alt: string; credit: string; source: string };
 export type NoteTasteCategory = {

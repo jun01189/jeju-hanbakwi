@@ -80,11 +80,20 @@ function DrinkPhoto({ drink, className = "", showMissing = false }: { drink: Not
         src={drink.photo.url}
         alt={`${drink.name} 제품 사진`}
         loading="lazy"
-        referrerPolicy="no-referrer"
         className="h-full w-full object-contain"
       />
     </div>
   );
+}
+
+/** 더술닷컴 제품 정보의 사실(제조사 · 종류 · 원재료 · 도수)만 이어 붙인 한 줄 소개. 지어낸 맛 표현은 넣지 않습니다 */
+function introduce(drink: NoteDrink): string {
+  const f = drink.facts;
+  if (!f) return "이 술은 더술닷컴에서 같은 이름의 제품을 찾지 못해 제품 정보와 사진을 넣지 않았습니다. 양조장에 확인해 주세요.";
+  const main = f.ingredients?.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 3).join(" · ");
+  const maker = drink.maker ? `${drink.maker}에서 ` : "";
+  const what = f.kind ? `${f.kind.split(",")[0].trim()}` : "술";
+  return main ? `${maker}${main} 등으로 빚은 ${abvText(drink.abv)}의 ${what}입니다.` : `${maker}빚은 ${abvText(drink.abv)}의 ${what}입니다.`;
 }
 
 function DrinkCredit({ drink }: { drink: NoteDrink }) {
@@ -116,12 +125,26 @@ function TasteResult({ answer, info }: { answer: NoteTasteAnswer; info: NoteTast
                 <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">My Jeju Sool · 맛 구조 일치 {res.category_match}%</p>
                 <h2 className="text-3xl font-bold md:text-4xl">{drink.name}</h2>
                 {drink.maker && <p className="text-sm text-muted">{drink.maker}</p>}
+                <p className="break-keep text-sm leading-relaxed">{introduce(drink)}</p>
                 <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-serif text-2xl text-primary">{abvText(drink.abv)}</span>
                   <span className={`text-sm ${FIT_TONE[drink.abv_fit] ?? "text-muted"}`}>{drink.abv_fit}</span>
                 </p>
                 <p className="text-sm text-muted">{res.category.like}</p>
               </div>
+
+              {drink.facts && (
+                <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1.5 rounded-card bg-sand p-4 text-sm">
+                  <dt className="text-muted">종류</dt>
+                  <dd>{drink.facts.kind ?? "확인 필요"}</dd>
+                  <dt className="text-muted">원재료</dt>
+                  <dd className="break-keep">{drink.facts.ingredients ?? "확인 필요"}</dd>
+                  <dt className="text-muted">용량 · 도수</dt>
+                  <dd>
+                    {drink.facts.volume ?? "확인 필요"} · {abvText(drink.abv)}
+                  </dd>
+                </dl>
+              )}
 
               <dl className="divide-y divide-line border-y border-line text-sm">
                 {info.axes.map((axis) => (

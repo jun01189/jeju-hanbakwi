@@ -653,11 +653,20 @@ class NoteFinderProfile(BaseModel):
 
 
 class NoteDrinkPhoto(BaseModel):
-    """더술닷컴에 같은 이름 · 같은 도수로 등록된 제품의 사진(원본 주소)과 제품 정보 쪽 주소."""
+    """더술닷컴에 같은 이름 · 같은 도수로 등록된 제품의 사진과 제품 정보 쪽 주소.
+    url 은 웹에 저장한 복사본(/drinks/PR….jpg) — 더술닷컴이 다른 사이트에서 사진을 바로 불러오는 것을 막아서."""
     url: str
+    product_id: str
     product_url: str
     listed_name: str  # 더술닷컴에 적힌 제품명
     credit: str
+
+
+class NoteDrinkFacts(BaseModel):
+    """더술닷컴 제품 정보에 적힌 사실만 (모르면 null)."""
+    kind: str | None = None
+    ingredients: str | None = None
+    volume: str | None = None
 
 
 class NoteDrink(BaseModel):
@@ -668,6 +677,7 @@ class NoteDrink(BaseModel):
     maker: str | None = None  # 제조사 (더술닷컴 기준, 못 찾으면 null)
     photo: NoteDrinkPhoto | None = None  # 이름이 맞는 제품 사진. 못 찾으면 null — 다른 술 사진으로 대신하지 않음
     photo_missing: str | None = None  # 사진이 없는 까닭
+    facts: NoteDrinkFacts | None = None  # 종류 · 원재료 · 용량
 
 
 class NoteCategoryPhoto(BaseModel):
