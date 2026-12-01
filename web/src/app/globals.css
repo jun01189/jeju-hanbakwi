@@ -90,3 +90,49 @@ h2 {
     animation: none;
   }
 }
+
+/* 맛 구조 슬라이더 — 얇은 선 위의 동그란 손잡이. 채워진 길이는 --fill(%) 로 받습니다. */
+.taste-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.taste-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-primary) var(--fill, 0%), var(--color-line) var(--fill, 0%));
+}
+.taste-range::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+.taste-range::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+.taste-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -7.5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+  transition: transform 0.15s;
+}
+.taste-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-primary);
+}
+.taste-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}

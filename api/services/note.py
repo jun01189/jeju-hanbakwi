@@ -114,12 +114,13 @@ def recommend_drinks(answer: dict, limit: int = 6) -> dict:
             })
     best = ranked[0]["category"]
     return {
-        "category": {key: best[key] for key in ("id", "name", "like", "profile", "aroma")},
+        "category": {key: best.get(key) for key in ("id", "name", "like", "profile", "aroma", "photo")},
         "category_match": round(ranked[0]["match"] * 100),
         "ranking": [{"id": r["category"]["id"], "name": r["category"]["name"], "match": round(r["match"] * 100)} for r in ranked],
         "drinks": drinks[:limit],
         "rule": finder_data()["rule"],
         "note": finder_data()["note"],
+        "photo_note": finder_data()["photo_note"],
     }
 
 

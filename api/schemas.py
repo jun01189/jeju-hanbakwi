@@ -659,12 +659,21 @@ class NoteDrink(BaseModel):
     abv: int | None = None  # 도수(%). 미확인이면 null
 
 
+class NoteCategoryPhoto(BaseModel):
+    """취향 분류의 대표 이미지(실제 제품 사진 아님). 공개 라이선스 사진이라 저작자 · 원본을 함께 보여 줍니다."""
+    url: str
+    alt: str
+    credit: str
+    source: str
+
+
 class NoteTasteCategory(BaseModel):
     id: str
     name: str
     like: str
     profile: NoteFinderProfile | None = None  # 맛 정보가 부족한 분류는 null
     aroma: str | None = None
+    photo: NoteCategoryPhoto | None = None
     drinks: list[NoteDrink]
 
 
@@ -675,6 +684,7 @@ class NoteTasteInfo(BaseModel):
     aroma_types: list[str]
     categories: list[NoteTasteCategory]
     note: str
+    photo_note: str
     filters: list[NoteFilter]
 
 
@@ -709,6 +719,7 @@ class NoteTasteBest(BaseModel):
     like: str
     profile: NoteFinderProfile
     aroma: str
+    photo: NoteCategoryPhoto | None = None
 
 
 class NoteTasteResult(BaseModel):
@@ -718,6 +729,7 @@ class NoteTasteResult(BaseModel):
     drinks: list[NoteDrinkMatch]
     rule: list[str]
     note: str
+    photo_note: str
 
 
 class NoteSource(BaseModel):

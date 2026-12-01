@@ -212,3 +212,19 @@ def test_get_optional_repo_returns_none_without_settings():
     from deps import get_optional_repo
 
     assert get_optional_repo() is None
+
+
+def test_category_photos_are_credited_and_marked_representative(client):
+    """대표 이미지는 공개 라이선스 사진만 — 저작자 · 라이선스 · 원본 주소가 있고, 실제 제품 사진이 아니라고 밝힙니다."""
+    body = client.get("/note/taste").json()
+    assert "실제 제품 사진이 아닙니다" in body["photo_note"]
+    for category in body["categories"]:
+        photo = category["photo"]
+        if category["id"] == "other":
+            assert photo is None
+            continue
+        assert photo["url"].startswith("https://upload.wikimedia.org/")
+        assert "Wikimedia Commons" in photo["credit"] and any(lic in photo["credit"] for lic in ("CC0", "CC BY"))
+        assert photo["source"].startswith("https://commons.wikimedia.org/wiki/File:") and photo["alt"]
+    result = client.post("/note/taste", json={"sweet": 5, "sour": 2, "body": 2, "intensity": 4, "abv": 2}).json()
+    assert result["category"]["photo"]["url"] and result["photo_note"]

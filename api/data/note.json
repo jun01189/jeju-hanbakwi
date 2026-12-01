@@ -739,7 +739,13 @@
             "name": "바띠",
             "abv": 21
           }
-        ]
+        ],
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Jeju_hallabong.jpg/960px-Jeju_hallabong.jpg",
+          "alt": "제주 감귤나무에 열린 한라봉",
+          "credit": "Matt Kieffer · CC BY-SA 2.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Jeju_hallabong.jpg"
+        }
       },
       {
         "id": "fresh-acid",
@@ -771,7 +777,13 @@
             "name": "마셔블랑",
             "abv": 12
           }
-        ]
+        ],
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Mandarins_-_whole_and_halved.jpg/960px-Mandarins_-_whole_and_halved.jpg",
+          "alt": "반으로 자른 귤과 귤 조각",
+          "credit": "Ivar Leidus · CC BY-SA 4.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Mandarins_-_whole_and_halved.jpg"
+        }
       },
       {
         "id": "smooth-full",
@@ -815,7 +827,13 @@
             "name": "덕두도가 약주",
             "abv": 16
           }
-        ]
+        ],
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Makgeolli_4.jpg/960px-Makgeolli_4.jpg",
+          "alt": "사발에 담긴 뽀얀 막걸리",
+          "credit": "jinho kim · CC0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Makgeolli_4.jpg"
+        }
       },
       {
         "id": "grain-classic",
@@ -865,7 +883,13 @@
             "name": "제주메밀 맑은술",
             "abv": 16
           }
-        ]
+        ],
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Barley_field_at_Gapa_Island.jpg/960px-Barley_field_at_Gapa_Island.jpg",
+          "alt": "가파도의 푸른 청보리밭",
+          "credit": "Jjw · CC BY-SA 4.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Barley_field_at_Gapa_Island.jpg"
+        }
       },
       {
         "id": "clean-dry",
@@ -903,7 +927,13 @@
             "name": "메밀이슬",
             "abv": 40
           }
-        ]
+        ],
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Copper_Pot_Stills.jpg/960px-Copper_Pot_Stills.jpg",
+          "alt": "구리 증류기가 늘어선 증류소",
+          "credit": "Cmyk4317 · CC BY-SA 4.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Copper_Pot_Stills.jpg"
+        }
       },
       {
         "id": "fruit-spirit",
@@ -953,7 +983,13 @@
             "name": "신례명주",
             "abv": 50
           }
-        ]
+        ],
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Glass_of_brandy.jpg/960px-Glass_of_brandy.jpg",
+          "alt": "잔에 담긴 호박빛 과실 증류주",
+          "credit": "Mike Finn · CC BY 2.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Glass_of_brandy.jpg"
+        }
       },
       {
         "id": "unique",
@@ -991,7 +1027,13 @@
             "name": "세우리",
             "abv": 45
           }
-        ]
+        ],
+        "photo": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Coffee_Beans_macro_1.jpg/960px-Coffee_Beans_macro_1.jpg",
+          "alt": "볶은 커피 원두",
+          "credit": "Daniel Schwen · CC BY 3.0 · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Coffee_Beans_macro_1.jpg"
+        }
       },
       {
         "id": "other",
@@ -1012,7 +1054,8 @@
             "name": "어우야",
             "abv": 16
           }
-        ]
+        ],
+        "photo": null
       }
     ],
     "note": "술 목록과 도수는 제공받은 제주 전통주 목록 기준이며, 같은 이름이라도 제품·양조장·출시 시기에 따라 다를 수 있습니다. 맛 구조(단맛·산미·바디감·향)는 술 하나하나의 측정값이 아니라 취향 분류의 일반적인 경향입니다. '미확인' 도수와 기타 분류의 맛 정보는 양조장 확인이 필요합니다.",
@@ -1020,6 +1063,7 @@
       "1. 맛 구조(단맛 · 산미 · 바디감 · 향의 강도)가 가장 가까운 취향 분류를 먼저 고릅니다.",
       "2. 향의 결을 골랐다면, 결이 다른 분류는 한 단계 뒤로 밀립니다.",
       "3. 고른 분류 안에서 술은 원하는 도수에 가까운 순서로 보여 줍니다. 도수는 분류를 바꾸지 않고, 맛 구조가 거의 같을 때만 순서를 가릅니다."
-    ]
+    ],
+    "photo_note": "사진은 취향 분류를 보여 주는 대표 이미지이며, 실제 제품 사진이 아닙니다. (위키미디어 공용의 공개 라이선스 사진, 저작자 표시)"
   }
 }

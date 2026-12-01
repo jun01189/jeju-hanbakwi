@@ -121,12 +121,14 @@ export type NoteQuestion = { key: string; question: string; options: { value: st
 export type NoteAxisKey = "sweet" | "sour" | "body" | "intensity";
 export type NoteFinderProfile = Record<NoteAxisKey, number>;
 export type NoteDrink = { no: number; id: string; name: string; abv: number | null };
+export type NoteCategoryPhoto = { url: string; alt: string; credit: string; source: string };
 export type NoteTasteCategory = {
   id: string;
   name: string;
   like: string;
   profile: NoteFinderProfile | null;
   aroma: string | null;
+  photo: NoteCategoryPhoto | null;
   drinks: NoteDrink[];
 };
 export type NoteTasteInfo = {
@@ -136,6 +138,7 @@ export type NoteTasteInfo = {
   aroma_types: string[];
   categories: NoteTasteCategory[];
   note: string;
+  photo_note: string;
   filters: { axis: string; label: string; values: string[] }[];
 };
 export type NoteTasteAnswer = NoteFinderProfile & { abv: number; aroma: string };
@@ -153,6 +156,7 @@ export type NoteTasteResult = {
   drinks: NoteDrinkMatch[];
   rule: string[];
   note: string;
+  photo_note: string;
 };
 
 export type NoteSource = { label: string; url: string | null };
