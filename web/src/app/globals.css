@@ -11,16 +11,16 @@
   --color-primary-dark: #5c1520; /* 버튼 눌림·호버 */
   --color-secondary: #2c5a54; /* 제주 바다 · 이끼빛 청록: 태그, 링크 */
   --color-gold: #a8844c; /* 샴페인 골드: 작은 제목, 번호, 구분선 */
-  --color-basalt: #1c1a1b; /* 현무암: 사진 위 어두운 막 */
-  --color-cellar: #2a1117; /* 와인 저장고: 푸터 · 어두운 띠 */
+  --color-basalt: #1f1d19; /* 현무암: 사진 위 어두운 막 */
+  --color-cellar: #2c2a1d; /* 깊은 귤잎 · 나무빛 올리브: 푸터 · 어두운 띠 (첫 화면 사진에서 뽑은 색) */
   --color-moss: #5d6b55; /* 오름의 이끼빛: 보조 포인트 */
   --color-olive: #46512c; /* 올리브(귤잎 · 오름): 첫 화면 제목 · 버튼 */
   --color-olive-dark: #343d1f; /* 올리브 버튼 눌림 · 호버 */
-  --color-ink: #1c2324; /* 본문 글자 (현무암 먹색) */
-  --color-muted: #5f6b6a; /* 보조 글자 (바다 안개 속 회색) */
-  --color-line: #d3dcda; /* 테두리 (옅은 회청색) */
-  --color-sand: #e6ecea; /* 페이지 바탕 (제주 바다 안개) — 이름은 그대로 두고 값만 바꿈 */
-  --color-surface: #ffffff; /* 카드 바탕 (흰색) */
+  --color-ink: #2b2820; /* 본문 글자 (나무빛 먹색) */
+  --color-muted: #6c6455; /* 보조 글자 (마른 풀빛 회갈색) */
+  --color-line: #d9cfbf; /* 테두리 (리넨 결) */
+  --color-sand: #e9e1d4; /* 페이지 바탕 (첫 화면 사진의 하늘 · 무명천 사이 리넨빛) — 이름은 그대로 두고 값만 바꿈 */
+  --color-surface: #fdfbf7; /* 카드 바탕 (리넨 위 흰 종이) */
 
   --radius-card: 14px;
   --radius-pill: 999px;
@@ -32,15 +32,15 @@
 }
 
 /*
-  페이지 바탕: 제주 바다 안개(회청색) 위에 아주 옅은 빛 번짐 세 겹.
-  왼쪽 위는 제주 바다의 청록, 오른쪽은 와인빛, 아래는 오름의 이끼빛 — 스크롤해도 바탕은 고정됩니다.
+  페이지 바탕: 첫 화면 사진에서 뽑은 리넨빛 위에 아주 옅은 빛 번짐 세 겹.
+  왼쪽 위는 사진의 바다 안개, 오른쪽은 귤잎 올리브, 아래는 귤빛 — 스크롤해도 바탕은 고정됩니다.
 */
 body {
   background-color: var(--color-sand);
   background-image:
-    radial-gradient(1200px 700px at 0% 0%, rgb(44 90 84 / 0.14), transparent 60%),
-    radial-gradient(1000px 800px at 100% 35%, rgb(123 30 44 / 0.06), transparent 60%),
-    radial-gradient(1200px 600px at 30% 100%, rgb(93 107 85 / 0.10), transparent 65%);
+    radial-gradient(1200px 700px at 0% 0%, rgb(218 211 206 / 0.55), transparent 60%),
+    radial-gradient(1000px 800px at 100% 35%, rgb(161 156 113 / 0.16), transparent 60%),
+    radial-gradient(1200px 600px at 30% 100%, rgb(214 140 60 / 0.08), transparent 65%);
   background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);

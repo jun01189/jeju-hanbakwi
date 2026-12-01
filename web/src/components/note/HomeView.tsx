@@ -54,17 +54,19 @@ export function HomeView() {
 
   return (
     <div className="space-y-14 md:space-y-20">
-      {/* ── 메인 비주얼 — 참고 이미지처럼 창 너비 전체, 맨 위 메뉴 줄 뒤까지 이어지는 밝은 제주 풍경 · 술병 사진 ── */}
-      <section className={`${FULL_BLEED} -mt-8 flex h-[min(86svh,760px)] min-h-[560px] items-center overflow-hidden bg-[#efe9df]`}>
+      {/* ── 메인 비주얼 — 참고 이미지처럼 창 너비 전체, 맨 위 메뉴 줄 뒤까지. 태블릿 이상은 사진 본래 비율(1672:941)로 좌우가 잘리지 않게 ── */}
+      <section className={`${FULL_BLEED} -mt-8 flex h-[min(86svh,760px)] min-h-[560px] items-center overflow-hidden bg-[#efe6db] md:aspect-[1672/941] md:h-auto md:max-h-[82svh] md:min-h-[520px]`}>
         <img
           src="/hero/jeju-brewery.webp"
           alt="제주 바다와 한라산을 배경으로 놓인 막걸리 · 맑은 술 병과 잔, 귤"
           fetchPriority="high"
-          className="hero-zoom absolute inset-0 h-full w-full object-cover object-[78%_50%] md:object-[70%_50%] xl:object-center"
+          className="hero-zoom absolute inset-0 h-full w-full object-cover object-[78%_50%] md:object-center"
         />
         {/* 왼쪽 글자가 읽히도록 사진의 밝은 하늘빛을 왼쪽으로 펼치고, 메뉴 줄이 놓이는 위쪽도 살짝 밝힙니다 */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#f4efe6]/95 via-[#f4efe6]/80 to-[#f4efe6]/40 md:via-[#f4efe6]/45 md:to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#f4efe6]/80 to-transparent" aria-hidden="true" />
+        {/* 사진 아래쪽을 페이지 바탕색으로 부드럽게 이어 다음 구역과 자연스럽게 연결 */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-sand to-transparent" aria-hidden="true" />
 
         <div className="relative mx-auto w-full max-w-6xl px-6 pt-24 md:px-8 md:pt-16">
           <div className="rise-in max-w-xl space-y-6 border-l border-olive/50 pl-6 text-olive md:pl-8">
@@ -167,7 +169,7 @@ export function HomeView() {
 
       {/* ── 사계절 꽃 달력 — 와인 저장고처럼 깊은 버건디 띠 위에 샴페인 골드 글자 ── */}
       <section
-        className={`${PANEL} bg-cellar bg-[radial-gradient(900px_500px_at_15%_0%,rgb(44_90_84/0.35),transparent_60%),radial-gradient(800px_500px_at_100%_100%,rgb(123_30_44/0.55),transparent_65%)] px-6 py-14 text-white md:px-12 md:py-16`}
+        className={`${PANEL} bg-cellar bg-[radial-gradient(900px_500px_at_15%_0%,rgb(161_156_113/0.28),transparent_60%),radial-gradient(800px_500px_at_100%_100%,rgb(214_140_60/0.22),transparent_65%)] px-6 py-14 text-white md:px-12 md:py-16`}
       >
         <div className="space-y-10">
           <div className="space-y-3 text-center">
