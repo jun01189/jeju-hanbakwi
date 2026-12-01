@@ -89,3 +89,14 @@
 | 깔끔하고 드라이한 증류주 | 튤립 잔의 맑은 증류주 | Carsten Tolkmit · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:A_glass_of_tasty_grappa.jpg |
 | 과일향과 강렬한 풍미의 증류주 | 과실 증류주 한 잔 | Mike Finn · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Glass_of_brandy.jpg |
 | 독특한 향과 개성이 강한 술 | 커피 향의 칵테일 한 잔 | Missvain · CC0 | https://commons.wikimedia.org/wiki/File:Espresso_martini_-_November_2024_-_Sarah_Stierch.jpg |
+
+## 취향으로 찾기 — 술마다 제품 사진 (2026-12-01)
+
+[더술닷컴](https://thesool.com)(농림축산식품부 · 한국농수산식품유통공사)의 '우리술 검색'에서 **이름과 도수가 맞는 제품만** 골라, 그 제품 사진을 원본 주소 그대로 보여 줍니다(저장소에 파일을 넣지 않음). 화면에는 출처와 그 제품 정보 쪽 링크를 함께 둡니다.
+
+- 사진이 있는 술 29종 — 제품 번호는 `api/data/note.json` 의 `wine_finder.categories[].drinks[].photo` 에.
+- 사진을 넣지 않은 술 4종(다른 술 사진으로 대신하지 않음)
+  - 만다린 탁주 — 같은 이름의 제품이 없음(가장 가까운 '패치배치 만다린'은 다른 제품)
+  - 우도 땅콩 생전통주 — 더술닷컴의 '우도 땅콩 전통주'는 이름과 양조장이 다름
+  - 한바당 · 신례명주 마일드 — 등록된 제품이 없음
+- 주의: 더술닷컴은 "Copyright © MAFRA and aT all rights reserved" 로 표시합니다. 학습용 결과물로 출처를 밝혀 쓰고 있으며, 공개 발표 · 배포 범위가 넓어지면 운영처(061-931-0736)에 사용 허락을 받는 것이 안전합니다.

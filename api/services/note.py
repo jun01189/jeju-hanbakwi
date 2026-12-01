@@ -121,6 +121,7 @@ def recommend_drinks(answer: dict, limit: int = 6) -> dict:
         "rule": finder_data()["rule"],
         "note": finder_data()["note"],
         "photo_note": finder_data()["photo_note"],
+        "drink_photo_note": finder_data()["drink_photo_note"],
     }
 
 

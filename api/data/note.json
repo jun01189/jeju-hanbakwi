@@ -725,19 +725,43 @@
             "no": 1,
             "id": "sool-01",
             "name": "니모메",
-            "abv": 11
+            "abv": 11,
+            "maker": "제주샘주",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000323&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000323",
+              "listed_name": "니모메",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 2,
             "id": "sool-02",
             "name": "혼디주",
-            "abv": 12
+            "abv": 12,
+            "maker": "㈜시트러스",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000414&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000414",
+              "listed_name": "혼디주",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 3,
             "id": "sool-03",
             "name": "바띠",
-            "abv": 21
+            "abv": 21,
+            "maker": "제주샘주",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001255&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001255",
+              "listed_name": "바띠",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           }
         ],
         "photo": {
@@ -763,19 +787,38 @@
             "no": 4,
             "id": "sool-04",
             "name": "만다린 탁주",
-            "abv": 8
+            "abv": 8,
+            "maker": null,
+            "photo": null,
+            "photo_missing": "더술닷컴에 같은 이름의 제품이 없습니다(가장 가까운 '패치배치 만다린'은 다른 제품)."
           },
           {
             "no": 5,
             "id": "sool-05",
             "name": "만다린 약주",
-            "abv": 12
+            "abv": 12,
+            "maker": "제주곶밭",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001198&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001198",
+              "listed_name": "만다린약주",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 6,
             "id": "sool-06",
             "name": "마셔블랑",
-            "abv": 12
+            "abv": 12,
+            "maker": "시트러스",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000389&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000389",
+              "listed_name": "마셔블랑",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           }
         ],
         "photo": {
@@ -801,31 +844,61 @@
             "no": 7,
             "id": "sool-07",
             "name": "우도 땅콩 생전통주",
-            "abv": null
+            "abv": null,
+            "maker": null,
+            "photo": null,
+            "photo_missing": "더술닷컴의 '우도 땅콩 전통주'는 이름과 양조장이 달라 넣지 않았습니다."
           },
           {
             "no": 8,
             "id": "sool-08",
             "name": "한바당",
-            "abv": null
+            "abv": null,
+            "maker": null,
+            "photo": null,
+            "photo_missing": "더술닷컴에 등록된 제품이 없습니다."
           },
           {
             "no": 9,
             "id": "sool-09",
             "name": "연하",
-            "abv": 12
+            "abv": 12,
+            "maker": "이시보 양조장",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001104&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001104",
+              "listed_name": "연하",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 10,
             "id": "sool-10",
             "name": "덕두도가 탁주",
-            "abv": 15
+            "abv": 15,
+            "maker": "농업회사법인 (주)덕두도가",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001278&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001278",
+              "listed_name": "덕두도가 탁주 15도",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 11,
             "id": "sool-11",
             "name": "덕두도가 약주",
-            "abv": 16
+            "abv": 16,
+            "maker": "농업회사법인 (주)덕두도가",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001279&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001279",
+              "listed_name": "덕두도가 약주 16도",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           }
         ],
         "photo": {
@@ -851,37 +924,85 @@
             "no": 12,
             "id": "sool-12",
             "name": "성읍민속마을 오메기술",
-            "abv": 12
+            "abv": 12,
+            "maker": "술다끄는집",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000337&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000337",
+              "listed_name": "성읍민속마을 오메기술",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 13,
             "id": "sool-13",
             "name": "오메기술",
-            "abv": 13
+            "abv": 13,
+            "maker": "제주샘주",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000292&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000292",
+              "listed_name": "오메기술 (13% · 15%)",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 14,
             "id": "sool-14",
             "name": "오메기술",
-            "abv": 15
+            "abv": 15,
+            "maker": "제주샘주",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000292&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000292",
+              "listed_name": "오메기술 (13% · 15%)",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 15,
             "id": "sool-15",
             "name": "맑은바당",
-            "abv": 15
+            "abv": 15,
+            "maker": "술도가 제주바당",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000293&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000293",
+              "listed_name": "맑은바당",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 16,
             "id": "sool-16",
             "name": "오메기 맑은술",
-            "abv": 16
+            "abv": 16,
+            "maker": "제주고소리술익는집",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000328&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000328",
+              "listed_name": "오메기 맑은술",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 17,
             "id": "sool-17",
             "name": "제주메밀 맑은술",
-            "abv": 16
+            "abv": 16,
+            "maker": "제주곶밭",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001393&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001393",
+              "listed_name": "제주곶밭 제주메밀 맑은술",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           }
         ],
         "photo": {
@@ -907,25 +1028,57 @@
             "no": 18,
             "id": "sool-18",
             "name": "성산포소주",
-            "abv": 25
+            "abv": 25,
+            "maker": "술도가제주바당",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001296&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001296",
+              "listed_name": "성산포소주",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 19,
             "id": "sool-19",
             "name": "고소리술",
-            "abv": 29
+            "abv": 29,
+            "maker": "제주샘주",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000998&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000998",
+              "listed_name": "고소리술 (29% · 40%)",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 20,
             "id": "sool-20",
             "name": "고소리술",
-            "abv": 40
+            "abv": 40,
+            "maker": "제주샘주",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000573&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000573",
+              "listed_name": "고소리술 40%",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 21,
             "id": "sool-21",
             "name": "메밀이슬",
-            "abv": 40
+            "abv": 40,
+            "maker": "술도가제주바당",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000522&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000522",
+              "listed_name": "메밀이슬",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           }
         ],
         "photo": {
@@ -951,37 +1104,80 @@
             "no": 22,
             "id": "sool-22",
             "name": "미상",
-            "abv": 25
+            "abv": 25,
+            "maker": "농업회사법인 주식회사 시트러스",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001404&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001404",
+              "listed_name": "미상25",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 23,
             "id": "sool-23",
             "name": "귀감",
-            "abv": 25
+            "abv": 25,
+            "maker": "시트러스",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000503&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000503",
+              "listed_name": "귀감",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 24,
             "id": "sool-24",
             "name": "키위술",
-            "abv": 40
+            "abv": 40,
+            "maker": "술도가제주바당",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000520&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000520",
+              "listed_name": "키위술",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 25,
             "id": "sool-25",
             "name": "별그리안 초설감",
-            "abv": 40
+            "abv": 40,
+            "maker": "백록주가",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001272&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001272",
+              "listed_name": "별그리안 초설감",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 26,
             "id": "sool-26",
             "name": "신례명주 마일드",
-            "abv": 40
+            "abv": 40,
+            "maker": null,
+            "photo": null,
+            "photo_missing": "더술닷컴에 등록된 제품이 없습니다('신례명주'만 있음)."
           },
           {
             "no": 27,
             "id": "sool-27",
             "name": "신례명주",
-            "abv": 50
+            "abv": 50,
+            "maker": "시트러스",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000533&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000533",
+              "listed_name": "신례명주",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           }
         ],
         "photo": {
@@ -1007,25 +1203,57 @@
             "no": 28,
             "id": "sool-28",
             "name": "녹고의 눈물",
-            "abv": 16
+            "abv": 16,
+            "maker": "토향",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000612&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000612",
+              "listed_name": "녹고의 눈물",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 29,
             "id": "sool-29",
             "name": "제주낭만",
-            "abv": 40
+            "abv": 40,
+            "maker": "술도가제주바당",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000519&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000519",
+              "listed_name": "제주낭만",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 30,
             "id": "sool-30",
             "name": "커피냑",
-            "abv": 40
+            "abv": 40,
+            "maker": "제주커피수목원",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000523&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000523",
+              "listed_name": "커피냑",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 31,
             "id": "sool-31",
             "name": "세우리",
-            "abv": 45
+            "abv": 45,
+            "maker": "제주샘주",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000553&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000553",
+              "listed_name": "세우리",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           }
         ],
         "photo": {
@@ -1046,13 +1274,29 @@
             "no": 32,
             "id": "sool-32",
             "name": "무박이일",
-            "abv": 14
+            "abv": 14,
+            "maker": "왕지케양조장",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00001197&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001197",
+              "listed_name": "무박이일",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           },
           {
             "no": 33,
             "id": "sool-33",
             "name": "어우야",
-            "abv": 16
+            "abv": 16,
+            "maker": "왕지케양조장",
+            "photo": {
+              "url": "https://thesool.com/common/imageView.do?targetId=PR00000600&targetNm=PRODUCT",
+              "product_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000600",
+              "listed_name": "어우야",
+              "credit": "더술닷컴(농림축산식품부 · 한국농수산식품유통공사) 제품 정보"
+            },
+            "photo_missing": null
           }
         ],
         "photo": null
@@ -1064,6 +1308,7 @@
       "2. 향의 결을 골랐다면, 결이 다른 분류는 한 단계 뒤로 밀립니다.",
       "3. 고른 분류 안에서 술은 원하는 도수에 가까운 순서로 보여 줍니다. 도수는 분류를 바꾸지 않고, 맛 구조가 거의 같을 때만 순서를 가릅니다."
     ],
-    "photo_note": "사진은 그 취향 분류의 술을 보여 주는 대표 이미지이며, 추천된 제품의 실제 사진이 아닙니다. (위키미디어 공용의 공개 라이선스 사진, 저작자 표시)"
+    "photo_note": "사진은 그 취향 분류의 술을 보여 주는 대표 이미지이며, 추천된 제품의 실제 사진이 아닙니다. (위키미디어 공용의 공개 라이선스 사진, 저작자 표시)",
+    "drink_photo_note": "술 사진은 더술닷컴의 같은 이름 · 같은 도수 제품 사진을 원본 주소 그대로 보여 줍니다(학습용, 출처 표시). 같은 이름의 제품을 찾지 못한 술은 사진을 넣지 않았습니다."
   }
 }

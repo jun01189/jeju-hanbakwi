@@ -235,3 +235,32 @@ def test_axes_are_named_by_both_ends(client):
     axes = client.get("/note/taste").json()["axes"]
     assert [a["label"] for a in axes] == ["드라이 ↔ 달콤", "부드러운 ↔ 상큼한", "가벼운 ↔ 묵직한", "은은한 ↔ 강렬한"]
     assert all(a["label"] == f'{a["low"]} ↔ {a["high"]}' for a in axes)
+
+
+def test_drink_photos_match_name_and_never_borrow_another_drink(client):
+    """술 사진은 그 술 이름 · 도수와 맞는 더술닷컴 제품만. 못 찾은 술은 사진 없이 까닭을 적습니다."""
+    body = client.get("/note/taste").json()
+    drinks = [d for c in body["categories"] for d in c["drinks"]]
+    with_photo = [d for d in drinks if d["photo"]]
+    without = [d for d in drinks if not d["photo"]]
+    assert len(with_photo) == 29 and len(without) == 4
+    assert {d["name"] for d in without} == {"만다린 탁주", "우도 땅콩 생전통주", "한바당", "신례명주 마일드"}
+    assert all(d["photo_missing"] for d in without)
+    for d in with_photo:
+        photo = d["photo"]
+        assert photo["url"].startswith("https://thesool.com/common/imageView.do?targetId=PR")
+        assert photo["product_url"].endswith(photo["url"].split("targetId=")[1].split("&")[0])
+        assert "더술닷컴" in photo["credit"] and d["maker"]
+        # 더술닷컴 제품명에 우리 목록의 이름이 (띄어쓰기를 빼고) 들어 있어야 합니다
+        assert d["name"].replace(" ", "") in photo["listed_name"].replace(" ", ""), (d["name"], photo["listed_name"])
+    # 같은 이름이라도 도수가 다르면 다른 제품: 고소리술 29% 와 40%
+    gosori = {d["abv"]: d["photo"]["url"] for d in drinks if d["name"] == "고소리술"}
+    assert gosori[29] != gosori[40]
+    assert "더술닷컴" in body["drink_photo_note"]
+
+
+def test_result_drink_carries_its_own_photo(client):
+    result = client.post("/note/taste", json={"sweet": 5, "sour": 2, "body": 2, "intensity": 4, "abv": 2, "aroma": "과일·꽃"}).json()
+    top = result["drinks"][0]
+    assert top["name"] in ("혼디주", "니모메") and top["photo"]["url"] and top["maker"]
+    assert result["drink_photo_note"]
