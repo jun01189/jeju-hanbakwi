@@ -65,7 +65,17 @@ function TasteSlider({
  * 술 사진 — 그 술 이름 · 도수와 맞는 더술닷컴 제품 사진만 씁니다. 없으면 다른 술 사진으로 대신하지 않고 '사진 없음'.
  * 병 사진은 가로세로 비율이 제각각이라 잘라 내지 않고(contain) 흰 바탕에 통째로 보여 줍니다.
  */
-function DrinkPhoto({ drink, className = "", showMissing = false }: { drink: NoteDrink; className?: string; showMissing?: boolean }) {
+function DrinkPhoto({
+  drink,
+  className = "",
+  showMissing = false,
+  eager = false,
+}: {
+  drink: NoteDrink;
+  className?: string;
+  showMissing?: boolean;
+  eager?: boolean; // 결과의 주인공 사진은 바로 불러옴(목록 사진은 화면에 보일 때 불러옴)
+}) {
   if (!drink.photo) {
     return (
       <div className={`flex flex-col items-center justify-center gap-1 bg-sand p-3 text-center ${className}`}>
@@ -79,7 +89,7 @@ function DrinkPhoto({ drink, className = "", showMissing = false }: { drink: Not
       <img
         src={drink.photo.url}
         alt={`${drink.name} 제품 사진`}
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
         className="h-full w-full object-contain"
       />
     </div>
@@ -116,7 +126,7 @@ function TasteResult({ answer, info }: { answer: NoteTasteAnswer; info: NoteTast
         return (
           <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr]">
             <div className="relative border-b border-line md:border-b-0 md:border-r">
-              <DrinkPhoto drink={drink} showMissing className="aspect-[4/5] w-full p-6 md:aspect-auto md:h-full md:min-h-[440px]" />
+              <DrinkPhoto drink={drink} showMissing eager className="aspect-[4/5] w-full p-6 md:aspect-auto md:h-full md:min-h-[440px]" />
               <span className="absolute left-4 top-4 rounded-pill bg-primary px-3 py-1 text-[11px] font-semibold text-white">{res.category.name}</span>
             </div>
 
