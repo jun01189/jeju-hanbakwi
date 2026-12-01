@@ -1,7 +1,7 @@
 "use client";
 
 // 기획안 6-4 공통 푸터. 문구는 서버(GET /note)에서 받고, 서버에 닿지 못해도 학습용 표시와 건강 경고는 항상 보입니다.
-// 현무암 색 띠 위에 두어 페이지 끝을 단단하게 마무리합니다.
+// 와인 저장고 색(cellar) 띠 위에 두어 페이지 끝을 깊고 단단하게 마무리합니다.
 import Link from "next/link";
 import { ServerStatusBadge } from "@/components/ServerStatusBadge";
 import { useNoteHome } from "@/hooks/useNote";
@@ -23,7 +23,7 @@ export function SiteFooter() {
   const notice = data?.notice ?? FALLBACK;
 
   return (
-    <footer className="bg-basalt text-white/70">
+    <footer className="bg-cellar bg-[radial-gradient(900px_400px_at_0%_0%,rgb(44_90_84/0.30),transparent_60%)] text-white/70">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[1.2fr_1fr]">
         <div className="space-y-3">
           <p className="font-serif text-2xl font-bold text-white">{BRAND.name}</p>

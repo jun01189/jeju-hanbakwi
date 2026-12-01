@@ -20,13 +20,13 @@ const FLOWS = [
 ];
 
 const SEASON_ACCENT: Record<string, { dot: string; label: string }> = {
-  겨울: { dot: "bg-[#9e2f35]", label: "Winter" },
+  겨울: { dot: "bg-[#c2414b]", label: "Winter" },
   봄: { dot: "bg-[#d9b23a]", label: "Spring" },
   가을: { dot: "bg-[#cfcac0]", label: "Autumn" },
 };
 
 const MENU_NOTES = [
-  "계절 · 음식 · 상황 · 이야기로 고르는 나의 제주 술",
+  "맛 구조와 도수로 고르는 나의 제주 술 한 가지",
   "꽃술 3종과 푸드페어링 4종의 테이스팅 노트",
   "판매처 · 선물 꾸러미 · 구매 안내",
   "탐라와 아락, 고려에서 이어진 증류주의 길",
@@ -168,28 +168,32 @@ export function HomeView() {
         <PhotoCredit photo={BAND_PHOTO} className="absolute bottom-3 right-4" />
       </section>
 
-      {/* ── 사계절 꽃 달력 ── */}
-      <section className="space-y-10">
-        <div className="space-y-3 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Flower Calendar</p>
-          <h2 className="text-3xl font-bold md:text-4xl">제주 사계절 꽃 달력</h2>
-          <p className="text-muted">겨울 동백에서 봄 유채, 가을 메밀까지 — 꽃술에 담긴 계절</p>
+      {/* ── 사계절 꽃 달력 — 와인 저장고처럼 깊은 버건디 띠 위에 샴페인 골드 글자 ── */}
+      <section
+        className={`${FULL_BLEED} overflow-hidden bg-cellar bg-[radial-gradient(900px_500px_at_15%_0%,rgb(44_90_84/0.35),transparent_60%),radial-gradient(800px_500px_at_100%_100%,rgb(123_30_44/0.55),transparent_65%)] py-20 text-white md:py-28`}
+      >
+        <div className="mx-auto max-w-6xl space-y-12 px-4">
+          <div className="space-y-3 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Flower Calendar</p>
+            <h2 className="text-3xl font-bold md:text-4xl">제주 사계절 꽃 달력</h2>
+            <p className="text-white/70">겨울 동백에서 봄 유채, 가을 메밀까지 — 꽃술에 담긴 계절</p>
+          </div>
+          <ol className="grid gap-8 md:grid-cols-3">
+            {(data?.flowers ?? []).map((flower) => {
+              const accent = SEASON_ACCENT[flower.season];
+              return (
+                <li key={flower.id} className="space-y-4 border-t border-gold/50 pt-6">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
+                    <span className={`h-2.5 w-2.5 rounded-pill ${accent?.dot ?? "bg-gold"}`} aria-hidden="true" />
+                    {accent?.label} · {flower.season}
+                  </p>
+                  <h3 className="font-serif text-3xl font-bold text-gold">{flower.name}</h3>
+                  <p className="text-sm leading-relaxed text-white/75">{flower.story}</p>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-        <ol className="grid gap-6 md:grid-cols-3">
-          {(data?.flowers ?? []).map((flower) => {
-            const accent = SEASON_ACCENT[flower.season];
-            return (
-              <li key={flower.id} className="space-y-4 border-t border-ink pt-6">
-                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-muted">
-                  <span className={`h-2.5 w-2.5 rounded-pill ${accent?.dot ?? "bg-gold"}`} aria-hidden="true" />
-                  {accent?.label} · {flower.season}
-                </p>
-                <h3 className="font-serif text-3xl font-bold">{flower.name}</h3>
-                <p className="text-sm leading-relaxed text-muted">{flower.story}</p>
-              </li>
-            );
-          })}
-        </ol>
       </section>
 
       {/* ── 메뉴 목차 ── */}
