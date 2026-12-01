@@ -47,14 +47,16 @@ def product(product_id: str):
 
 
 @router.get("/taste", response_model=NoteTasteInfo)
-def taste_questions():
+def taste_info():
+    """와인처럼 고르는 취향 찾기의 기준(맛 축 · 도수 단계 · 향의 결)과 취향 분류 8가지 · 술 33종, 탐라아라길 제품 태그."""
     data = note.load_data()
-    return {"questions": data["taste_quiz"], "filters": data["filters"]}
+    return {**note.finder_data(), "filters": data["filters"]}
 
 
 @router.post("/taste", response_model=NoteTasteResult)
 def taste(answer: NoteTasteAnswer):
-    return note.recommend_taste(answer.model_dump())
+    """고른 맛 구조와 가까운 술을 일치율 순으로 돌려줍니다."""
+    return note.recommend_drinks(answer.model_dump())
 
 
 @router.get("/shops", response_model=NoteShops)

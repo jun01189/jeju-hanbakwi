@@ -32,29 +32,79 @@ def test_food_pairing_products_do_not_claim_a_food(client):
 
 def test_no_drinking_amount_question_and_no_banned_words():
     data = note.load_data()
-    questions = " ".join(q["question"] for q in data["taste_quiz"] + data["trip_quiz"])
+    questions = " ".join(q["question"] for q in data["trip_quiz"])
     assert "얼마나 마시" not in questions
+    labels = " ".join(a["label"] for a in data["wine_finder"]["axes"])
+    assert "양" not in labels  # 마시는 양을 묻는 축은 없습니다
     text = note.DATA_FILE.read_text(encoding="utf-8")
     for banned in ("원샷", "한잔 더", "술술", "숙취", "몸에 좋은", "드라이브"):
         assert banned not in text
 
 
-# ---------- ① 취향 찾기 ----------
-def test_taste_spring_flower_picks_yuchae(client):
-    body = client.post("/note/taste", json={"season": "봄", "food": "꽃과 풍경", "situation": "선물용", "story": "자연"}).json()
-    assert body["results"][0]["id"] == "flower-yuchae"
-    assert body["headline"] == "유채꽃 들판의 봄"
-    assert "유채꽃 들판의 봄" in body["message"]
+# ---------- ① 취향 찾기 (와인처럼) ----------
+def test_taste_info_has_33_drinks_in_8_categories(client):
+    body = client.get("/note/taste").json()
+    assert len(body["categories"]) == 8
+    drinks = [d for c in body["categories"] for d in c["drinks"]]
+    assert len(drinks) == 33 and [d["no"] for d in drinks] == list(range(1, 34))
+    assert [a["key"] for a in body["axes"]] == ["sweet", "sour", "body", "intensity"]
+    assert len(body["abv_levels"]) == 5 and body["filters"]
 
 
-def test_taste_food_picks_pairing_series(client):
-    body = client.post("/note/taste", json={"season": "여름", "food": "제주 음식", "situation": "식사 자리", "story": "사람"}).json()
-    assert body["results"][0]["series"] == "푸드페어링"
-    assert 1 <= len(body["results"]) <= 2
+def test_unknown_abv_stays_null_and_other_has_no_profile():
+    cats = {c["id"]: c for c in note.finder_data()["categories"]}
+    udo = next(d for d in cats["smooth-full"]["drinks"] if d["name"] == "우도 땅콩 생전통주")
+    assert udo["abv"] is None
+    assert cats["other"]["profile"] is None
 
 
-def test_taste_rejects_unknown_answer(client):
-    assert client.post("/note/taste", json={"season": "장마", "food": "제주 음식", "situation": "선물용", "story": "신화"}).status_code == 422
+def _top(client, **answer):
+    return client.post("/note/taste", json=answer).json()
+
+
+def test_sweet_fruity_low_abv_picks_sweet_category(client):
+    body = _top(client, sweet=5, sour=2, body=2, intensity=4, abv=2, aroma="과일·꽃")
+    assert body["category"]["id"] == "sweet-fruit"
+    assert body["drinks"][0]["name"] in ("혼디주", "니모메")
+
+
+def test_fresh_acid_lowest_abv_picks_mandarin_takju(client):
+    body = _top(client, sweet=2, sour=5, body=2, intensity=3, abv=1, aroma="과일·꽃")
+    assert body["drinks"][0]["name"] == "만다린 탁주"
+
+
+def test_clean_dry_high_abv_picks_distilled(client):
+    body = _top(client, sweet=0, sour=0, body=2, intensity=2, abv=5, aroma="깔끔")
+    assert body["category"]["id"] == "clean-dry"
+    assert body["drinks"][0]["abv"] == 40
+
+
+def test_herbal_strong_picks_unique(client):
+    body = _top(client, sweet=1, sour=1, body=3, intensity=5, abv=5, aroma="허브·약초·커피")
+    assert body["category"]["id"] == "unique"
+
+
+def test_grain_mid_abv_picks_grain(client):
+    body = _top(client, sweet=1, sour=2, body=3, intensity=2, abv=2, aroma="곡물·누룩")
+    assert body["category"]["id"] == "grain-classic"
+
+
+def test_other_category_is_never_recommended(client):
+    for abv in range(1, 6):
+        body = _top(client, sweet=3, sour=3, body=3, intensity=3, abv=abv)
+        assert all(d["category_id"] != "other" for d in body["drinks"])
+
+
+def test_matches_are_sorted_and_in_range(client):
+    body = _top(client, sweet=3, sour=1, body=4, intensity=1, abv=3)
+    matches = [d["match"] for d in body["drinks"]]
+    assert matches == sorted(matches, reverse=True) and all(0 <= m <= 100 for m in matches)
+    assert len(body["drinks"]) == 6
+
+
+def test_taste_rejects_out_of_range(client):
+    assert client.post("/note/taste", json={"sweet": 6, "sour": 0, "body": 0, "intensity": 0, "abv": 1}).status_code == 422
+    assert client.post("/note/taste", json={"sweet": 1, "sour": 0, "body": 0, "intensity": 0, "abv": 0}).status_code == 422
 
 
 # ---------- ③ 판매처 ----------

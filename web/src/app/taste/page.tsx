@@ -1,4 +1,4 @@
-// ① 취향으로 찾기 — 기획안 1장. 향 · 맛 · 음식 · 상황 · 이야기처럼 익숙한 기준으로 고릅니다(도수·양 기준 없음).
+// ① 취향으로 찾기 — 와인처럼 맛 구조와 도수의 높낮이로 제주 전통주 33종 가운데 고릅니다(마시는 양은 묻지 않음).
 import type { Metadata } from "next";
 import { AdultOnly } from "@/components/note/AdultOnly";
 import { TasteView } from "@/components/note/TasteView";
@@ -11,7 +11,7 @@ export default function TastePage() {
       <section className="space-y-2">
         <h1 className="text-2xl font-extrabold md:text-3xl">취향으로 찾기</h1>
         <p className="max-w-2xl text-muted">
-          &ldquo;전통주는 어렵다&rdquo;는 생각 대신, 좋아하는 계절과 제주 이야기로 나에게 맞는 술을 골라 보세요.
+          와인을 고르듯 단맛 · 산미 · 바디감 · 향 · 도수의 높낮이로, 제주 전통주 33종 가운데 나에게 맞는 술을 찾아보세요.
         </p>
       </section>
       <AdultOnly>

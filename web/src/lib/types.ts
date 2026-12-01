@@ -116,8 +116,34 @@ export type NoteProductDetail = NoteProductSummary & {
 };
 
 export type NoteQuestion = { key: string; question: string; options: { value: string; label: string }[] };
-export type NoteTasteInfo = { questions: NoteQuestion[]; filters: { axis: string; label: string; values: string[] }[] };
-export type NoteTasteResult = { headline: string; message: string; results: NoteProductSummary[]; story: string };
+
+// 와인처럼 고르는 취향 찾기 (GET/POST /note/taste)
+export type NoteAxisKey = "sweet" | "sour" | "body" | "intensity";
+export type NoteFinderProfile = Record<NoteAxisKey, number>;
+export type NoteDrink = { no: number; id: string; name: string; abv: number | null };
+export type NoteTasteCategory = {
+  id: string;
+  name: string;
+  like: string;
+  profile: NoteFinderProfile | null;
+  aroma: string | null;
+  drinks: NoteDrink[];
+};
+export type NoteTasteInfo = {
+  axes: { key: NoteAxisKey; label: string; low: string; high: string }[];
+  abv_levels: { level: number; label: string; target: number }[];
+  aroma_types: string[];
+  categories: NoteTasteCategory[];
+  note: string;
+  filters: { axis: string; label: string; values: string[] }[];
+};
+export type NoteTasteAnswer = NoteFinderProfile & { abv: number; aroma: string };
+export type NoteDrinkMatch = NoteDrink & { category_id: string; category_name: string; match: number };
+export type NoteTasteResult = {
+  category: Omit<NoteTasteCategory, "drinks"> & { profile: NoteFinderProfile; aroma: string };
+  drinks: NoteDrinkMatch[];
+  note: string;
+};
 
 export type NoteSource = { label: string; url: string | null };
 export type NoteShop = {

@@ -7,6 +7,7 @@ import type {
   NoteProductDetail,
   NoteProductSummary,
   NoteShops,
+  NoteTasteAnswer,
   NoteTasteInfo,
   NoteTasteResult,
   NoteTripAnswer,
@@ -83,7 +84,7 @@ export const getNoteHome = () => request<NoteHome>("/note");
 export const getNoteProducts = () => request<NoteProductSummary[]>("/note/products");
 export const getNoteProduct = (id: string) => request<NoteProductDetail>(`/note/products/${encodeURIComponent(id)}`);
 export const getNoteTaste = () => request<NoteTasteInfo>("/note/taste");
-export const postNoteTaste = (answer: Record<string, string>) =>
+export const postNoteTaste = (answer: NoteTasteAnswer) =>
   request<NoteTasteResult>("/note/taste", { method: "POST", body: answer });
 export const getNoteShops = () => request<NoteShops>("/note/shops");
 export const getNoteBrewery = () => request<NoteBrewery>("/note/brewery");

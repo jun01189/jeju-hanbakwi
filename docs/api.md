@@ -202,8 +202,8 @@
 | `GET /note` | `{ notice{learning, health, source, brand_use, adult}, hero{title, poem[], poem_note}, flowers[{id, name, season, story}] }` |
 | `GET /note/products` | `[{ id, series("꽃술"·"푸드페어링"), name, tags{flower, season, situation[], story}, poem, headline }]` 7종 |
 | `GET /note/products/{id}` | 위 + `story, kind, abv, ingredients, origin, volume, taste{sweet, sour, aroma, body, finish}, notes{first, palate, finish}, pairing, serving{temperature, glass, storage}, checked_at` (확인 전 `null`). 없으면 404 |
-| `GET /note/taste` | `{ questions[{key, question, options[{value, label}]}], filters[{axis, label, values[]}] }` |
-| `POST /note/taste` | 본문 `{ season, food, situation, story }` → `{ headline, message, results[제품 1~2종], story }`. 모르는 값은 422 |
+| `GET /note/taste` | 와인처럼 고르는 취향 찾기: `{ axes[{key, label, low, high}], abv_levels[{level, label, target}], aroma_types[], categories[{id, name, like, profile{sweet, sour, body, intensity} \| null, aroma, drinks[{no, id, name, abv}]}], note, filters[] }` — 취향 분류 8가지 · 술 33종. `abv` 미확인은 `null`, 기타 분류는 `profile: null` |
+| `POST /note/taste` | 본문 `{ sweet, sour, body, intensity (각 0~5), abv (1~5 단계), aroma ("상관없음"·"과일·꽃"·"곡물·누룩"·"허브·약초·커피"·"깔끔") }` → `{ category{id, name, like, profile, aroma}, drinks[{no, id, name, abv, category_id, category_name, match}] (6개, 일치율 순), note }`. 일치율 = 맛 구조 60% · 도수 25% · 향의 결 15%. 범위 밖은 422 |
 | `GET /note/shops` | `{ official[], official_status, online_notice, regions[], types[], gift{title, body, items, price}, reference_note, reference[{id, name, region, type, address, phone, hours, items, checked_at, source}] }` — `official` 은 기업 확인 전까지 빈 목록 |
 | `GET /note/brewery` | `{ name_story[], timeline[], company[], company_source, process[], process_note, visit{open, hours, reservation, programs, map_query, transit, transit_url}, experiences[], fixed_notices[] }` |
 | `GET /note/trip` | `{ questions[], notice, source }` |

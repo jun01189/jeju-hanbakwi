@@ -1,7 +1,7 @@
 """「제주 술 이야기 노트」가 하는 일. 자료는 data/note.json (기획안을 따름).
 
 DB 를 부르지 않는 순수한 계산만 둡니다. 여행 코스에 붙일 관광지는 주소(routers/note.py)가 DB 에서 받아 넘겨줍니다.
-  - 취향 찾기: 고른 답(계절 · 음식 · 상황 · 이야기)과 제품 태그가 맞는 만큼 점수를 매겨 1~2종을 고릅니다
+  - 취향 찾기: 와인처럼 단맛 · 산미 · 바디감 · 향의 강도 · 도수를 높낮이로 골라, 제주 전통주 33종과 맛 구조를 비교합니다
   - 여행 추천: 여행 스타일 · 계절이 맞는 코스를 고르고, 정류장을 DB 관광지와 이어 붙입니다
 """
 
@@ -31,34 +31,53 @@ def find_product(product_id: str) -> dict | None:
     return next((p for p in load_data()["products"] if p["id"] == product_id), None)
 
 
-# ---------- 취향 찾기 ----------
-def taste_score(product: dict, answer: dict) -> int:
-    tags = product["tags"]
-    score = 0
-    if answer.get("season") and tags["season"] == answer["season"]:
-        score += 3
-    if answer.get("food") == "제주 음식" and product["series"] == "푸드페어링":
-        score += 2
-    if answer.get("food") == "꽃과 풍경" and product["series"] == "꽃술":
-        score += 2
-    if answer.get("situation") in tags["situation"]:
-        score += 1
-    if answer.get("story") and tags["story"] == answer["story"]:
-        score += 1
-    return score
+# ---------- 취향 찾기 (와인처럼 맛 구조로) ----------
+# 단맛 · 산미 · 바디감 · 향의 강도(각 0~5)는 취향 분류의 맛 구조와 비교하고,
+# 도수(1~5 단계)는 술 하나하나의 실제 도수와 비교하고, 향의 결(과일 · 곡물 · 허브 · 깔끔)은 맞으면 가산합니다.
+TASTE_AXES = ("sweet", "sour", "body", "intensity")
+MAX_TASTE_DISTANCE = len(TASTE_AXES) * 5**2
+WEIGHT_TASTE, WEIGHT_ABV, WEIGHT_AROMA = 0.6, 0.25, 0.15
+ABV_SPAN = 35  # 이만큼(%) 차이 나면 도수 점수 0
+UNKNOWN_ABV_PENALTY = 0.5  # 도수 미확인 술은 중간 점수(맞는지 모르므로 높게도 낮게도 주지 않음)
 
 
-def recommend_taste(answer: dict) -> dict:
-    """점수가 높은 제품 1~2종. 2등이 1등과 같은 점수일 때만 함께 보여 줍니다(억지로 두 개를 채우지 않음)."""
-    products = load_data()["products"]
-    ranked = sorted(products, key=lambda p: taste_score(p, answer), reverse=True)  # 같은 점수면 원래 순서 유지
-    best = ranked[0]
-    picks = [best] + [p for p in ranked[1:2] if taste_score(p, answer) == taste_score(best, answer)]
+def finder_data() -> dict:
+    return load_data()["wine_finder"]
+
+
+def abv_target(level: int) -> int:
+    return next(item["target"] for item in finder_data()["abv_levels"] if item["level"] == level)
+
+
+def drink_match(category: dict, abv: int | None, answer: dict) -> int:
+    """0~100 일치율. 맛 정보가 없는 분류(profile 없음)는 계산하지 않습니다(None 을 넘기지 않도록 호출 쪽에서 거름)."""
+    profile = category["profile"]
+    taste = sum((answer[key] - profile[key]) ** 2 for key in TASTE_AXES) / MAX_TASTE_DISTANCE
+    abv_gap = UNKNOWN_ABV_PENALTY if abv is None else min(abs(abv - abv_target(answer["abv"])) / ABV_SPAN, 1)
+    wanted = answer.get("aroma") or "상관없음"
+    aroma_gap = 0 if wanted == "상관없음" or wanted == category["aroma"] else 1
+    return round((1 - (WEIGHT_TASTE * taste + WEIGHT_ABV * abv_gap + WEIGHT_AROMA * aroma_gap)) * 100)
+
+
+def recommend_drinks(answer: dict, limit: int = 6) -> dict:
+    """맛 구조가 있는 분류의 술을 일치율 순으로. 가장 잘 맞는 술의 분류를 '나의 취향'으로 보여 줍니다."""
+    scored = []
+    for category in finder_data()["categories"]:
+        if not category["profile"]:
+            continue  # 기타 분류는 맛 정보가 없어 추천에서 뺍니다
+        for drink in category["drinks"]:
+            scored.append({
+                **drink,
+                "category_id": category["id"],
+                "category_name": category["name"],
+                "match": drink_match(category, drink["abv"], answer),
+            })
+    scored.sort(key=lambda d: (-d["match"], d["no"]))  # 같은 점수면 목록 번호 순
+    best = next(c for c in finder_data()["categories"] if c["id"] == scored[0]["category_id"])
     return {
-        "headline": best["headline"],
-        "message": f"당신의 취향은 '{best['headline']}'. {best['name']} 이야기를 읽어 보세요.",
-        "results": [product_summary(p) for p in picks],
-        "story": best["story"],
+        "category": {key: best[key] for key in ("id", "name", "like", "profile", "aroma")},
+        "drinks": scored[:limit],
+        "note": finder_data()["note"],
     }
 
 

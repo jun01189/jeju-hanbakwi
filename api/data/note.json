@@ -9,163 +9,443 @@
   },
   "hero": {
     "title": "제주 술 이야기 노트",
-    "poem": ["겨울 동백 붉은 숨,", "봄 유채 노란 바람,", "가을 메밀 하얀 들 —", "제주의 계절을 한 잔의 이야기로 읽습니다."],
+    "poem": [
+      "겨울 동백 붉은 숨,",
+      "봄 유채 노란 바람,",
+      "가을 메밀 하얀 들 —",
+      "제주의 계절을 한 잔의 이야기로 읽습니다."
+    ],
     "poem_note": "자체 창작 시 구절"
   },
   "flowers": [
-    {"id": "dongbaek", "name": "동백", "season": "겨울", "story": "겨울 숲과 마을 돌담을 붉게 물들이는 꽃. 꽃송이째 떨어져 길 위에서 한 번 더 핍니다."},
-    {"id": "yuchae", "name": "유채", "season": "봄", "story": "봄이면 오름 아래 밭과 해안 길을 노랗게 덮어, 제주의 봄을 가장 먼저 알립니다."},
-    {"id": "memil", "name": "메밀", "season": "가을", "story": "제주는 메밀을 한 해 두 번 가꿉니다. 가을 들판의 하얀 메밀꽃은 바람 많은 섬의 풍경이 됩니다."}
+    {
+      "id": "dongbaek",
+      "name": "동백",
+      "season": "겨울",
+      "story": "겨울 숲과 마을 돌담을 붉게 물들이는 꽃. 꽃송이째 떨어져 길 위에서 한 번 더 핍니다."
+    },
+    {
+      "id": "yuchae",
+      "name": "유채",
+      "season": "봄",
+      "story": "봄이면 오름 아래 밭과 해안 길을 노랗게 덮어, 제주의 봄을 가장 먼저 알립니다."
+    },
+    {
+      "id": "memil",
+      "name": "메밀",
+      "season": "가을",
+      "story": "제주는 메밀을 한 해 두 번 가꿉니다. 가을 들판의 하얀 메밀꽃은 바람 많은 섬의 풍경이 됩니다."
+    }
   ],
   "products": [
     {
-      "id": "flower-dongbaek", "series": "꽃술", "name": "꽃술 · 동백꽃",
-      "tags": {"flower": "동백", "season": "겨울", "situation": ["선물용", "여행 기념"], "story": "자연"},
+      "id": "flower-dongbaek",
+      "series": "꽃술",
+      "name": "꽃술 · 동백꽃",
+      "tags": {
+        "flower": "동백",
+        "season": "겨울",
+        "situation": [
+          "선물용",
+          "여행 기념"
+        ],
+        "story": "자연"
+      },
       "poem": "눈 내린 숲에 떨어진 붉은 꽃 한 송이, 겨울 제주의 숨을 담았습니다.",
       "story": "동백은 제주의 겨울을 대표하는 꽃입니다. 겨울 제주의 붉은 동백 숲 이야기를 담은 꽃술입니다.",
       "headline": "동백 숲의 겨울"
     },
     {
-      "id": "flower-yuchae", "series": "꽃술", "name": "꽃술 · 유채꽃",
-      "tags": {"flower": "유채", "season": "봄", "situation": ["선물용", "여행 기념"], "story": "자연"},
+      "id": "flower-yuchae",
+      "series": "꽃술",
+      "name": "꽃술 · 유채꽃",
+      "tags": {
+        "flower": "유채",
+        "season": "봄",
+        "situation": [
+          "선물용",
+          "여행 기념"
+        ],
+        "story": "자연"
+      },
       "poem": "오름 아래 노란 물결, 봄바람이 먼저 건네는 인사.",
       "story": "유채꽃은 제주의 봄을 노랗게 여는 꽃입니다. 봄빛을 닮은 유채꽃 들판의 이야기를 담은 꽃술입니다.",
       "headline": "유채꽃 들판의 봄"
     },
     {
-      "id": "flower-memil", "series": "꽃술", "name": "꽃술 · 메밀꽃",
-      "tags": {"flower": "메밀", "season": "가을", "situation": ["선물용", "식사 자리"], "story": "신화"},
+      "id": "flower-memil",
+      "series": "꽃술",
+      "name": "꽃술 · 메밀꽃",
+      "tags": {
+        "flower": "메밀",
+        "season": "가을",
+        "situation": [
+          "선물용",
+          "식사 자리"
+        ],
+        "story": "신화"
+      },
       "poem": "바람 많은 섬의 가을, 소금을 뿌린 듯 하얀 메밀밭.",
       "story": "제주는 메밀을 한 해 두 번 가꾸는 섬입니다. 제주 신화(세경본풀이)에서는 농사의 신 자청비가 하늘에서 뒤늦게 가져온 씨앗이 메밀이라고 전합니다.",
       "headline": "메밀꽃 하얀 가을"
     },
     {
-      "id": "pairing-heukdon", "series": "푸드페어링", "name": "흑돈주",
-      "tags": {"flower": null, "season": null, "situation": ["식사 자리", "여행 기념"], "story": "사람"},
+      "id": "pairing-heukdon",
+      "series": "푸드페어링",
+      "name": "흑돈주",
+      "tags": {
+        "flower": null,
+        "season": null,
+        "situation": [
+          "식사 자리",
+          "여행 기념"
+        ],
+        "story": "사람"
+      },
       "poem": "제주의 식탁 위에서 완성되는 술 — 어울리는 음식은 양조장의 설명으로 채웁니다.",
       "story": "제주 음식과 함께 즐기도록 구성한 푸드페어링 술입니다. 어떤 음식과 짝인지는 제품명만으로 추측하지 않고 기업 확인 후 적습니다.",
       "headline": "제주 식탁의 한 장면"
     },
     {
-      "id": "pairing-eouya", "series": "푸드페어링", "name": "어우야주",
-      "tags": {"flower": null, "season": null, "situation": ["식사 자리"], "story": "사람"},
+      "id": "pairing-eouya",
+      "series": "푸드페어링",
+      "name": "어우야주",
+      "tags": {
+        "flower": null,
+        "season": null,
+        "situation": [
+          "식사 자리"
+        ],
+        "story": "사람"
+      },
       "poem": "음식과 술이 서로를 부르는 자리, 이야기는 식탁에서 이어집니다.",
       "story": "제주 음식과 함께 즐기도록 구성한 푸드페어링 술입니다. 정확한 제품명 표기(어우야/어우야주)와 짝이 되는 음식은 기업 확인 후 적습니다.",
       "headline": "제주 식탁의 한 장면"
     },
     {
-      "id": "pairing-jujak", "series": "푸드페어링", "name": "주작",
-      "tags": {"flower": null, "season": null, "situation": ["식사 자리"], "story": "신화"},
+      "id": "pairing-jujak",
+      "series": "푸드페어링",
+      "name": "주작",
+      "tags": {
+        "flower": null,
+        "season": null,
+        "situation": [
+          "식사 자리"
+        ],
+        "story": "신화"
+      },
       "poem": "이름에 담긴 이야기는 양조장의 목소리로 듣습니다.",
       "story": "제주 음식과 함께 즐기도록 구성한 푸드페어링 술입니다. 이름의 뜻과 짝이 되는 음식은 기업 확인 후 적습니다.",
       "headline": "제주 식탁의 한 장면"
     },
     {
-      "id": "pairing-badayu", "series": "푸드페어링", "name": "바다유",
-      "tags": {"flower": null, "season": "여름", "situation": ["식사 자리", "여행 기념"], "story": "사람"},
+      "id": "pairing-badayu",
+      "series": "푸드페어링",
+      "name": "바다유",
+      "tags": {
+        "flower": null,
+        "season": "여름",
+        "situation": [
+          "식사 자리",
+          "여행 기념"
+        ],
+        "story": "사람"
+      },
       "poem": "숨비소리 넘실대는 바다, 해녀가 길어 올린 섬의 맛을 떠올립니다.",
       "story": "제주 음식과 함께 즐기도록 구성한 푸드페어링 술입니다. 이름처럼 제주 바다와 해녀 이야기로 소개하되, 짝이 되는 음식은 기업 확인 후 적습니다.",
       "headline": "해녀가 길어 올린 바다"
     }
   ],
   "product_fields": {
-    "kind": null, "abv": null, "ingredients": null, "origin": null, "volume": null,
-    "taste": {"sweet": null, "sour": null, "aroma": null, "body": null, "finish": null},
-    "notes": {"first": null, "palate": null, "finish": null},
+    "kind": null,
+    "abv": null,
+    "ingredients": null,
+    "origin": null,
+    "volume": null,
+    "taste": {
+      "sweet": null,
+      "sour": null,
+      "aroma": null,
+      "body": null,
+      "finish": null
+    },
+    "notes": {
+      "first": null,
+      "palate": null,
+      "finish": null
+    },
     "pairing": null,
-    "serving": {"temperature": null, "glass": null, "storage": null},
+    "serving": {
+      "temperature": null,
+      "glass": null,
+      "storage": null
+    },
     "checked_at": null
   },
-  "taste_quiz": [
-    {"key": "season", "question": "좋아하는 제주의 계절은?", "options": [
-      {"value": "봄", "label": "봄 — 유채꽃 들판"}, {"value": "여름", "label": "여름 — 푸른 바다"},
-      {"value": "가을", "label": "가을 — 메밀꽃과 억새"}, {"value": "겨울", "label": "겨울 — 동백 숲"}]},
-    {"key": "food", "question": "여행에서 가장 기대되는 것은?", "options": [
-      {"value": "제주 음식", "label": "제주 음식 맛보기"}, {"value": "꽃과 풍경", "label": "꽃과 풍경 보기"}]},
-    {"key": "situation", "question": "어떤 자리에 어울리는 술을 찾나요?", "options": [
-      {"value": "선물용", "label": "선물할 사람이 있어요"}, {"value": "여행 기념", "label": "여행을 기념하고 싶어요"},
-      {"value": "식사 자리", "label": "제주 음식과 함께하는 식사 자리"}]},
-    {"key": "story", "question": "끌리는 제주 이야기는?", "options": [
-      {"value": "신화", "label": "신화 — 설문대할망과 제주 신들"}, {"value": "자연", "label": "자연 — 오름과 꽃"},
-      {"value": "사람", "label": "사람 — 해녀와 제주의 식탁"}]}
-  ],
   "filters": [
-    {"axis": "flower", "label": "꽃 향으로", "values": ["동백", "유채", "메밀"]},
-    {"axis": "food", "label": "제주 음식과 함께", "values": ["푸드페어링"]},
-    {"axis": "situation", "label": "상황으로", "values": ["선물용", "여행 기념", "식사 자리"]},
-    {"axis": "story", "label": "이야기로", "values": ["신화", "자연", "사람"]}
+    {
+      "axis": "flower",
+      "label": "꽃 향으로",
+      "values": [
+        "동백",
+        "유채",
+        "메밀"
+      ]
+    },
+    {
+      "axis": "food",
+      "label": "제주 음식과 함께",
+      "values": [
+        "푸드페어링"
+      ]
+    },
+    {
+      "axis": "situation",
+      "label": "상황으로",
+      "values": [
+        "선물용",
+        "여행 기념",
+        "식사 자리"
+      ]
+    },
+    {
+      "axis": "story",
+      "label": "이야기로",
+      "values": [
+        "신화",
+        "자연",
+        "사람"
+      ]
+    }
   ],
   "shops": {
     "official": [],
     "official_status": "판매처 정보 준비 중 — 양조장에 문의해 주세요. 영상 시점 기준 주류 제조면허가 진행 중이었으므로 현재 판매 가능 여부도 기업 확인이 필요합니다.",
     "online_notice": "전통주를 온라인으로 살 때는 성인 인증 절차가 필요합니다. 구매 링크는 기업 공식 채널이 확인되면 그곳으로만 연결합니다.",
-    "regions": ["제주시", "서귀포시", "동부", "서부", "공항·항만"],
-    "types": ["양조장 직접 방문", "특산품 판매점", "온라인 구매"],
+    "regions": [
+      "제주시",
+      "서귀포시",
+      "동부",
+      "서부",
+      "공항·항만"
+    ],
+    "types": [
+      "양조장 직접 방문",
+      "특산품 판매점",
+      "온라인 구매"
+    ],
     "gift": {
       "title": "꽃술 선물 패키지",
       "body": "과제 소개 영상에 꽃술 3종(동백·유채·메밀) 선물 패키지가 소개되었습니다. 제주 특산품과의 조합, 구성과 가격은 기업 확인 후 적습니다.",
-      "items": null, "price": null
+      "items": null,
+      "price": null
     },
     "reference_note": "아래는 탐라아라길 판매처가 아닙니다. 공개 기사·관광 정보로 확인한 제주 전통주 구매처로, 지도와 필터 기능을 보여 주기 위한 참고 정보입니다.",
     "reference": [
-      {"id": "jeju-hanjan", "name": "제주한잔 (한화리조트 제주)", "region": "제주시", "type": "특산품 판매점",
-       "address": null, "phone": null, "hours": null, "items": "제주 양조장 15곳의 전통주 30여 종",
-       "checked_at": "2026-08-06 기사 기준",
-       "source": {"label": "인사이트 기사 (2026-08-06)", "url": "https://www.insight.co.kr/news/445193"}},
-      {"id": "jeju-saemju", "name": "제주샘주 양조장", "region": "서부", "type": "양조장 직접 방문",
-       "address": "제주특별자치도 제주시 애월읍 애원로 283", "phone": "064-799-4225", "hours": "09:30~18:00 (12:00~13:00 휴게) — 방문 전 확인",
-       "items": "오메기술, 고소리술", "checked_at": "관광 정보 페이지 기준",
-       "source": {"label": "한국관광 정보 (ktriptips)", "url": "https://www.ktriptips.com/kor/tourspot/2554570"}},
-      {"id": "jeju-gosori", "name": "제주고소리술익는집", "region": "동부", "type": "양조장 직접 방문",
-       "address": "제주특별자치도 서귀포시 표선면 중산간동로 4726", "phone": null, "hours": null,
-       "items": "오메기맑은술, 고소리술", "checked_at": "장소 정보 페이지 기준",
-       "source": {"label": "wanderlog 장소 정보", "url": "https://wanderlog.com/place/details/4657791"}}
+      {
+        "id": "jeju-hanjan",
+        "name": "제주한잔 (한화리조트 제주)",
+        "region": "제주시",
+        "type": "특산품 판매점",
+        "address": null,
+        "phone": null,
+        "hours": null,
+        "items": "제주 양조장 15곳의 전통주 30여 종",
+        "checked_at": "2026-08-06 기사 기준",
+        "source": {
+          "label": "인사이트 기사 (2026-08-06)",
+          "url": "https://www.insight.co.kr/news/445193"
+        }
+      },
+      {
+        "id": "jeju-saemju",
+        "name": "제주샘주 양조장",
+        "region": "서부",
+        "type": "양조장 직접 방문",
+        "address": "제주특별자치도 제주시 애월읍 애원로 283",
+        "phone": "064-799-4225",
+        "hours": "09:30~18:00 (12:00~13:00 휴게) — 방문 전 확인",
+        "items": "오메기술, 고소리술",
+        "checked_at": "관광 정보 페이지 기준",
+        "source": {
+          "label": "한국관광 정보 (ktriptips)",
+          "url": "https://www.ktriptips.com/kor/tourspot/2554570"
+        }
+      },
+      {
+        "id": "jeju-gosori",
+        "name": "제주고소리술익는집",
+        "region": "동부",
+        "type": "양조장 직접 방문",
+        "address": "제주특별자치도 서귀포시 표선면 중산간동로 4726",
+        "phone": null,
+        "hours": null,
+        "items": "오메기맑은술, 고소리술",
+        "checked_at": "장소 정보 페이지 기준",
+        "source": {
+          "label": "wanderlog 장소 정보",
+          "url": "https://wanderlog.com/place/details/4657791"
+        }
+      }
     ]
   },
   "brewery": {
     "name_story": [
-      {"word": "탐라", "meaning": "제주의 옛 이름"},
-      {"word": "아락", "meaning": "전통 증류소주를 뜻하는 이름"}
+      {
+        "word": "탐라",
+        "meaning": "제주의 옛 이름"
+      },
+      {
+        "word": "아락",
+        "meaning": "전통 증류소주를 뜻하는 이름"
+      }
     ],
     "timeline": [
-      {"era": "고려", "title": "증류주가 전해진 길", "body": "고려 시대에 증류주가 처음 전해진 세 곳 중 하나가 제주라고 전해집니다."},
-      {"era": "설립", "title": "유산을 잇는 양조장", "body": "제주 전통주의 유산을 이어 가기 위해 탐라아라길 농업회사법인이 세워졌습니다. (설립 연도는 기업 확인)"},
-      {"era": "현재", "title": "꽃술과 푸드페어링", "body": "동백·유채·메밀 꽃술 3종과 제주 음식과 어울리는 푸드페어링 4종을 소개합니다. 영상 시점 기준 주류 제조면허를 진행 중이었습니다."}
+      {
+        "era": "고려",
+        "title": "증류주가 전해진 길",
+        "body": "고려 시대에 증류주가 처음 전해진 세 곳 중 하나가 제주라고 전해집니다."
+      },
+      {
+        "era": "설립",
+        "title": "유산을 잇는 양조장",
+        "body": "제주 전통주의 유산을 이어 가기 위해 탐라아라길 농업회사법인이 세워졌습니다. (설립 연도는 기업 확인)"
+      },
+      {
+        "era": "현재",
+        "title": "꽃술과 푸드페어링",
+        "body": "동백·유채·메밀 꽃술 3종과 제주 음식과 어울리는 푸드페어링 4종을 소개합니다. 영상 시점 기준 주류 제조면허를 진행 중이었습니다."
+      }
     ],
     "company": [
-      {"label": "기업명", "value": "탐라아라길 농업회사법인(주)"},
-      {"label": "대표자", "value": "장미현"},
-      {"label": "소재지", "value": "제주특별자치도 제주시 구좌읍 (상세 주소 기업 확인)"},
-      {"label": "주요 사업", "value": "전통주 제조·판매, 제주 특산품 유통, 농산물 도소매"}
+      {
+        "label": "기업명",
+        "value": "탐라아라길 농업회사법인(주)"
+      },
+      {
+        "label": "대표자",
+        "value": "장미현"
+      },
+      {
+        "label": "소재지",
+        "value": "제주특별자치도 제주시 구좌읍 (상세 주소 기업 확인)"
+      },
+      {
+        "label": "주요 사업",
+        "value": "전통주 제조·판매, 제주 특산품 유통, 농산물 도소매"
+      }
     ],
     "company_source": "탐라아라길 기업 과제 소개 영상",
     "process": [
-      {"step": "원료", "body": "술의 바탕이 되는 곡물과 제주 재료를 고릅니다."},
-      {"step": "발효", "body": "누룩과 함께 발효해 술의 맛과 향을 만듭니다."},
-      {"step": "증류", "body": "발효한 술을 끓여 향과 알코올을 모읍니다. 제주 고소리처럼 증류 도구가 쓰입니다."},
-      {"step": "숙성", "body": "시간을 들여 맛을 둥글게 다듬습니다."},
-      {"step": "병입", "body": "완성된 술을 병에 담아 이야기를 붙입니다."}
+      {
+        "step": "원료",
+        "body": "술의 바탕이 되는 곡물과 제주 재료를 고릅니다."
+      },
+      {
+        "step": "발효",
+        "body": "누룩과 함께 발효해 술의 맛과 향을 만듭니다."
+      },
+      {
+        "step": "증류",
+        "body": "발효한 술을 끓여 향과 알코올을 모읍니다. 제주 고소리처럼 증류 도구가 쓰입니다."
+      },
+      {
+        "step": "숙성",
+        "body": "시간을 들여 맛을 둥글게 다듬습니다."
+      },
+      {
+        "step": "병입",
+        "body": "완성된 술을 병에 담아 이야기를 붙입니다."
+      }
     ],
     "process_note": "일반적인 증류주 공정입니다. 탐라아라길의 세부 공정은 기업 확인 후 적습니다.",
     "visit": {
-      "open": null, "hours": null, "reservation": null, "programs": null,
+      "open": null,
+      "hours": null,
+      "reservation": null,
+      "programs": null,
       "map_query": "제주특별자치도 제주시 구좌읍",
       "transit": "대중교통 노선은 제주 버스정보시스템에서 확인해 주세요.",
       "transit_url": "https://bus.jeju.go.kr"
     },
     "experiences": [
-      {"title": "나만의 술 라벨 만들기", "body": "제주 이야기와 꽃을 골라 나만의 라벨을 디자인하는 체험 (기획 제안)"},
-      {"title": "양조 과정 견학 코스", "body": "원료부터 병입까지 술이 만들어지는 과정을 따라 걷는 견학 (기획 제안)"}
+      {
+        "title": "나만의 술 라벨 만들기",
+        "body": "제주 이야기와 꽃을 골라 나만의 라벨을 디자인하는 체험 (기획 제안)"
+      },
+      {
+        "title": "양조 과정 견학 코스",
+        "body": "원료부터 병입까지 술이 만들어지는 과정을 따라 걷는 견학 (기획 제안)"
+      }
     ],
-    "fixed_notices": ["시음이 포함된 프로그램은 성인만 참여할 수 있습니다.", "방문할 때는 버스·택시 같은 대중교통을 이용해 주세요."]
+    "fixed_notices": [
+      "시음이 포함된 프로그램은 성인만 참여할 수 있습니다.",
+      "방문할 때는 버스·택시 같은 대중교통을 이용해 주세요."
+    ]
   },
   "trip_quiz": [
-    {"key": "style", "question": "여행 스타일은?", "options": [
-      {"value": "자연", "label": "자연"}, {"value": "문화·역사", "label": "문화·역사"}, {"value": "음식", "label": "음식"}]},
-    {"key": "companion", "question": "누구와 함께 가나요?", "options": [
-      {"value": "혼자", "label": "혼자"}, {"value": "친구", "label": "친구"}, {"value": "연인", "label": "연인"}, {"value": "가족(성인)", "label": "가족(성인)"}]},
-    {"key": "season", "question": "여행 계절은?", "options": [
-      {"value": "봄", "label": "봄"}, {"value": "여름", "label": "여름"}, {"value": "가을", "label": "가을"}, {"value": "겨울", "label": "겨울"}]}
+    {
+      "key": "style",
+      "question": "여행 스타일은?",
+      "options": [
+        {
+          "value": "자연",
+          "label": "자연"
+        },
+        {
+          "value": "문화·역사",
+          "label": "문화·역사"
+        },
+        {
+          "value": "음식",
+          "label": "음식"
+        }
+      ]
+    },
+    {
+      "key": "companion",
+      "question": "누구와 함께 가나요?",
+      "options": [
+        {
+          "value": "혼자",
+          "label": "혼자"
+        },
+        {
+          "value": "친구",
+          "label": "친구"
+        },
+        {
+          "value": "연인",
+          "label": "연인"
+        },
+        {
+          "value": "가족(성인)",
+          "label": "가족(성인)"
+        }
+      ]
+    },
+    {
+      "key": "season",
+      "question": "여행 계절은?",
+      "options": [
+        {
+          "value": "봄",
+          "label": "봄"
+        },
+        {
+          "value": "여름",
+          "label": "여름"
+        },
+        {
+          "value": "가을",
+          "label": "가을"
+        },
+        {
+          "value": "겨울",
+          "label": "겨울"
+        }
+      ]
+    }
   ],
   "companion_tips": {
     "혼자": "혼자라면 버스 노선을 따라 천천히 걷는 일정이 좋아요.",
@@ -175,69 +455,566 @@
   },
   "courses": [
     {
-      "id": "seolmundae", "title": "설문대할망 신화 코스", "ip": "제주 신화",
-      "styles": ["문화·역사"], "seasons": ["봄", "여름", "가을", "겨울"],
+      "id": "seolmundae",
+      "title": "설문대할망 신화 코스",
+      "ip": "제주 신화",
+      "styles": [
+        "문화·역사"
+      ],
+      "seasons": [
+        "봄",
+        "여름",
+        "가을",
+        "겨울"
+      ],
       "poem": "섬을 빚은 거인 할망의 치맛자락을 따라 걷습니다.",
-      "jeju_word": {"word": "혼저옵서예", "meaning": "어서 오세요"},
-      "stops": [
-        {"spot": "제주돌문화공원", "note": "설문대할망 이야기를 주제로 꾸민 공원입니다."},
-        {"spot": null, "name": "탐라아라길 양조장 (구좌읍)", "note": "브랜드 스토리 투어 — 방문 가능 여부는 기업 확인"}
-      ],
-      "products": "전 제품 이야기", "duration": "반나절 (예시 — 교통편에 따라 달라짐)"
-    },
-    {
-      "id": "oreum", "title": "오름과 바람 코스", "ip": "오름",
-      "styles": ["자연"], "seasons": ["봄", "여름", "가을", "겨울"],
-      "poem": "바람이 먼저 오르는 둥근 언덕, 그 길 끝에서 꽃술 이야기를 만납니다.",
-      "jeju_word": {"word": "오름", "meaning": "제주의 작은 화산체를 부르는 말"},
-      "stops": [
-        {"spot": "아부오름", "note": "구좌읍의 오름 산책"},
-        {"spot": "비자림", "note": "구좌읍의 비자나무 숲길"},
-        {"spot": null, "name": "탐라아라길 양조장 (구좌읍)", "note": "양조장 방문 · 라벨 만들기(기획 제안) — 운영 여부 기업 확인"}
-      ],
-      "products": "꽃술", "duration": "반나절 (예시 — 교통편에 따라 달라짐)"
-    },
-    {
-      "id": "haenyeo", "title": "해녀의 바다 코스", "ip": "해녀",
-      "styles": ["음식"], "seasons": ["여름", "봄", "가을"],
-      "poem": "숨비소리가 들리는 구좌의 바다, 섬의 맛은 바다에서 시작됩니다.",
-      "jeju_word": {"word": "물질", "meaning": "해녀가 바다에 들어가 해산물을 캐는 일"},
-      "stops": [
-        {"spot": "세화해변 카페거리", "note": "구좌읍 해안 마을의 바다 풍경"},
-        {"spot": "월정리해변", "note": "구좌읍의 에메랄드빛 해변"},
-        {"spot": null, "name": "탐라아라길 양조장 (구좌읍)", "note": "바다유 등 푸드페어링 이야기 — 짝이 되는 음식은 기업 확인"}
-      ],
-      "products": "바다유 등 (페어링 기업 확인)", "duration": "반나절 (예시 — 교통편에 따라 달라짐)"
-    },
-    {
-      "id": "flowers", "title": "사계절 꽃길 코스", "ip": "동백 · 유채 · 메밀",
-      "styles": ["자연"], "seasons": ["봄", "겨울", "가을"],
-      "poem": "계절마다 다른 꽃이 길을 안내합니다. 마지막 정류장은 꽃술 한 병의 기억.",
-      "jeju_word": {"word": "고맙수다", "meaning": "고맙습니다"},
-      "season_stops": {
-        "봄": {"spot": "서귀포유채꽃축제", "note": "봄 유채꽃 — 축제 일정은 공식 정보 확인"},
-        "겨울": {"spot": "카멜리아힐", "note": "겨울 동백 — 서쪽(안덕면)이라 이동 시간을 넉넉히"},
-        "가을": {"spot": null, "name": "가을 메밀꽃 명소", "note": "메밀꽃 명소는 비짓제주 등 공식 관광 정보에서 확인"},
-        "여름": {"spot": null, "name": "제철 꽃 명소", "note": "여름 꽃 명소는 공식 관광 정보에서 확인"}
+      "jeju_word": {
+        "word": "혼저옵서예",
+        "meaning": "어서 오세요"
       },
       "stops": [
-        {"spot": null, "name": "탐라아라길 양조장 (구좌읍)", "note": "꽃술 선물 구매 — 판매 여부 기업 확인"}
+        {
+          "spot": "제주돌문화공원",
+          "note": "설문대할망 이야기를 주제로 꾸민 공원입니다."
+        },
+        {
+          "spot": null,
+          "name": "탐라아라길 양조장 (구좌읍)",
+          "note": "브랜드 스토리 투어 — 방문 가능 여부는 기업 확인"
+        }
       ],
-      "products": "꽃술 3종", "duration": "하루 (예시 — 꽃 명소 위치에 따라 달라짐)"
+      "products": "전 제품 이야기",
+      "duration": "반나절 (예시 — 교통편에 따라 달라짐)"
     },
     {
-      "id": "yeongju", "title": "영주십경 코스", "ip": "영주십경",
-      "styles": ["문화·역사", "자연"], "seasons": ["봄", "여름", "가을", "겨울"],
-      "poem": "옛사람이 고른 제주의 열 풍경 가운데, 해 뜨는 성산에서 하루를 엽니다.",
-      "jeju_word": {"word": "성산출일", "meaning": "영주십경의 하나, 성산의 해돋이"},
-      "stops": [
-        {"spot": "성산일출봉", "note": "영주십경 '성산출일' — 성산의 해돋이"},
-        {"spot": "정방폭포", "note": "영주십경 '정방하폭' — 바다로 떨어지는 폭포"},
-        {"spot": null, "name": "탐라아라길 양조장 (구좌읍)", "note": "방문 가능 여부는 기업 확인"}
+      "id": "oreum",
+      "title": "오름과 바람 코스",
+      "ip": "오름",
+      "styles": [
+        "자연"
       ],
-      "products": "전 제품", "duration": "하루 (예시 — 교통편에 따라 달라짐)"
+      "seasons": [
+        "봄",
+        "여름",
+        "가을",
+        "겨울"
+      ],
+      "poem": "바람이 먼저 오르는 둥근 언덕, 그 길 끝에서 꽃술 이야기를 만납니다.",
+      "jeju_word": {
+        "word": "오름",
+        "meaning": "제주의 작은 화산체를 부르는 말"
+      },
+      "stops": [
+        {
+          "spot": "아부오름",
+          "note": "구좌읍의 오름 산책"
+        },
+        {
+          "spot": "비자림",
+          "note": "구좌읍의 비자나무 숲길"
+        },
+        {
+          "spot": null,
+          "name": "탐라아라길 양조장 (구좌읍)",
+          "note": "양조장 방문 · 라벨 만들기(기획 제안) — 운영 여부 기업 확인"
+        }
+      ],
+      "products": "꽃술",
+      "duration": "반나절 (예시 — 교통편에 따라 달라짐)"
+    },
+    {
+      "id": "haenyeo",
+      "title": "해녀의 바다 코스",
+      "ip": "해녀",
+      "styles": [
+        "음식"
+      ],
+      "seasons": [
+        "여름",
+        "봄",
+        "가을"
+      ],
+      "poem": "숨비소리가 들리는 구좌의 바다, 섬의 맛은 바다에서 시작됩니다.",
+      "jeju_word": {
+        "word": "물질",
+        "meaning": "해녀가 바다에 들어가 해산물을 캐는 일"
+      },
+      "stops": [
+        {
+          "spot": "세화해변 카페거리",
+          "note": "구좌읍 해안 마을의 바다 풍경"
+        },
+        {
+          "spot": "월정리해변",
+          "note": "구좌읍의 에메랄드빛 해변"
+        },
+        {
+          "spot": null,
+          "name": "탐라아라길 양조장 (구좌읍)",
+          "note": "바다유 등 푸드페어링 이야기 — 짝이 되는 음식은 기업 확인"
+        }
+      ],
+      "products": "바다유 등 (페어링 기업 확인)",
+      "duration": "반나절 (예시 — 교통편에 따라 달라짐)"
+    },
+    {
+      "id": "flowers",
+      "title": "사계절 꽃길 코스",
+      "ip": "동백 · 유채 · 메밀",
+      "styles": [
+        "자연"
+      ],
+      "seasons": [
+        "봄",
+        "겨울",
+        "가을"
+      ],
+      "poem": "계절마다 다른 꽃이 길을 안내합니다. 마지막 정류장은 꽃술 한 병의 기억.",
+      "jeju_word": {
+        "word": "고맙수다",
+        "meaning": "고맙습니다"
+      },
+      "season_stops": {
+        "봄": {
+          "spot": "서귀포유채꽃축제",
+          "note": "봄 유채꽃 — 축제 일정은 공식 정보 확인"
+        },
+        "겨울": {
+          "spot": "카멜리아힐",
+          "note": "겨울 동백 — 서쪽(안덕면)이라 이동 시간을 넉넉히"
+        },
+        "가을": {
+          "spot": null,
+          "name": "가을 메밀꽃 명소",
+          "note": "메밀꽃 명소는 비짓제주 등 공식 관광 정보에서 확인"
+        },
+        "여름": {
+          "spot": null,
+          "name": "제철 꽃 명소",
+          "note": "여름 꽃 명소는 공식 관광 정보에서 확인"
+        }
+      },
+      "stops": [
+        {
+          "spot": null,
+          "name": "탐라아라길 양조장 (구좌읍)",
+          "note": "꽃술 선물 구매 — 판매 여부 기업 확인"
+        }
+      ],
+      "products": "꽃술 3종",
+      "duration": "하루 (예시 — 꽃 명소 위치에 따라 달라짐)"
+    },
+    {
+      "id": "yeongju",
+      "title": "영주십경 코스",
+      "ip": "영주십경",
+      "styles": [
+        "문화·역사",
+        "자연"
+      ],
+      "seasons": [
+        "봄",
+        "여름",
+        "가을",
+        "겨울"
+      ],
+      "poem": "옛사람이 고른 제주의 열 풍경 가운데, 해 뜨는 성산에서 하루를 엽니다.",
+      "jeju_word": {
+        "word": "성산출일",
+        "meaning": "영주십경의 하나, 성산의 해돋이"
+      },
+      "stops": [
+        {
+          "spot": "성산일출봉",
+          "note": "영주십경 '성산출일' — 성산의 해돋이"
+        },
+        {
+          "spot": "정방폭포",
+          "note": "영주십경 '정방하폭' — 바다로 떨어지는 폭포"
+        },
+        {
+          "spot": null,
+          "name": "탐라아라길 양조장 (구좌읍)",
+          "note": "방문 가능 여부는 기업 확인"
+        }
+      ],
+      "products": "전 제품",
+      "duration": "하루 (예시 — 교통편에 따라 달라짐)"
     }
   ],
   "trip_notice": "시음 일정이 있는 코스는 대중교통·택시·투어버스로 이동하도록 설계했습니다. 각 명소의 운영 정보와 입장 가능 여부는 비짓제주 등 공식 관광 정보에서 확인해 주세요.",
-  "trip_source": {"label": "비짓제주 (제주 공식 관광 정보)", "url": "https://www.visitjeju.net"}
+  "trip_source": {
+    "label": "비짓제주 (제주 공식 관광 정보)",
+    "url": "https://www.visitjeju.net"
+  },
+  "wine_finder": {
+    "axes": [
+      {
+        "key": "sweet",
+        "label": "단맛",
+        "low": "드라이",
+        "high": "달콤"
+      },
+      {
+        "key": "sour",
+        "label": "산미",
+        "low": "부드러운",
+        "high": "상큼한"
+      },
+      {
+        "key": "body",
+        "label": "바디감",
+        "low": "가벼운",
+        "high": "묵직한"
+      },
+      {
+        "key": "intensity",
+        "label": "향의 강도",
+        "low": "은은한",
+        "high": "강렬한"
+      }
+    ],
+    "abv_levels": [
+      {
+        "level": 1,
+        "label": "낮게 (8% 안팎)",
+        "target": 8
+      },
+      {
+        "level": 2,
+        "label": "조금 낮게 (12~15%)",
+        "target": 13
+      },
+      {
+        "level": 3,
+        "label": "중간 (16~21%)",
+        "target": 18
+      },
+      {
+        "level": 4,
+        "label": "조금 높게 (25~30%)",
+        "target": 27
+      },
+      {
+        "level": 5,
+        "label": "높게 (40% 이상)",
+        "target": 42
+      }
+    ],
+    "aroma_types": [
+      "상관없음",
+      "과일·꽃",
+      "곡물·누룩",
+      "허브·약초·커피",
+      "깔끔"
+    ],
+    "categories": [
+      {
+        "id": "sweet-fruit",
+        "name": "달콤하고 과일향이 풍부한 술",
+        "like": "스위트 와인, 모스카토를 좋아하는 취향",
+        "profile": {
+          "sweet": 5,
+          "sour": 2,
+          "body": 2,
+          "intensity": 4
+        },
+        "aroma": "과일·꽃",
+        "drinks": [
+          {
+            "no": 1,
+            "id": "sool-01",
+            "name": "니모메",
+            "abv": 11
+          },
+          {
+            "no": 2,
+            "id": "sool-02",
+            "name": "혼디주",
+            "abv": 12
+          },
+          {
+            "no": 3,
+            "id": "sool-03",
+            "name": "바띠",
+            "abv": 21
+          }
+        ]
+      },
+      {
+        "id": "fresh-acid",
+        "name": "상큼하고 산미가 있는 술",
+        "like": "화이트 와인, 리슬링을 좋아하는 취향",
+        "profile": {
+          "sweet": 2,
+          "sour": 5,
+          "body": 2,
+          "intensity": 3
+        },
+        "aroma": "과일·꽃",
+        "drinks": [
+          {
+            "no": 4,
+            "id": "sool-04",
+            "name": "만다린 탁주",
+            "abv": 8
+          },
+          {
+            "no": 5,
+            "id": "sool-05",
+            "name": "만다린 약주",
+            "abv": 12
+          },
+          {
+            "no": 6,
+            "id": "sool-06",
+            "name": "마셔블랑",
+            "abv": 12
+          }
+        ]
+      },
+      {
+        "id": "smooth-full",
+        "name": "부드럽고 묵직한 술",
+        "like": "풍부한 질감과 바디감을 좋아하는 취향",
+        "profile": {
+          "sweet": 3,
+          "sour": 2,
+          "body": 5,
+          "intensity": 2
+        },
+        "aroma": "곡물·누룩",
+        "drinks": [
+          {
+            "no": 7,
+            "id": "sool-07",
+            "name": "우도 땅콩 생전통주",
+            "abv": null
+          },
+          {
+            "no": 8,
+            "id": "sool-08",
+            "name": "한바당",
+            "abv": null
+          },
+          {
+            "no": 9,
+            "id": "sool-09",
+            "name": "연하",
+            "abv": 12
+          },
+          {
+            "no": 10,
+            "id": "sool-10",
+            "name": "덕두도가 탁주",
+            "abv": 15
+          },
+          {
+            "no": 11,
+            "id": "sool-11",
+            "name": "덕두도가 약주",
+            "abv": 16
+          }
+        ]
+      },
+      {
+        "id": "grain-classic",
+        "name": "은은한 곡물향과 전통적인 풍미의 술",
+        "like": "청주, 사케, 곡물의 고소한 풍미를 좋아하는 취향",
+        "profile": {
+          "sweet": 1,
+          "sour": 2,
+          "body": 3,
+          "intensity": 2
+        },
+        "aroma": "곡물·누룩",
+        "drinks": [
+          {
+            "no": 12,
+            "id": "sool-12",
+            "name": "성읍민속마을 오메기술",
+            "abv": 12
+          },
+          {
+            "no": 13,
+            "id": "sool-13",
+            "name": "오메기술",
+            "abv": 13
+          },
+          {
+            "no": 14,
+            "id": "sool-14",
+            "name": "오메기술",
+            "abv": 15
+          },
+          {
+            "no": 15,
+            "id": "sool-15",
+            "name": "맑은바당",
+            "abv": 15
+          },
+          {
+            "no": 16,
+            "id": "sool-16",
+            "name": "오메기 맑은술",
+            "abv": 16
+          },
+          {
+            "no": 17,
+            "id": "sool-17",
+            "name": "제주메밀 맑은술",
+            "abv": 16
+          }
+        ]
+      },
+      {
+        "id": "clean-dry",
+        "name": "깔끔하고 드라이한 증류주",
+        "like": "증류식 소주, 보드카를 좋아하는 취향",
+        "profile": {
+          "sweet": 0,
+          "sour": 0,
+          "body": 2,
+          "intensity": 2
+        },
+        "aroma": "깔끔",
+        "drinks": [
+          {
+            "no": 18,
+            "id": "sool-18",
+            "name": "성산포소주",
+            "abv": 25
+          },
+          {
+            "no": 19,
+            "id": "sool-19",
+            "name": "고소리술",
+            "abv": 29
+          },
+          {
+            "no": 20,
+            "id": "sool-20",
+            "name": "고소리술",
+            "abv": 40
+          },
+          {
+            "no": 21,
+            "id": "sool-21",
+            "name": "메밀이슬",
+            "abv": 40
+          }
+        ]
+      },
+      {
+        "id": "fruit-spirit",
+        "name": "과일향과 강렬한 풍미의 증류주",
+        "like": "브랜디, 과실 증류주를 좋아하는 취향",
+        "profile": {
+          "sweet": 2,
+          "sour": 1,
+          "body": 3,
+          "intensity": 5
+        },
+        "aroma": "과일·꽃",
+        "drinks": [
+          {
+            "no": 22,
+            "id": "sool-22",
+            "name": "미상",
+            "abv": 25
+          },
+          {
+            "no": 23,
+            "id": "sool-23",
+            "name": "귀감",
+            "abv": 25
+          },
+          {
+            "no": 24,
+            "id": "sool-24",
+            "name": "키위술",
+            "abv": 40
+          },
+          {
+            "no": 25,
+            "id": "sool-25",
+            "name": "별그리안 초설감",
+            "abv": 40
+          },
+          {
+            "no": 26,
+            "id": "sool-26",
+            "name": "신례명주 마일드",
+            "abv": 40
+          },
+          {
+            "no": 27,
+            "id": "sool-27",
+            "name": "신례명주",
+            "abv": 50
+          }
+        ]
+      },
+      {
+        "id": "unique",
+        "name": "독특한 향과 개성이 강한 술",
+        "like": "허브, 약초, 커피 등 특별한 풍미를 좋아하는 취향",
+        "profile": {
+          "sweet": 1,
+          "sour": 1,
+          "body": 3,
+          "intensity": 5
+        },
+        "aroma": "허브·약초·커피",
+        "drinks": [
+          {
+            "no": 28,
+            "id": "sool-28",
+            "name": "녹고의 눈물",
+            "abv": 16
+          },
+          {
+            "no": 29,
+            "id": "sool-29",
+            "name": "제주낭만",
+            "abv": 40
+          },
+          {
+            "no": 30,
+            "id": "sool-30",
+            "name": "커피냑",
+            "abv": 40
+          },
+          {
+            "no": 31,
+            "id": "sool-31",
+            "name": "세우리",
+            "abv": 45
+          }
+        ]
+      },
+      {
+        "id": "other",
+        "name": "기타 개성 있는 발효주",
+        "like": "상세한 맛 정보가 부족하여 별도로 분류",
+        "profile": null,
+        "aroma": null,
+        "drinks": [
+          {
+            "no": 32,
+            "id": "sool-32",
+            "name": "무박이일",
+            "abv": 14
+          },
+          {
+            "no": 33,
+            "id": "sool-33",
+            "name": "어우야",
+            "abv": 16
+          }
+        ]
+      }
+    ],
+    "note": "술 목록과 도수는 제공받은 제주 전통주 목록 기준이며, 같은 이름이라도 제품·양조장·출시 시기에 따라 다를 수 있습니다. 맛 구조(단맛·산미·바디감·향)는 술 하나하나의 측정값이 아니라 취향 분류의 일반적인 경향입니다. '미확인' 도수와 기타 분류의 맛 정보는 양조장 확인이 필요합니다."
+  }
 }

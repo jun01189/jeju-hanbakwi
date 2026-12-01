@@ -632,23 +632,80 @@ class NoteFilter(BaseModel):
     values: list[str]
 
 
+class NoteAxis(BaseModel):
+    key: Literal["sweet", "sour", "body", "intensity"]
+    label: str
+    low: str
+    high: str
+
+
+class NoteAbvLevel(BaseModel):
+    level: int
+    label: str
+    target: int
+
+
+class NoteFinderProfile(BaseModel):
+    sweet: int
+    sour: int
+    body: int
+    intensity: int
+
+
+class NoteDrink(BaseModel):
+    no: int
+    id: str
+    name: str
+    abv: int | None = None  # 도수(%). 미확인이면 null
+
+
+class NoteTasteCategory(BaseModel):
+    id: str
+    name: str
+    like: str
+    profile: NoteFinderProfile | None = None  # 맛 정보가 부족한 분류는 null
+    aroma: str | None = None
+    drinks: list[NoteDrink]
+
+
 class NoteTasteInfo(BaseModel):
-    questions: list[NoteQuestion]
+    axes: list[NoteAxis]
+    abv_levels: list[NoteAbvLevel]
+    aroma_types: list[str]
+    categories: list[NoteTasteCategory]
+    note: str
     filters: list[NoteFilter]
 
 
 class NoteTasteAnswer(BaseModel):
-    season: Literal["봄", "여름", "가을", "겨울"]
-    food: Literal["제주 음식", "꽃과 풍경"]
-    situation: Literal["선물용", "여행 기념", "식사 자리"]
-    story: Literal["신화", "자연", "사람"]
+    """와인처럼 고르는 취향. 맛은 각 0~5, 도수는 1(낮게)~5(높게) 단계, 향의 결은 하나."""
+    sweet: int = Field(ge=0, le=5)
+    sour: int = Field(ge=0, le=5)
+    body: int = Field(ge=0, le=5)
+    intensity: int = Field(ge=0, le=5)
+    abv: int = Field(ge=1, le=5)
+    aroma: Literal["상관없음", "과일·꽃", "곡물·누룩", "허브·약초·커피", "깔끔"] = "상관없음"
+
+
+class NoteDrinkMatch(NoteDrink):
+    category_id: str
+    category_name: str
+    match: int  # 0~100 일치율
+
+
+class NoteTasteBest(BaseModel):
+    """가장 잘 맞는 술이 속한 취향 분류 (술 목록은 빼고)."""
+    id: str
+    name: str
+    like: str
+    profile: NoteFinderProfile
+    aroma: str
 
 
 class NoteTasteResult(BaseModel):
-    headline: str
-    message: str
-    results: list[NoteProductSummary]
-    story: str
+    category: NoteTasteBest
+    drinks: list[NoteDrinkMatch]
+    note: str
 
 
 class NoteSource(BaseModel):
