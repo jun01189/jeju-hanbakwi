@@ -1,0 +1,83 @@
+import { describe, expect, it } from "vitest";
+import type { NoteCourse, NoteProductSummary, NoteShop } from "@/lib/types";
+import {
+  addSavedCourse,
+  courseMapUrl,
+  courseShareUrl,
+  filterProducts,
+  filterShops,
+  hasFullTaste,
+  orPending,
+  radarPoint,
+} from "./pure";
+
+const product = (id: string, series: "꽃술" | "푸드페어링", flower: string | null, situation: string[], story: string) =>
+  ({ id, series, name: id, tags: { flower, season: null, situation, story }, poem: "", headline: "" }) as NoteProductSummary;
+
+const PRODUCTS = [
+  product("yuchae", "꽃술", "유채", ["선물용"], "자연"),
+  product("memil", "꽃술", "메밀", ["식사 자리"], "신화"),
+  product("badayu", "푸드페어링", null, ["식사 자리"], "사람"),
+];
+
+describe("제품 필터", () => {
+  it("필터가 없으면 전부", () => expect(filterProducts(PRODUCTS, null)).toHaveLength(3));
+  it("꽃 · 음식 · 상황 · 이야기", () => {
+    expect(filterProducts(PRODUCTS, { axis: "flower", value: "메밀" }).map((p) => p.id)).toEqual(["memil"]);
+    expect(filterProducts(PRODUCTS, { axis: "food", value: "푸드페어링" }).map((p) => p.id)).toEqual(["badayu"]);
+    expect(filterProducts(PRODUCTS, { axis: "situation", value: "식사 자리" })).toHaveLength(2);
+    expect(filterProducts(PRODUCTS, { axis: "story", value: "자연" }).map((p) => p.id)).toEqual(["yuchae"]);
+  });
+});
+
+describe("기업 확인 전 값", () => {
+  it("값이 없으면 자리표시", () => {
+    expect(orPending(null)).toBe("[기업 확인 중]");
+    expect(orPending("16%")).toBe("16%");
+  });
+  it("맛 다섯 값이 다 있어야 다각형을 그린다", () => {
+    expect(hasFullTaste({ sweet: null, sour: null, aroma: null, body: null, finish: null })).toBe(false);
+    expect(hasFullTaste({ sweet: 1, sour: 2, aroma: 3, body: 4, finish: null })).toBe(false);
+    expect(hasFullTaste({ sweet: 1, sour: 2, aroma: 3, body: 4, finish: 0 })).toBe(true);
+  });
+  it("첫 축은 정위쪽", () => {
+    expect(radarPoint(0, 5, 50, 100)).toEqual([100, 50]);
+  });
+});
+
+describe("판매처 필터", () => {
+  const shop = (id: string, region: string, type: string) => ({ id, region, type }) as NoteShop;
+  const shops = [shop("a", "동부", "양조장 직접 방문"), shop("b", "제주시", "특산품 판매점")];
+  it("지역 · 유형을 함께 거른다", () => {
+    expect(filterShops(shops, null, null)).toHaveLength(2);
+    expect(filterShops(shops, "동부", null).map((s) => s.id)).toEqual(["a"]);
+    expect(filterShops(shops, "동부", "특산품 판매점")).toHaveLength(0);
+  });
+});
+
+describe("여행 코스", () => {
+  const course = {
+    id: "oreum",
+    stops: [
+      { name: "아부오름", note: "", spot: { lat: 33.4, lng: 126.7 } },
+      { name: "탐라아라길 양조장 (구좌읍)", note: "", spot: null },
+    ],
+  } as unknown as NoteCourse;
+
+  it("좌표가 있으면 좌표로, 양조장은 구좌읍으로 길을 그린다", () => {
+    const url = courseMapUrl(course);
+    expect(url).toContain("saddr=33.4%2C126.7");
+    expect(url).toContain(`daddr=${encodeURIComponent("제주특별자치도 제주시 구좌읍")}`);
+    expect(url).toMatch(/output=embed$/);
+  });
+
+  it("공유 주소에 코스와 계절을 담는다", () => {
+    expect(courseShareUrl("http://x", "flowers", "봄")).toBe(`http://x/trip?course=flowers&season=${encodeURIComponent("봄")}`);
+  });
+
+  it("같은 코스·계절은 한 번만, 새것이 앞에", () => {
+    const list = addSavedCourse([{ id: "a", title: "A", season: "봄" }, { id: "b", title: "B" }], { id: "a", title: "A", season: "봄" });
+    expect(list.map((c) => c.id)).toEqual(["a", "b"]);
+    expect(addSavedCourse(list, { id: "c", title: "C" })[0].id).toBe("c");
+  });
+});

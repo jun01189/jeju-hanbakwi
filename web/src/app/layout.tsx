@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { AdultGate } from "@/components/note/AdultGate";
+import { SiteFooter } from "@/components/note/SiteFooter";
+import { SiteNav } from "@/components/note/SiteNav";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -20,20 +23,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <body className="min-h-screen antialiased">
+      <body className="flex min-h-screen flex-col antialiased">
         <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
             <Link href="/" className="text-lg font-extrabold text-primary">
               {BRAND.name}
             </Link>
-            <nav aria-label="주 메뉴">
-              <Link href="/sool" className="text-sm font-semibold hover:text-primary">
-                제주 전통주
-              </Link>
-            </nav>
+            <SiteNav />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl px-4 pb-12 pt-6">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 pt-6">{children}</main>
+        <SiteFooter />
+        <AdultGate />
       </body>
     </html>
   );

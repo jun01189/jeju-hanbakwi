@@ -80,3 +80,100 @@ export type SoolFinderResult = {
   pairing: string;
   match: number;
 };
+
+// ── 제주 술 이야기 노트 (/note) ── docs/api.md 의 "제주 술 이야기 노트" 와 같게 맞춥니다
+
+export type NoteNotice = { learning: string; health: string; source: string; brand_use: string; adult: string };
+export type NoteHome = {
+  notice: NoteNotice;
+  hero: { title: string; poem: string[]; poem_note: string };
+  flowers: { id: string; name: string; season: string; story: string }[];
+};
+
+export type NoteProductSummary = {
+  id: string;
+  series: "꽃술" | "푸드페어링";
+  name: string;
+  tags: { flower: string | null; season: string | null; situation: string[]; story: string };
+  poem: string;
+  headline: string;
+};
+
+export type NoteTasteAxis = "sweet" | "sour" | "aroma" | "body" | "finish";
+
+export type NoteProductDetail = NoteProductSummary & {
+  story: string;
+  kind: string | null;
+  abv: string | null;
+  ingredients: string | null;
+  origin: string | null;
+  volume: string | null;
+  taste: Record<NoteTasteAxis, number | null>;
+  notes: { first: string | null; palate: string | null; finish: string | null };
+  pairing: string | null;
+  serving: { temperature: string | null; glass: string | null; storage: string | null };
+  checked_at: string | null;
+};
+
+export type NoteQuestion = { key: string; question: string; options: { value: string; label: string }[] };
+export type NoteTasteInfo = { questions: NoteQuestion[]; filters: { axis: string; label: string; values: string[] }[] };
+export type NoteTasteResult = { headline: string; message: string; results: NoteProductSummary[]; story: string };
+
+export type NoteSource = { label: string; url: string | null };
+export type NoteShop = {
+  id: string;
+  name: string;
+  region: string;
+  type: string;
+  address: string | null;
+  phone: string | null;
+  hours: string | null;
+  items: string | null;
+  checked_at: string | null;
+  source: NoteSource;
+};
+export type NoteShops = {
+  official: NoteShop[];
+  official_status: string;
+  online_notice: string;
+  regions: string[];
+  types: string[];
+  gift: { title: string; body: string; items: string[] | null; price: string | null };
+  reference_note: string;
+  reference: NoteShop[];
+};
+
+export type NoteBrewery = {
+  name_story: { word: string; meaning: string }[];
+  timeline: { era: string; title: string; body: string }[];
+  company: { label: string; value: string }[];
+  company_source: string;
+  process: { step: string; body: string }[];
+  process_note: string;
+  visit: {
+    open: string | null;
+    hours: string | null;
+    reservation: string | null;
+    programs: string | null;
+    map_query: string;
+    transit: string;
+    transit_url: string;
+  };
+  experiences: { title: string; body: string }[];
+  fixed_notices: string[];
+};
+
+export type NoteSpot = Spot & { lat: number | null; lng: number | null };
+export type NoteCourse = {
+  id: string;
+  title: string;
+  ip: string;
+  poem: string;
+  jeju_word: { word: string; meaning: string };
+  products: string;
+  duration: string;
+  stops: { name: string; note: string; spot: NoteSpot | null }[];
+};
+export type NoteTripInfo = { questions: NoteQuestion[]; notice: string; source: NoteSource };
+export type NoteTripAnswer = { style: string; companion: string; season: string };
+export type NoteTripResult = { best: NoteCourse; others: NoteCourse[]; tip: string; notice: string };

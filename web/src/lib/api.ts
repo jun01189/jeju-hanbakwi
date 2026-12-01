@@ -1,6 +1,17 @@
 // 서버(FastAPI)와 통하는 유일한 문입니다. 화면은 fetch 를 직접 부르지 않고 여기 함수만 씁니다.
 // 주소·응답 모양은 docs/api.md 를 따릅니다.
 import type {
+  NoteBrewery,
+  NoteCourse,
+  NoteHome,
+  NoteProductDetail,
+  NoteProductSummary,
+  NoteShops,
+  NoteTasteInfo,
+  NoteTasteResult,
+  NoteTripAnswer,
+  NoteTripInfo,
+  NoteTripResult,
   ServerStatus,
   SoolEvent,
   SoolFinderResult,
@@ -66,3 +77,18 @@ export const getSoolBreweries = () => request<SoolPlace[]>("/sool/breweries");
 export const getSoolQuestions = () => request<{ questions: SoolQuestion[] }>("/sool/finder");
 export const postSoolFinder = (answer: Taste) =>
   request<SoolFinderResult[]>("/sool/finder", { method: "POST", body: answer });
+
+// ── 제주 술 이야기 노트 ──
+export const getNoteHome = () => request<NoteHome>("/note");
+export const getNoteProducts = () => request<NoteProductSummary[]>("/note/products");
+export const getNoteProduct = (id: string) => request<NoteProductDetail>(`/note/products/${encodeURIComponent(id)}`);
+export const getNoteTaste = () => request<NoteTasteInfo>("/note/taste");
+export const postNoteTaste = (answer: Record<string, string>) =>
+  request<NoteTasteResult>("/note/taste", { method: "POST", body: answer });
+export const getNoteShops = () => request<NoteShops>("/note/shops");
+export const getNoteBrewery = () => request<NoteBrewery>("/note/brewery");
+export const getNoteTrip = () => request<NoteTripInfo>("/note/trip");
+export const postNoteTrip = (answer: NoteTripAnswer) =>
+  request<NoteTripResult>("/note/trip", { method: "POST", body: answer });
+export const getNoteCourse = (id: string, season?: string) =>
+  request<NoteCourse>(`/note/courses/${encodeURIComponent(id)}${buildQuery({ season })}`);

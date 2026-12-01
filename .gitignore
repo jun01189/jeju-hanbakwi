@@ -18,3 +18,6 @@ Thumbs.db
 # 도구가 만드는 작업 폴더
 .omc/
 .claude/
+
+# Supabase CLI 가 만드는 임시 폴더
+supabase/.temp/

@@ -192,3 +192,22 @@
 | `GET /sool/shops` · `GET /sool/breweries` | `[{ id, name, address, phone, tags[], summary, caution, source{label, url} }]` — `address`·`phone`·`caution`·`source.url` 은 `null` 일 수 있음 |
 | `GET /sool/finder` | `{ questions[{ key, question, low, high }] }` — `key`: `sweet` · `sour` · `aroma` · `body` |
 | `POST /sool/finder` | 본문 `{ sweet, sour, aroma, body }`(각 0~5, 범위 밖이면 422) → `[{ id, name, taste, description, jeju_story, pairing, match }]` 일치율(`match`, 0~100) 높은 순 |
+
+## 제주 술 이야기 노트 `/note` (2026-12-01 추가, my-jeju)
+
+기획안 「제주 술 이야기 노트」의 다섯 메뉴. 자료는 `api/data/note.json`. 도수·원료·산지·맛 수치·판매처·방문 정보는 기업 확인 전까지 `null`.
+
+| 주소 | 응답 |
+|---|---|
+| `GET /note` | `{ notice{learning, health, source, brand_use, adult}, hero{title, poem[], poem_note}, flowers[{id, name, season, story}] }` |
+| `GET /note/products` | `[{ id, series("꽃술"·"푸드페어링"), name, tags{flower, season, situation[], story}, poem, headline }]` 7종 |
+| `GET /note/products/{id}` | 위 + `story, kind, abv, ingredients, origin, volume, taste{sweet, sour, aroma, body, finish}, notes{first, palate, finish}, pairing, serving{temperature, glass, storage}, checked_at` (확인 전 `null`). 없으면 404 |
+| `GET /note/taste` | `{ questions[{key, question, options[{value, label}]}], filters[{axis, label, values[]}] }` |
+| `POST /note/taste` | 본문 `{ season, food, situation, story }` → `{ headline, message, results[제품 1~2종], story }`. 모르는 값은 422 |
+| `GET /note/shops` | `{ official[], official_status, online_notice, regions[], types[], gift{title, body, items, price}, reference_note, reference[{id, name, region, type, address, phone, hours, items, checked_at, source}] }` — `official` 은 기업 확인 전까지 빈 목록 |
+| `GET /note/brewery` | `{ name_story[], timeline[], company[], company_source, process[], process_note, visit{open, hours, reservation, programs, map_query, transit, transit_url}, experiences[], fixed_notices[] }` |
+| `GET /note/trip` | `{ questions[], notice, source }` |
+| `POST /note/trip` | 본문 `{ style, companion, season }` → `{ best: Course, others: Course[], tip, notice }` |
+| `GET /note/courses/{id}?season=` | `Course` — 저장·공유한 코스 다시 열기. 없으면 404 |
+
+`Course` = `{ id, title, ip, poem, jeju_word{word, meaning}, products, duration, stops[{ name, note, spot: Spot | null }] }`. 정류장은 **DB 에 있는 관광지만** `spot` 으로 이어 붙이고, 없는 곳(양조장 등)은 이름만 둡니다.

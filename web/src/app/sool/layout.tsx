@@ -1,8 +1,6 @@
-// 전통주 화면 공통 틀: 위에는 메뉴 줄, 아래에는 학습용 표시와 건강 경고 문구.
-// 술을 다루는 화면이라 모든 쪽에 같은 안내가 빠짐없이 붙도록 레이아웃에 둡니다.
+// 전통주 기초 화면(참고) 공통 틀: 위에는 메뉴 줄. 학습용 표시 · 건강 경고는 사이트 공통 푸터(SiteFooter)가 모든 쪽에 붙입니다.
 import type { Metadata } from "next";
 import { SoolSubNav } from "@/components/sool/SoolSubNav";
-import { SoolNoticeFooter } from "@/components/sool/SoolNoticeFooter";
 
 export const metadata: Metadata = {
   title: { default: "제주 전통주", template: "%s | 제주 전통주" },
@@ -14,7 +12,6 @@ export default function SoolLayout({ children }: { children: React.ReactNode }) 
     <div className="space-y-6">
       <SoolSubNav />
       {children}
-      <SoolNoticeFooter />
     </div>
   );
 }

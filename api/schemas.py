@@ -534,3 +534,238 @@ class SoolFinderResult(BaseModel):
     jeju_story: str
     pairing: str
     match: int  # 0~100 일치율
+
+
+# ---------- 제주 술 이야기 노트 (/note) ----------
+class NoteNotice(BaseModel):
+    learning: str
+    health: str
+    source: str
+    brand_use: str
+    adult: str
+
+
+class NoteHero(BaseModel):
+    title: str
+    poem: list[str]
+    poem_note: str
+
+
+class NoteFlower(BaseModel):
+    id: str
+    name: str
+    season: str
+    story: str
+
+
+class NoteHome(BaseModel):
+    notice: NoteNotice
+    hero: NoteHero
+    flowers: list[NoteFlower]
+
+
+class NoteProductTags(BaseModel):
+    flower: str | None = None
+    season: str | None = None
+    situation: list[str]
+    story: str
+
+
+class NoteProductSummary(BaseModel):
+    id: str
+    series: Literal["꽃술", "푸드페어링"]
+    name: str
+    tags: NoteProductTags
+    poem: str
+    headline: str
+
+
+class NoteTaste(BaseModel):
+    """5축 맛 프로필(0~5). 기업이 값을 주기 전까지는 모두 null."""
+    sweet: float | None = None
+    sour: float | None = None
+    aroma: float | None = None
+    body: float | None = None
+    finish: float | None = None
+
+
+class NoteAromaNotes(BaseModel):
+    first: str | None = None
+    palate: str | None = None
+    finish: str | None = None
+
+
+class NoteServing(BaseModel):
+    temperature: str | None = None
+    glass: str | None = None
+    storage: str | None = None
+
+
+class NoteProductDetail(NoteProductSummary):
+    story: str
+    kind: str | None = None          # 주종 — 아래 칸은 모두 기업 확인 전이면 null
+    abv: str | None = None
+    ingredients: str | None = None
+    origin: str | None = None
+    volume: str | None = None
+    taste: NoteTaste
+    notes: NoteAromaNotes
+    pairing: str | None = None
+    serving: NoteServing
+    checked_at: str | None = None
+
+
+class NoteOption(BaseModel):
+    value: str
+    label: str
+
+
+class NoteQuestion(BaseModel):
+    key: str
+    question: str
+    options: list[NoteOption]
+
+
+class NoteFilter(BaseModel):
+    axis: str
+    label: str
+    values: list[str]
+
+
+class NoteTasteInfo(BaseModel):
+    questions: list[NoteQuestion]
+    filters: list[NoteFilter]
+
+
+class NoteTasteAnswer(BaseModel):
+    season: Literal["봄", "여름", "가을", "겨울"]
+    food: Literal["제주 음식", "꽃과 풍경"]
+    situation: Literal["선물용", "여행 기념", "식사 자리"]
+    story: Literal["신화", "자연", "사람"]
+
+
+class NoteTasteResult(BaseModel):
+    headline: str
+    message: str
+    results: list[NoteProductSummary]
+    story: str
+
+
+class NoteSource(BaseModel):
+    label: str
+    url: str | None = None
+
+
+class NoteShop(BaseModel):
+    id: str
+    name: str
+    region: str
+    type: str
+    address: str | None = None
+    phone: str | None = None
+    hours: str | None = None
+    items: str | None = None
+    checked_at: str | None = None
+    source: NoteSource
+
+
+class NoteGift(BaseModel):
+    title: str
+    body: str
+    items: list[str] | None = None
+    price: str | None = None
+
+
+class NoteShops(BaseModel):
+    official: list[NoteShop]          # 기업이 준 공식 판매처. 비어 있으면 '준비 중'
+    official_status: str
+    online_notice: str
+    regions: list[str]
+    types: list[str]
+    gift: NoteGift
+    reference_note: str
+    reference: list[NoteShop]         # 탐라아라길 판매처가 아닌 참고 정보 (출처 있음)
+
+
+class NoteWordMeaning(BaseModel):
+    word: str
+    meaning: str
+
+
+class NoteTimeline(BaseModel):
+    era: str
+    title: str
+    body: str
+
+
+class NoteLabelValue(BaseModel):
+    label: str
+    value: str
+
+
+class NoteStep(BaseModel):
+    step: str
+    body: str
+
+
+class NoteVisit(BaseModel):
+    open: str | None = None
+    hours: str | None = None
+    reservation: str | None = None
+    programs: str | None = None
+    map_query: str
+    transit: str
+    transit_url: str
+
+
+class NoteTitleBody(BaseModel):
+    title: str
+    body: str
+
+
+class NoteBrewery(BaseModel):
+    name_story: list[NoteWordMeaning]
+    timeline: list[NoteTimeline]
+    company: list[NoteLabelValue]
+    company_source: str
+    process: list[NoteStep]
+    process_note: str
+    visit: NoteVisit
+    experiences: list[NoteTitleBody]
+    fixed_notices: list[str]
+
+
+class NoteTripInfo(BaseModel):
+    questions: list[NoteQuestion]
+    notice: str
+    source: NoteSource
+
+
+class NoteTripAnswer(BaseModel):
+    style: Literal["자연", "문화·역사", "음식"]
+    companion: Literal["혼자", "친구", "연인", "가족(성인)"]
+    season: Literal["봄", "여름", "가을", "겨울"]
+
+
+class NoteStop(BaseModel):
+    name: str
+    note: str
+    spot: Spot | None = None  # DB 에 있는 관광지면 사진 · 좌표 · 주소가 함께 옵니다
+
+
+class NoteCourse(BaseModel):
+    id: str
+    title: str
+    ip: str
+    poem: str
+    jeju_word: NoteWordMeaning
+    products: str
+    duration: str
+    stops: list[NoteStop]
+
+
+class NoteTripResult(BaseModel):
+    best: NoteCourse
+    others: list[NoteCourse]
+    tip: str
+    notice: str
