@@ -1,30 +1,48 @@
 @import "tailwindcss";
 
 /*
-  디자인 토큰 — 브랜드를 바꾸려면 이 값 몇 개만 고치세요.
+  디자인 토큰 — 브랜드를 바꾸려면 이 값 몇 개만 고치세요. (docs/design.md 의 "제주 술 이야기 노트" 표와 같게)
   @theme 안에 --color-이름 으로 적으면 bg-이름, text-이름, border-이름 처럼 바로 쓸 수 있습니다.
+  고급스러운 느낌을 위해 채도를 낮춘 제주의 색을 씁니다: 동백(붉은색) · 제주 바다(깊은 청록) · 현무암(검은 회색) · 상아색 바탕 · 금빛 포인트.
 */
 @theme {
-  --color-primary: #f26b1d; /* 감귤 오렌지: 주요 버튼, 선택된 칩 */
-  --color-primary-dark: #d4560f; /* 버튼 눌림·호버 */
-  --color-secondary: #0f766e; /* 바다 틸: 태그, 링크 */
-  --color-ink: #1f2430; /* 본문 글자 */
-  --color-muted: #6b7280; /* 보조 글자 */
-  --color-line: #e7e2da; /* 테두리 */
-  --color-sand: #faf7f2; /* 페이지 바탕 */
+  --color-primary: #9e2f35; /* 동백 레드: 주요 버튼, 선택된 칩, 강조 */
+  --color-primary-dark: #7c2228; /* 버튼 눌림·호버 */
+  --color-secondary: #1e5560; /* 제주 바다: 태그, 링크 */
+  --color-gold: #a8844c; /* 금빛 포인트: 작은 제목, 구분선 */
+  --color-basalt: #1d2023; /* 현무암: 어두운 띠, 푸터 */
+  --color-ink: #1c1d1f; /* 본문 글자 */
+  --color-muted: #6e6a63; /* 보조 글자 */
+  --color-line: #e5ddd0; /* 테두리 */
+  --color-sand: #f7f3ec; /* 페이지 바탕 (상아색) */
   --color-surface: #ffffff; /* 카드 바탕 */
 
-  --radius-card: 16px;
+  --radius-card: 14px;
   --radius-pill: 999px;
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
     "Noto Sans KR", "Malgun Gothic", sans-serif;
+  /* 제목용 명조체. 불러오지 못하면 시스템 명조체로 */
+  --font-serif: var(--font-noto-serif), "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
 }
 
 body {
   background: var(--color-sand);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* 제목은 명조체로 — 책장을 넘기는 '노트' 느낌 */
+h1,
+h2 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #fff;
 }
 
 /* 키보드로 이동할 때 포커스가 항상 보이게 합니다(접근성). */
@@ -39,4 +57,36 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* 메인 사진이 천천히 다가오는 효과. 움직임을 줄이도록 설정한 사람에게는 끕니다. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero-zoom {
+  animation: hero-zoom 14s ease-out both;
+}
+/* 글자는 처음부터 보이게 두고(투명도 0 에서 시작하지 않음) 살짝 올라오는 움직임만 줍니다.
+   애니메이션이 멈춘 환경(백그라운드 탭 등)에서도 글자가 사라지지 않게 하기 위해서입니다. */
+@keyframes rise-in {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 0.8s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom,
+  .rise-in {
+    animation: none;
+  }
 }

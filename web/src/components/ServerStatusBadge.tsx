@@ -16,7 +16,7 @@ export function ServerStatusBadge() {
         : ["bg-primary", "서버는 켜졌지만 DB 연결 오류"];
 
   return (
-    <p className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface px-3 py-1 text-xs" title={API_URL}>
+    <p className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface px-3 py-1 text-xs text-ink" title={API_URL}>
       <span className={`h-2 w-2 rounded-pill ${dot}`} aria-hidden="true" />
       {text}
     </p>

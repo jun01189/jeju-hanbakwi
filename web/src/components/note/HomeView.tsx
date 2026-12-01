@@ -1,63 +1,133 @@
 "use client";
 
-// 홈 — 제주 술 이야기 한 편의 시(메인 비주얼), 알기 · 찾기 · 경험하기 흐름, 제주 사계절 꽃 달력.
+// 홈 — 기획안 6-1 "제주 술 이야기 한 편의 시 — 메인 비주얼".
+// 화면 가득 제주 풍경(성산일출봉) → 소개 한 줄 → 알기·찾기·경험하기 → 풍경 띠(여행) → 사계절 꽃 달력 → 메뉴 목차.
+// 시 구절과 꽃 이야기는 서버(GET /note)에서 받고, 받기 전에도 첫 화면이 비지 않도록 제목·사진은 바로 그립니다.
 import Link from "next/link";
-import { BookOpen, Compass, Flower2, MapPinned, Route } from "lucide-react";
-import { Loadable } from "@/components/sool/Loadable";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { useNoteHome } from "@/hooks/useNote";
 import { BRAND, NOTE_MENU } from "@/lib/brand";
+import { BAND_PHOTO, HERO_PHOTO, photoSrcSet } from "@/lib/note/photos";
+
+// 화면 양옆 여백을 넘어 창 너비 전체로 펼치는 클래스 (main 의 max-w 를 벗어남).
+// 100vw 는 스크롤바 폭까지 포함해 왼쪽으로 밀리므로, body(@container) 의 너비 단위 cqw 를 씁니다.
+const FULL_BLEED = "relative ml-[calc(50%-50cqw)] w-[100cqw]";
 
 const FLOWS = [
-  { title: "알다", body: "전통주가 어렵게 느껴진다면, 취향과 맛 이야기로 시작해요.", menus: [0, 1], icon: BookOpen },
-  { title: "찾다", body: "제주 술을 어디서 만날 수 있는지 지도로 찾아요.", menus: [2], icon: MapPinned },
-  { title: "경험하다", body: "양조장 이야기를 읽고, 제주 여행 코스 속에서 만나요.", menus: [3, 4], icon: Route },
+  { no: "01", title: "알다", body: "어렵게 느껴지던 전통주를 좋아하는 계절과 맛, 제주 이야기로 시작합니다.", menus: [0, 1] },
+  { no: "02", title: "찾다", body: "제주 술을 어디서 만날 수 있는지, 여행 동선 위에서 찾아봅니다.", menus: [2] },
+  { no: "03", title: "경험하다", body: "양조장 이야기를 읽고, 오름과 바다를 지나는 여행 코스에서 만납니다.", menus: [3, 4] },
 ];
 
-const SEASON_COLOR: Record<string, string> = {
-  겨울: "border-t-[#c0392b]",
-  봄: "border-t-[#e6b800]",
-  가을: "border-t-[#9aa5b1]",
+const SEASON_ACCENT: Record<string, { dot: string; label: string }> = {
+  겨울: { dot: "bg-[#9e2f35]", label: "Winter" },
+  봄: { dot: "bg-[#d9b23a]", label: "Spring" },
+  가을: { dot: "bg-[#cfcac0]", label: "Autumn" },
 };
 
+const MENU_NOTES = [
+  "계절 · 음식 · 상황 · 이야기로 고르는 나의 제주 술",
+  "꽃술 3종과 푸드페어링 4종의 테이스팅 노트",
+  "판매처 · 선물 꾸러미 · 구매 안내",
+  "탐라와 아락, 고려에서 이어진 증류주의 길",
+  "오름과 바다, 신화를 지나는 양조장 여행 코스",
+];
+
+function PhotoCredit({ photo, className = "" }: { photo: typeof HERO_PHOTO; className?: string }) {
+  return (
+    <a
+      href={photo.source}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`text-[10px] tracking-wide text-white/60 hover:text-white ${className}`}
+    >
+      사진: {photo.credit}
+    </a>
+  );
+}
+
 export function HomeView() {
-  const state = useNoteHome();
+  const { data } = useNoteHome();
+  const hero = photoSrcSet(HERO_PHOTO);
+  const band = photoSrcSet(BAND_PHOTO);
 
   return (
-    <div className="space-y-12">
-      <Loadable {...state}>
-        {(home) => (
-          <section className="rounded-card bg-surface px-6 py-10 text-center md:py-16">
-            <p className="text-sm font-semibold text-secondary">{BRAND.tagline}</p>
-            <h1 className="mt-2 text-3xl font-extrabold md:text-5xl">{home.hero.title}</h1>
-            <div className="mx-auto mt-6 max-w-md space-y-1 text-lg leading-relaxed md:text-xl">
-              {home.hero.poem.map((line) => (
+    <div className="space-y-24 md:space-y-32">
+      {/* ── 메인 비주얼 ── */}
+      <section className={`${FULL_BLEED} -mt-8 flex h-[88svh] min-h-[560px] items-end overflow-hidden bg-basalt`}>
+        <img
+          src={hero.src}
+          srcSet={hero.srcSet}
+          sizes="100vw"
+          alt={HERO_PHOTO.alt}
+          fetchPriority="high"
+          className="hero-zoom absolute inset-0 h-full w-full object-cover object-[50%_60%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/40 to-basalt/10" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-basalt/60 to-transparent" aria-hidden="true" />
+
+        <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 md:pb-24">
+          <div className="rise-in max-w-2xl space-y-6 text-white">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.35em] text-gold">
+              <span className="h-px w-10 bg-gold" aria-hidden="true" />
+              Jeju · {BRAND.tagline}
+            </p>
+            <h1 className="text-4xl font-bold leading-[1.15] sm:text-5xl md:text-7xl">{data?.hero.title ?? BRAND.name}</h1>
+            <div className="space-y-1 font-serif text-lg leading-relaxed text-white/90 md:text-xl">
+              {(data?.hero.poem ?? []).map((line) => (
                 <p key={line}>{line}</p>
               ))}
             </div>
-            <p className="mt-3 text-xs text-muted">{home.hero.poem_note}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-2">
-              <Link href="/taste" className="inline-flex items-center gap-1 rounded-pill bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark">
-                <Compass size={16} aria-hidden="true" /> 내 취향 찾기
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/taste"
+                className="inline-flex items-center gap-2 rounded-pill bg-white px-6 py-3 text-sm font-semibold text-basalt transition-colors hover:bg-gold hover:text-white"
+              >
+                내 취향의 제주 술 찾기 <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link href="/trip" className="inline-flex items-center gap-1 rounded-pill border border-line bg-surface px-5 py-2.5 text-sm font-semibold hover:border-primary">
-                <Route size={16} aria-hidden="true" /> 양조장 여행 코스
+              <Link
+                href="/trip"
+                className="inline-flex items-center gap-2 rounded-pill border border-white/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                양조장 여행 코스
               </Link>
             </div>
-            <p className="mt-6 text-xs text-muted">만든 사람: {BRAND.author}</p>
-          </section>
-        )}
-      </Loadable>
+          </div>
+        </div>
+        <ChevronDown size={22} className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce text-white/60" aria-hidden="true" />
+        <PhotoCredit photo={HERO_PHOTO} className="absolute bottom-3 right-4 hidden md:block" />
+      </section>
 
-      <section aria-label="알기 · 찾기 · 경험하기" className="grid gap-4 md:grid-cols-3">
-        {FLOWS.map(({ title, body, menus, icon: Icon }) => (
-          <article key={title} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
-            <Icon size={28} className="text-secondary" aria-hidden="true" />
-            <h2 className="text-xl font-extrabold">{title}</h2>
-            <p className="text-sm text-muted">{body}</p>
-            <div className="mt-auto flex flex-wrap gap-2 pt-2">
+      {/* ── 소개 한 줄 ── */}
+      <section className="mx-auto max-w-3xl space-y-6 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Our Note</p>
+        <h2 className="text-3xl font-bold leading-snug md:text-4xl">
+          술 한 병에 담긴 제주의 계절,
+          <br />
+          그 이야기를 한 편의 시로 읽습니다.
+        </h2>
+        <p className="text-muted">
+          많이 마시는 법이 아니라, 이해하고 고르고 경험하는 법을 이야기합니다. 제주의 꽃과 신화, 바다와 사람의 이야기로 전통주를 만나 보세요.
+        </p>
+        <p className="text-xs text-muted">만든 사람 · {BRAND.author}</p>
+      </section>
+
+      {/* ── 알기 · 찾기 · 경험하기 ── */}
+      <section aria-label="알기 · 찾기 · 경험하기" className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3">
+        {FLOWS.map(({ no, title, body, menus }) => (
+          <article key={title} className="flex flex-col gap-4 bg-surface p-8 md:p-10">
+            <p className="font-serif text-4xl text-gold">{no}</p>
+            <h2 className="text-2xl font-bold">{title}</h2>
+            <p className="text-sm leading-relaxed text-muted">{body}</p>
+            <div className="mt-auto flex flex-col gap-2 pt-4">
               {menus.map((index) => (
-                <Link key={NOTE_MENU[index].href} href={NOTE_MENU[index].href} className="rounded-pill bg-sand px-3 py-1.5 text-sm font-semibold text-secondary hover:text-primary">
-                  {NOTE_MENU[index].label} →
+                <Link
+                  key={NOTE_MENU[index].href}
+                  href={NOTE_MENU[index].href}
+                  className="group inline-flex items-center justify-between border-t border-line pt-3 text-sm font-semibold hover:text-primary"
+                >
+                  {NOTE_MENU[index].label}
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
               ))}
             </div>
@@ -65,24 +135,82 @@ export function HomeView() {
         ))}
       </section>
 
-      <Loadable {...state}>
-        {(home) => (
-          <section className="space-y-3">
-            <h2 className="flex items-center gap-2 text-lg font-bold">
-              <Flower2 size={20} className="text-primary" aria-hidden="true" /> 제주 사계절 꽃 달력
+      {/* ── 풍경 띠 ── */}
+      <section className={`${FULL_BLEED} flex min-h-[460px] items-center overflow-hidden bg-basalt md:min-h-[540px]`}>
+        <img
+          src={band.src}
+          srcSet={band.srcSet}
+          sizes="100vw"
+          alt={BAND_PHOTO.alt}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-basalt/55" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-16">
+          <div className="max-w-xl space-y-5 text-white">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Brewery Journey</p>
+            <h2 className="text-3xl font-bold leading-snug md:text-5xl">
+              섬을 빚은 거인의 치맛자락을 따라,
+              <br />
+              양조장으로 가는 길
             </h2>
-            <ol className="grid gap-3 md:grid-cols-3">
-              {home.flowers.map((flower) => (
-                <li key={flower.id} className={`rounded-card border border-line border-t-4 bg-surface p-5 ${SEASON_COLOR[flower.season] ?? ""}`}>
-                  <p className="text-xs font-semibold text-muted">{flower.season}</p>
-                  <h3 className="text-lg font-bold">{flower.name}</h3>
-                  <p className="mt-1 text-sm">{flower.story}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-      </Loadable>
+            <p className="text-white/80">
+              성산의 해돋이, 구좌의 오름과 바다를 지나 술이 익어 가는 곳까지. 시음이 있는 날은 버스와 택시로 여유 있게 다녀오세요.
+            </p>
+            <Link
+              href="/trip"
+              className="inline-flex items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-white hover:text-gold"
+            >
+              나에게 맞는 여행 코스 보기 <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <PhotoCredit photo={BAND_PHOTO} className="absolute bottom-3 right-4" />
+      </section>
+
+      {/* ── 사계절 꽃 달력 ── */}
+      <section className="space-y-10">
+        <div className="space-y-3 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Flower Calendar</p>
+          <h2 className="text-3xl font-bold md:text-4xl">제주 사계절 꽃 달력</h2>
+          <p className="text-muted">겨울 동백에서 봄 유채, 가을 메밀까지 — 꽃술에 담긴 계절</p>
+        </div>
+        <ol className="grid gap-6 md:grid-cols-3">
+          {(data?.flowers ?? []).map((flower) => {
+            const accent = SEASON_ACCENT[flower.season];
+            return (
+              <li key={flower.id} className="space-y-4 border-t border-ink pt-6">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-muted">
+                  <span className={`h-2.5 w-2.5 rounded-pill ${accent?.dot ?? "bg-gold"}`} aria-hidden="true" />
+                  {accent?.label} · {flower.season}
+                </p>
+                <h3 className="font-serif text-3xl font-bold">{flower.name}</h3>
+                <p className="text-sm leading-relaxed text-muted">{flower.story}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {/* ── 메뉴 목차 ── */}
+      <section className="space-y-6">
+        <div className="flex items-end justify-between border-b border-ink pb-4">
+          <h2 className="text-2xl font-bold md:text-3xl">노트의 차례</h2>
+          <p className="text-xs uppercase tracking-[0.3em] text-gold">Contents</p>
+        </div>
+        <ol>
+          {NOTE_MENU.map((item, i) => (
+            <li key={item.href} className="border-b border-line">
+              <Link href={item.href} className="group grid grid-cols-[3rem_1fr_auto] items-center gap-4 py-5 md:grid-cols-[4rem_14rem_1fr_auto]">
+                <span className="font-serif text-xl text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-serif text-lg font-bold group-hover:text-primary">{item.label}</span>
+                <span className="hidden text-sm text-muted md:block">{MENU_NOTES[i]}</span>
+                <ArrowRight size={18} className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   );
 }

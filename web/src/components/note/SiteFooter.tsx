@@ -1,10 +1,13 @@
 "use client";
 
 // 기획안 6-4 공통 푸터. 문구는 서버(GET /note)에서 받고, 서버에 닿지 못해도 학습용 표시와 건강 경고는 항상 보입니다.
+// 현무암 색 띠 위에 두어 페이지 끝을 단단하게 마무리합니다.
 import Link from "next/link";
 import { ServerStatusBadge } from "@/components/ServerStatusBadge";
 import { useNoteHome } from "@/hooks/useNote";
+import { BRAND } from "@/lib/brand";
 import { setAdult } from "@/lib/note/storage";
+import { BAND_PHOTO, HERO_PHOTO } from "@/lib/note/photos";
 import type { NoteNotice } from "@/lib/types";
 
 const FALLBACK: NoteNotice = {
@@ -20,21 +23,37 @@ export function SiteFooter() {
   const notice = data?.notice ?? FALLBACK;
 
   return (
-    <footer className="border-t border-line bg-surface">
-      <div className="mx-auto max-w-6xl space-y-2 px-4 py-6 text-xs text-muted">
-        <p className="text-sm font-bold text-ink">{notice.learning}</p>
-        <p>{notice.health}</p>
-        <p>{notice.adult}</p>
-        <p>{notice.source}</p>
-        <p>{notice.brand_use}</p>
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <ServerStatusBadge />
-          <Link href="/sool" className="underline hover:text-secondary">
-            전통주 기초 · 축제 (참고)
-          </Link>
-          <button type="button" onClick={() => setAdult(null)} className="underline hover:text-secondary">
-            나이 확인 다시 하기
-          </button>
+    <footer className="bg-basalt text-white/70">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[1.2fr_1fr]">
+        <div className="space-y-3">
+          <p className="font-serif text-2xl font-bold text-white">{BRAND.name}</p>
+          <p className="text-sm">{BRAND.description}</p>
+          <p className="inline-block border border-gold/60 px-3 py-1 text-xs font-semibold tracking-wide text-gold">{notice.learning}</p>
+        </div>
+        <div className="space-y-1.5 text-xs leading-relaxed">
+          <p className="text-white/90">{notice.health}</p>
+          <p>{notice.adult}</p>
+          <p>{notice.source}</p>
+          <p>{notice.brand_use}</p>
+          <p>
+            사진:{" "}
+            <a href={HERO_PHOTO.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              {HERO_PHOTO.credit}
+            </a>
+            {" · "}
+            <a href={BAND_PHOTO.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              {BAND_PHOTO.credit}
+            </a>
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-3">
+            <ServerStatusBadge />
+            <Link href="/sool" className="underline hover:text-white">
+              전통주 기초 · 축제 (참고)
+            </Link>
+            <button type="button" onClick={() => setAdult(null)} className="underline hover:text-white">
+              나이 확인 다시 하기
+            </button>
+          </div>
         </div>
       </div>
     </footer>

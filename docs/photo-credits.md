@@ -65,3 +65,12 @@
 | `S065.jpg` | 성산일출축제 | Sukkim1996 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg) |
 | `S066.jpg` | 서귀포유채꽃축제 | Joycekim77 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg) |
 | `S067.jpg` | 제주레일바이크 | ProjectManhattan | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Rail_Bike.jpg) |
+
+## 제주 술 이야기 노트 첫 화면 (2026-12-01)
+
+위키미디어 공용의 원본을 썸네일 주소로 불러옵니다(저장소에 파일을 넣지 않음). 화면의 사진 아래와 푸터에 출처를 표시합니다.
+
+| 쓰는 곳 | 사진 | 저작자 · 라이선스 | 원본 |
+|---|---|---|---|
+| 첫 화면 메인 | 푸른 저녁, 수국 너머 성산일출봉 | Basile Morin · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg |
+| 첫 화면 풍경 띠 | 하늘에서 본 성산일출봉 | Korea.net / Korean Culture and Information Service · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg |

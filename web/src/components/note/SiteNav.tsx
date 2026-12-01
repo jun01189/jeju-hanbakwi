@@ -1,6 +1,6 @@
 "use client";
 
-// 맨 위 메뉴. 기획안의 다섯 메뉴를 보여 주고, 지금 보고 있는 메뉴를 표시합니다.
+// 맨 위 메뉴. 기획안의 다섯 메뉴. 지금 보고 있는 메뉴는 동백색 밑줄로 표시합니다.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NOTE_MENU } from "@/lib/brand";
@@ -8,7 +8,7 @@ import { NOTE_MENU } from "@/lib/brand";
 export function SiteNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="주 메뉴" className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4">
+    <nav aria-label="주 메뉴" className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 md:gap-7">
       {NOTE_MENU.map((item) => {
         const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (
@@ -16,8 +16,8 @@ export function SiteNav() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`shrink-0 rounded-pill px-3 py-1.5 text-sm font-semibold transition-colors ${
-              active ? "bg-primary text-white" : "text-ink hover:bg-sand hover:text-primary"
+            className={`shrink-0 border-b-2 py-1 text-sm font-medium transition-colors ${
+              active ? "border-primary text-ink" : "border-transparent text-muted hover:border-gold hover:text-ink"
             }`}
           >
             {item.label}
