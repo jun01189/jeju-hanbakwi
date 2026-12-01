@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
 
@@ -21,8 +22,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen antialiased">
         <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex h-14 max-w-6xl items-center px-4">
-            <span className="text-lg font-extrabold text-primary">{BRAND.name}</span>
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+            <Link href="/" className="text-lg font-extrabold text-primary">
+              {BRAND.name}
+            </Link>
+            <nav aria-label="주 메뉴">
+              <Link href="/sool" className="text-sm font-semibold hover:text-primary">
+                제주 전통주
+              </Link>
+            </nav>
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl px-4 pb-12 pt-6">{children}</main>

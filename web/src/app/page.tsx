@@ -1,4 +1,5 @@
 // 첫 화면: 인사 + 한 줄 소개 + 검색바 → 테마 칩
+import Link from "next/link";
 import { SearchBar } from "@/components/SearchBar";
 import { ThemeChips } from "@/components/ThemeChips";
 import { BRAND } from "@/lib/brand";
@@ -19,6 +20,15 @@ export default function HomePage() {
         <h2 className="text-lg font-bold">테마로 찾기</h2>
         <ThemeChips themes={THEMES} />
       </section>
+
+      <Link
+        href="/sool"
+        className="block rounded-card border border-line bg-surface p-5 transition-colors hover:border-primary"
+      >
+        <span className="text-sm font-semibold text-secondary">제주 전통주</span>
+        <span className="mt-1 block text-lg font-bold">오메기술·고소리술, 제주 술 이야기를 만나 보세요</span>
+        <span className="mt-1 block text-sm text-muted">전통주란 · 축제 · 판매처 · 양조장 지도 · 나만의 술 찾기</span>
+      </Link>
     </div>
   );
 }
