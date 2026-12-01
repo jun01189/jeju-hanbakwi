@@ -4,7 +4,8 @@
 // 지도는 그림이 아니라 실제 구글 지도(iframe)라서 확대·이동할 수 있습니다.
 import { useState } from "react";
 import { MapPin, Phone } from "lucide-react";
-import { placeQuery, type SoolPlace } from "@/lib/sool/data";
+import { placeQuery } from "@/lib/sool/data";
+import type { SoolPlace } from "@/lib/types";
 import { mapEmbedUrl } from "@/lib/sool/maps";
 import { MapLinks } from "./MapLinks";
 import { SourceLink } from "./SourceLink";

@@ -1,8 +1,7 @@
-// 3. 전통주 판매처 — 목록과 화면 안 지도를 함께 보여 줍니다.
+// 3. 전통주 판매처 — 서버(GET /sool/shops)의 목록과 화면 안 지도를 함께 보여 줍니다.
 import type { Metadata } from "next";
 import { MapLinks } from "@/components/sool/MapLinks";
-import { PlaceMap } from "@/components/sool/PlaceMap";
-import { SOOL_SHOPS } from "@/lib/sool/data";
+import { SoolPlaces } from "@/components/sool/SoolPlaces";
 
 export const metadata: Metadata = { title: "판매처" };
 
@@ -17,7 +16,7 @@ export default function SoolShopsPage() {
         </p>
       </section>
 
-      <PlaceMap places={SOOL_SHOPS} mapTitle="판매처 지도" />
+      <SoolPlaces kind="shops" mapTitle="판매처 지도" />
 
       <section className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm">

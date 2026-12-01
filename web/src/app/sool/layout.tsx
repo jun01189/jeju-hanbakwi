@@ -2,7 +2,7 @@
 // 술을 다루는 화면이라 모든 쪽에 같은 안내가 빠짐없이 붙도록 레이아웃에 둡니다.
 import type { Metadata } from "next";
 import { SoolSubNav } from "@/components/sool/SoolSubNav";
-import { SOOL_NOTICE } from "@/lib/sool/data";
+import { SoolNoticeFooter } from "@/components/sool/SoolNoticeFooter";
 
 export const metadata: Metadata = {
   title: { default: "제주 전통주", template: "%s | 제주 전통주" },
@@ -14,11 +14,7 @@ export default function SoolLayout({ children }: { children: React.ReactNode }) 
     <div className="space-y-6">
       <SoolSubNav />
       {children}
-      <footer className="space-y-1 rounded-card border border-line bg-surface p-4 text-xs text-muted">
-        <p className="font-bold text-ink">{SOOL_NOTICE.learning}</p>
-        <p>{SOOL_NOTICE.adult}</p>
-        <p>{SOOL_NOTICE.health}</p>
-      </footer>
+      <SoolNoticeFooter />
     </div>
   );
 }

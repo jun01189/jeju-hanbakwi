@@ -180,3 +180,15 @@
 - `GET /me/trips` → `[ { "id": 3, "title": "부모님과 제주", "itinerary": [ ... ], "created_at": "2026-12-01T03:00:00+00:00" } ]`
 - `POST /me/trips` 요청 `{ "title": "부모님과 제주", "itinerary": [ ... ] }` → `201` 저장된 일정
 - `DELETE /me/trips/3` → `204` (내 일정이 아니면 404)
+
+## 제주 전통주 `/sool` (2026-12-01 추가, my-jeju)
+
+누구나 볼 수 있습니다. 자료는 `api/data/sool.json`(공개 자료로 확인한 값만, 모르는 값은 `null`).
+
+| 주소 | 응답 |
+|---|---|
+| `GET /sool` | `{ notice{learning, adult, health}, definition[{title, body}], definition_source{label, url}, kinds[{name, body}], stories[{title, body}] }` |
+| `GET /sool/events` | `[{ id, name, period, end_date, place, summary, source{label, url}, status }]` — `status`: `upcoming` · `ended` · `unknown`, 오늘(한국 시간) 기준으로 서버가 계산 |
+| `GET /sool/shops` · `GET /sool/breweries` | `[{ id, name, address, phone, tags[], summary, caution, source{label, url} }]` — `address`·`phone`·`caution`·`source.url` 은 `null` 일 수 있음 |
+| `GET /sool/finder` | `{ questions[{ key, question, low, high }] }` — `key`: `sweet` · `sour` · `aroma` · `body` |
+| `POST /sool/finder` | 본문 `{ sweet, sour, aroma, body }`(각 0~5, 범위 밖이면 422) → `[{ id, name, taste, description, jeju_story, pairing, match }]` 일치율(`match`, 0~100) 높은 순 |

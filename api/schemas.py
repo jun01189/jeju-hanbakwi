@@ -450,3 +450,87 @@ class LocalGuide(BaseModel):
     drinks: list[LocalDrink]
     products: list[LocalProduct]   # 제철인 것이 앞에 옵니다
     breweries: list[Brewery]
+
+
+# ---------- 제주 전통주 (/sool) ----------
+class SoolSource(BaseModel):
+    label: str
+    url: str | None = None  # 없으면 화면은 출처 이름만 보여 줍니다
+
+
+class SoolNotice(BaseModel):
+    learning: str
+    adult: str
+    health: str
+
+
+class SoolText(BaseModel):
+    title: str
+    body: str
+
+
+class SoolKind(BaseModel):
+    name: str
+    body: str
+
+
+class SoolGuide(BaseModel):
+    notice: SoolNotice
+    definition: list[SoolText]
+    definition_source: SoolSource
+    kinds: list[SoolKind]
+    stories: list[SoolText]
+
+
+class SoolEvent(BaseModel):
+    id: str
+    name: str
+    period: str
+    end_date: str | None = None
+    place: str
+    summary: str
+    source: SoolSource
+    status: Literal["upcoming", "ended", "unknown"]
+
+
+class SoolPlace(BaseModel):
+    id: str
+    name: str
+    address: str | None = None  # 모르면 null — 화면은 "주소 확인 필요"로 보여 줍니다
+    phone: str | None = None
+    tags: list[str]
+    summary: str
+    caution: str | None = None
+    source: SoolSource
+
+
+class SoolQuestion(BaseModel):
+    key: Literal["sweet", "sour", "aroma", "body"]
+    question: str
+    low: str
+    high: str
+
+
+class SoolFinderInfo(BaseModel):
+    questions: list[SoolQuestion]
+
+
+class SoolTaste(BaseModel):
+    sweet: int = Field(ge=0, le=5)
+    sour: int = Field(ge=0, le=5)
+    aroma: int = Field(ge=0, le=5)
+    body: int = Field(ge=0, le=5)
+
+
+class SoolFinderAnswer(SoolTaste):
+    """나만의 술 찾기에서 고른 맛. 각 0~5."""
+
+
+class SoolFinderResult(BaseModel):
+    id: str
+    name: str
+    taste: SoolTaste
+    description: str
+    jeju_story: str
+    pairing: str
+    match: int  # 0~100 일치율

@@ -1,6 +1,15 @@
 // 서버(FastAPI)와 통하는 유일한 문입니다. 화면은 fetch 를 직접 부르지 않고 여기 함수만 씁니다.
 // 주소·응답 모양은 docs/api.md 를 따릅니다.
-import type { ServerStatus, SpotList } from "./types";
+import type {
+  ServerStatus,
+  SoolEvent,
+  SoolFinderResult,
+  SoolGuide,
+  SoolPlace,
+  SoolQuestion,
+  SpotList,
+  Taste,
+} from "./types";
 
 // 비워 두면 로컬 서버 주소를 씁니다. 값은 web/.env.local 의 NEXT_PUBLIC_API_URL 에서 옵니다.
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -25,10 +34,14 @@ export function buildQuery(params: Record<string, string | number | undefined | 
   return text ? `?${text}` : "";
 }
 
-async function request<T>(path: string): Promise<T> {
+async function request<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${API_URL}${path}`);
+    response = await fetch(`${API_URL}${path}`, {
+      method: options.method ?? "GET",
+      headers: options.body !== undefined ? { "Content-Type": "application/json" } : undefined,
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
   } catch {
     // 서버가 꺼져 있거나 주소가 틀리면 fetch 자체가 실패합니다
     throw new ApiError(0, "서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.");
@@ -44,3 +57,12 @@ export const getStatus = () => request<ServerStatus>("/status");
 
 export const getSpots = (params: { theme?: string; q?: string; size?: number } = {}) =>
   request<SpotList>(`/spots${buildQuery({ theme: params.theme, q: params.q, size: params.size ?? 6 })}`);
+
+// ── 제주 전통주 ──
+export const getSoolGuide = () => request<SoolGuide>("/sool");
+export const getSoolEvents = () => request<SoolEvent[]>("/sool/events");
+export const getSoolShops = () => request<SoolPlace[]>("/sool/shops");
+export const getSoolBreweries = () => request<SoolPlace[]>("/sool/breweries");
+export const getSoolQuestions = () => request<{ questions: SoolQuestion[] }>("/sool/finder");
+export const postSoolFinder = (answer: Taste) =>
+  request<SoolFinderResult[]>("/sool/finder", { method: "POST", body: answer });

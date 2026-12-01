@@ -1,27 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { rankSoolTypes, tasteDistance, SOOL_TYPES } from "./finder";
 import { mapEmbedUrl, mapSearchUrl } from "./maps";
-import { eventStatus } from "./events";
-
-describe("나만의 술 찾기 점수", () => {
-  it("같은 맛이면 거리 0, 일치율 100", () => {
-    const soju = SOOL_TYPES.find((t) => t.id === "soju")!;
-    expect(tasteDistance(soju.taste, soju.taste)).toBe(0);
-    expect(rankSoolTypes(soju.taste)[0]).toMatchObject({ id: "soju", match: 100 });
-  });
-
-  it("달고 새콤하고 가벼운 맛을 고르면 과실주가 1등", () => {
-    const result = rankSoolTypes({ sweet: 5, sour: 4, aroma: 4, body: 0 });
-    expect(result[0].id).toBe("fruit");
-  });
-
-  it("결과는 일치율이 높은 순서이고 모든 종류가 0~100 안에 있다", () => {
-    const result = rankSoolTypes({ sweet: 0, sour: 5, aroma: 0, body: 5 });
-    expect(result).toHaveLength(SOOL_TYPES.length);
-    for (let i = 1; i < result.length; i++) expect(result[i - 1].match).toBeGreaterThanOrEqual(result[i].match);
-    for (const r of result) expect(r.match).toBeGreaterThanOrEqual(0);
-  });
-});
+import { placeQuery } from "./data";
 
 describe("지도 주소", () => {
   it("검색어를 주소에 안전하게 넣는다", () => {
@@ -36,15 +15,9 @@ describe("지도 주소", () => {
   });
 });
 
-describe("행사 진행 상태", () => {
-  const today = new Date("2026-12-01T09:00:00+09:00");
-  it("끝난 날이 지났으면 종료", () => {
-    expect(eventStatus("2026-11-15", today)).toBe("ended");
-  });
-  it("끝나는 날 당일은 아직 진행", () => {
-    expect(eventStatus("2026-12-01", today)).toBe("upcoming");
-  });
-  it("날짜를 모르면 일정 확인 필요", () => {
-    expect(eventStatus(null, today)).toBe("unknown");
+describe("지도 검색어", () => {
+  it("주소가 있으면 주소, 없으면 '제주 + 이름'", () => {
+    expect(placeQuery({ address: "제주시 애월읍", name: "가" })).toBe("제주시 애월읍");
+    expect(placeQuery({ address: null, name: "제주한잔" })).toBe("제주 제주한잔");
   });
 });

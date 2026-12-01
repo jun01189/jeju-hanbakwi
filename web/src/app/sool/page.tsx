@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { BookOpen, CalendarDays, MapPinned, Sparkles, Store } from "lucide-react";
 import { MapLinks } from "@/components/sool/MapLinks";
-import { SOOL_EVENTS } from "@/lib/sool/data";
-import { EVENT_STATUS_LABEL, eventStatus } from "@/lib/sool/events";
+import { SoolEventList } from "@/components/sool/SoolEventList";
 
 const QUICK_LINKS = [
   { href: "/sool/about", title: "전통주란?", body: "법이 정한 전통주의 뜻과 제주 술 이야기", icon: BookOpen },
@@ -20,8 +19,6 @@ const LOCATION_ROWS = [
 ];
 
 export default function SoolHomePage() {
-  const latestEvents = SOOL_EVENTS.slice(0, 3);
-
   return (
     <div className="space-y-10">
       <section className="space-y-3 pt-2">
@@ -86,16 +83,7 @@ export default function SoolHomePage() {
             전체 보기
           </Link>
         </div>
-        <ul className="divide-y divide-line rounded-card border border-line bg-surface">
-          {latestEvents.map((event) => (
-            <li key={event.id} className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <span className="font-medium">{event.name}</span>
-              <span className="text-sm text-muted">
-                {event.period} · {EVENT_STATUS_LABEL[eventStatus(event.endDate)]}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <SoolEventList compact />
       </section>
     </div>
   );

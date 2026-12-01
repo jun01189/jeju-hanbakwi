@@ -1,9 +1,8 @@
-// 4. 양조장 지도 — 그림이 아닌 실제 지도(iframe)와 지도 서비스 연결로 위치를 보여 줍니다.
+// 4. 양조장 지도 — 서버(GET /sool/breweries)의 목록을 그림이 아닌 실제 지도(iframe)와 지도 서비스 연결로 위치를 보여 줍니다.
 import type { Metadata } from "next";
 import { Bus } from "lucide-react";
 import { MapLinks } from "@/components/sool/MapLinks";
-import { PlaceMap } from "@/components/sool/PlaceMap";
-import { SOOL_BREWERIES } from "@/lib/sool/data";
+import { SoolPlaces } from "@/components/sool/SoolPlaces";
 
 export const metadata: Metadata = { title: "양조장 지도" };
 
@@ -22,7 +21,7 @@ export default function SoolBreweriesPage() {
         시음이 포함된 프로그램은 성인만 참여할 수 있어요. 양조장에 갈 때는 버스·택시 같은 대중교통을 이용해 주세요.
       </p>
 
-      <PlaceMap places={SOOL_BREWERIES} mapTitle="양조장 지도" />
+      <SoolPlaces kind="breweries" mapTitle="양조장 지도" />
 
       <section className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm">
