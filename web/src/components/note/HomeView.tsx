@@ -1,17 +1,17 @@
 "use client";
 
 // 홈 — 기획안 6-1 "제주 술 이야기 한 편의 시 — 메인 비주얼".
-// 화면 가득 제주 풍경(성산일출봉) → 소개 한 줄 → 알기·찾기·경험하기 → 풍경 띠(여행) → 사계절 꽃 달력 → 메뉴 목차.
+// 제주 풍경(성산일출봉) 첫 화면 → 소개 한 줄 → 알기·찾기·경험하기 → 풍경 띠(여행) → 사계절 꽃 달력 → 메뉴 목차.
 // 시 구절과 꽃 이야기는 서버(GET /note)에서 받고, 받기 전에도 첫 화면이 비지 않도록 제목·사진은 바로 그립니다.
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useNoteHome } from "@/hooks/useNote";
 import { BRAND, NOTE_MENU } from "@/lib/brand";
 import { BAND_PHOTO, HERO_PHOTO, photoSrcSet } from "@/lib/note/photos";
 
-// 화면 양옆 여백을 넘어 창 너비 전체로 펼치는 클래스 (main 의 max-w 를 벗어남).
-// 100vw 는 스크롤바 폭까지 포함해 왼쪽으로 밀리므로, body(@container) 의 너비 단위 cqw 를 씁니다.
-const FULL_BLEED = "relative ml-[calc(50%-50cqw)] w-[100cqw]";
+// 사진 · 어두운 띠는 화면 끝까지 펼치지 않고, 다른 구역과 같은 본문 폭 안에 둥근 모서리 상자로 둡니다.
+// (창 전체 폭 · 화면 높이 88% 로 두었더니 배경이 너무 커서 구역끼리 균형이 맞지 않았습니다)
+const PANEL = "relative overflow-hidden rounded-card";
 
 const FLOWS = [
   { no: "01", title: "알다", body: "어렵게 느껴지던 전통주를 좋아하는 계절과 맛, 제주 이야기로 시작합니다.", menus: [0, 1] },
@@ -52,9 +52,9 @@ export function HomeView() {
   const band = photoSrcSet(BAND_PHOTO);
 
   return (
-    <div className="space-y-24 md:space-y-32">
+    <div className="space-y-14 md:space-y-20">
       {/* ── 메인 비주얼 ── */}
-      <section className={`${FULL_BLEED} -mt-8 flex h-[88svh] min-h-[560px] items-end overflow-hidden bg-basalt`}>
+      <section className={`${PANEL} flex h-[62svh] min-h-[420px] max-h-[560px] items-end bg-basalt`}>
         <img
           src={hero.src}
           srcSet={hero.srcSet}
@@ -66,14 +66,14 @@ export function HomeView() {
         <div className="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/40 to-basalt/10" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-r from-basalt/60 to-transparent" aria-hidden="true" />
 
-        <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 md:pb-24">
+        <div className="relative w-full px-5 pb-8 sm:px-8 md:px-12 md:pb-14">
           <div className="rise-in max-w-2xl space-y-6 text-white">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.35em] text-gold">
               <span className="h-px w-10 bg-gold" aria-hidden="true" />
-              Jeju · {BRAND.tagline}
+              Jeju<span className="hidden sm:inline"> · {BRAND.tagline}</span>
             </p>
-            <h1 className="text-4xl font-bold leading-[1.15] sm:text-5xl md:text-7xl">{data?.hero.title ?? BRAND.name}</h1>
-            <div className="space-y-1 font-serif text-lg leading-relaxed text-white/90 md:text-xl">
+            <h1 className="break-keep text-3xl font-bold leading-[1.15] sm:text-4xl md:text-6xl">{data?.hero.title ?? BRAND.name}</h1>
+            <div className="space-y-1 break-keep font-serif text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
               {(data?.hero.poem ?? []).map((line) => (
                 <p key={line}>{line}</p>
               ))}
@@ -94,14 +94,13 @@ export function HomeView() {
             </div>
           </div>
         </div>
-        <ChevronDown size={22} className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce text-white/60" aria-hidden="true" />
         <PhotoCredit photo={HERO_PHOTO} className="absolute bottom-3 right-4 hidden md:block" />
       </section>
 
       {/* ── 소개 한 줄 ── */}
       <section className="mx-auto max-w-3xl space-y-6 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Our Note</p>
-        <h2 className="text-3xl font-bold leading-snug md:text-4xl">
+        <h2 className="break-keep text-2xl font-bold leading-snug sm:text-3xl md:text-4xl">
           술 한 병에 담긴 제주의 계절,
           <br />
           그 이야기를 한 편의 시로 읽습니다.
@@ -136,7 +135,7 @@ export function HomeView() {
       </section>
 
       {/* ── 풍경 띠 ── */}
-      <section className={`${FULL_BLEED} flex min-h-[460px] items-center overflow-hidden bg-basalt md:min-h-[540px]`}>
+      <section className={`${PANEL} flex min-h-[340px] items-center bg-basalt md:min-h-[380px]`}>
         <img
           src={band.src}
           srcSet={band.srcSet}
@@ -146,10 +145,10 @@ export function HomeView() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-basalt/55" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-6xl px-4 py-16">
+        <div className="relative w-full px-6 py-12 md:px-12">
           <div className="max-w-xl space-y-5 text-white">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Brewery Journey</p>
-            <h2 className="text-3xl font-bold leading-snug md:text-5xl">
+            <h2 className="break-keep text-2xl font-bold leading-snug md:text-4xl">
               섬을 빚은 거인의 치맛자락을 따라,
               <br />
               양조장으로 가는 길
@@ -170,9 +169,9 @@ export function HomeView() {
 
       {/* ── 사계절 꽃 달력 — 와인 저장고처럼 깊은 버건디 띠 위에 샴페인 골드 글자 ── */}
       <section
-        className={`${FULL_BLEED} overflow-hidden bg-cellar bg-[radial-gradient(900px_500px_at_15%_0%,rgb(44_90_84/0.35),transparent_60%),radial-gradient(800px_500px_at_100%_100%,rgb(123_30_44/0.55),transparent_65%)] py-20 text-white md:py-28`}
+        className={`${PANEL} bg-cellar bg-[radial-gradient(900px_500px_at_15%_0%,rgb(44_90_84/0.35),transparent_60%),radial-gradient(800px_500px_at_100%_100%,rgb(123_30_44/0.55),transparent_65%)] px-6 py-14 text-white md:px-12 md:py-16`}
       >
-        <div className="mx-auto max-w-6xl space-y-12 px-4">
+        <div className="space-y-10">
           <div className="space-y-3 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Flower Calendar</p>
             <h2 className="text-3xl font-bold md:text-4xl">제주 사계절 꽃 달력</h2>
