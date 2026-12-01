@@ -62,44 +62,69 @@ def _top(client, **answer):
     return client.post("/note/taste", json=answer).json()
 
 
-def test_sweet_fruity_low_abv_picks_sweet_category(client):
-    body = _top(client, sweet=5, sour=2, body=2, intensity=4, abv=2, aroma="과일·꽃")
-    assert body["category"]["id"] == "sweet-fruit"
-    assert body["drinks"][0]["name"] in ("혼디주", "니모메")
+BASE = {"sweet": 2, "sour": 2, "body": 3, "intensity": 3, "aroma": "상관없음"}
 
 
-def test_fresh_acid_lowest_abv_picks_mandarin_takju(client):
-    body = _top(client, sweet=2, sour=5, body=2, intensity=3, abv=1, aroma="과일·꽃")
-    assert body["drinks"][0]["name"] == "만다린 탁주"
+def test_rule_each_category_wins_with_its_own_structure_at_any_abv():
+    """규칙 1·3: 분류의 맛 구조를 그대로 고르면, 도수를 어떻게 골라도 그 분류가 나옵니다."""
+    for category in note.finder_data()["categories"]:
+        if not category["profile"]:
+            continue
+        for abv in range(1, 6):
+            for aroma in ("상관없음", category["aroma"]):
+                result = note.recommend_drinks({**category["profile"], "abv": abv, "aroma": aroma})
+                assert result["category"]["id"] == category["id"], (category["id"], abv, aroma)
 
 
-def test_clean_dry_high_abv_picks_distilled(client):
-    body = _top(client, sweet=0, sour=0, body=2, intensity=2, abv=5, aroma="깔끔")
-    assert body["category"]["id"] == "clean-dry"
-    assert body["drinks"][0]["abv"] == 40
+def test_rule_raising_one_axis_picks_its_category_regardless_of_abv():
+    """기본값에서 한 가지만 5로 올리면, 도수와 상관없이 그 맛의 분류가 나옵니다. (예전 버그: 도수 '높게'면 증류주)"""
+    expected = {"sweet": "sweet-fruit", "sour": "fresh-acid", "body": "smooth-full", "intensity": "fruit-spirit"}
+    for axis, category_id in expected.items():
+        for abv in range(1, 6):
+            assert note.recommend_drinks({**BASE, axis: 5, "abv": abv})["category"]["id"] == category_id, (axis, abv)
 
 
-def test_herbal_strong_picks_unique(client):
-    body = _top(client, sweet=1, sour=1, body=3, intensity=5, abv=5, aroma="허브·약초·커피")
-    assert body["category"]["id"] == "unique"
+def test_rule_aroma_type_steers_category():
+    """규칙 2: 맛이 같아도 향의 결을 고르면 그 결의 분류로 갑니다."""
+    expected = {"곡물·누룩": "grain-classic", "허브·약초·커피": "unique", "깔끔": "clean-dry"}
+    for aroma, category_id in expected.items():
+        assert note.recommend_drinks({**BASE, "abv": 3, "aroma": aroma})["category"]["id"] == category_id
 
 
-def test_grain_mid_abv_picks_grain(client):
-    body = _top(client, sweet=1, sour=2, body=3, intensity=2, abv=2, aroma="곡물·누룩")
-    assert body["category"]["id"] == "grain-classic"
+def test_rule_drinks_of_best_category_come_first_sorted_by_abv(client):
+    body = _top(client, **{**BASE, "sweet": 5, "abv": 1})
+    best = body["category"]["id"]
+    first = [d for d in body["drinks"] if d["category_id"] == best]
+    assert body["drinks"][: len(first)] == first  # 가장 맞는 분류의 술이 앞에 모여 있음
+    assert [d["name"] for d in first] == ["니모메", "혼디주", "바띠"]  # 11% · 12% · 21% — 낮게(8%)에 가까운 순
+    assert first[0]["abv_fit"] == "도수 딱 맞음"
+
+
+def test_rule_abv_reorders_within_category(client):
+    low = _top(client, **{**BASE, "intensity": 5, "abv": 2})
+    high = _top(client, **{**BASE, "intensity": 5, "abv": 5})
+    assert low["category"]["id"] == high["category"]["id"] == "fruit-spirit"
+    assert low["drinks"][0]["abv"] == 25 and high["drinks"][0]["abv"] == 40
+
+
+def test_unknown_abv_goes_last_in_its_category(client):
+    body = _top(client, **{**BASE, "body": 5, "sweet": 3, "abv": 3})
+    names = [d["name"] for d in body["drinks"] if d["category_id"] == "smooth-full"]
+    assert names[-1] in ("우도 땅콩 생전통주", "한바당")
 
 
 def test_other_category_is_never_recommended(client):
     for abv in range(1, 6):
         body = _top(client, sweet=3, sour=3, body=3, intensity=3, abv=abv)
         assert all(d["category_id"] != "other" for d in body["drinks"])
+        assert all(r["id"] != "other" for r in body["ranking"])
 
 
-def test_matches_are_sorted_and_in_range(client):
+def test_result_has_ranking_rule_and_six_drinks(client):
     body = _top(client, sweet=3, sour=1, body=4, intensity=1, abv=3)
-    matches = [d["match"] for d in body["drinks"]]
-    assert matches == sorted(matches, reverse=True) and all(0 <= m <= 100 for m in matches)
-    assert len(body["drinks"]) == 6
+    assert len(body["drinks"]) == 6 and len(body["ranking"]) == 7 and len(body["rule"]) == 3
+    matches = [r["match"] for r in body["ranking"]]
+    assert all(0 <= m <= 100 for m in matches) and body["category_match"] == matches[0]
 
 
 def test_taste_rejects_out_of_range(client):

@@ -130,6 +130,7 @@ export type NoteTasteCategory = {
   drinks: NoteDrink[];
 };
 export type NoteTasteInfo = {
+  rule: string[];
   axes: { key: NoteAxisKey; label: string; low: string; high: string }[];
   abv_levels: { level: number; label: string; target: number }[];
   aroma_types: string[];
@@ -138,10 +139,19 @@ export type NoteTasteInfo = {
   filters: { axis: string; label: string; values: string[] }[];
 };
 export type NoteTasteAnswer = NoteFinderProfile & { abv: number; aroma: string };
-export type NoteDrinkMatch = NoteDrink & { category_id: string; category_name: string; match: number };
+export type NoteDrinkMatch = NoteDrink & {
+  category_id: string;
+  category_name: string;
+  category_rank: number;
+  match: number; // 분류의 맛 구조 일치율
+  abv_fit: string; // "도수 딱 맞음" · "도수 가까움" · "도수 차이 있음" · "도수 미확인"
+};
 export type NoteTasteResult = {
   category: Omit<NoteTasteCategory, "drinks"> & { profile: NoteFinderProfile; aroma: string };
+  category_match: number;
+  ranking: { id: string; name: string; match: number }[];
   drinks: NoteDrinkMatch[];
+  rule: string[];
   note: string;
 };
 

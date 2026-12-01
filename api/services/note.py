@@ -32,13 +32,16 @@ def find_product(product_id: str) -> dict | None:
 
 
 # ---------- 취향 찾기 (와인처럼 맛 구조로) ----------
-# 단맛 · 산미 · 바디감 · 향의 강도(각 0~5)는 취향 분류의 맛 구조와 비교하고,
-# 도수(1~5 단계)는 술 하나하나의 실제 도수와 비교하고, 향의 결(과일 · 곡물 · 허브 · 깔끔)은 맞으면 가산합니다.
+# 규칙 (data/note.json 의 wine_finder.rule 과 같음)
+#   1. 맛 구조(단맛 · 산미 · 바디감 · 향의 강도, 각 0~5)가 가장 가까운 취향 분류를 먼저 고릅니다.
+#   2. 향의 결을 골랐다면 결이 다른 분류는 뒤로 밀립니다.
+#   3. 분류 안에서 술은 원하는 도수에 가까운 순서. 도수는 분류를 바꾸지 않고, 맛이 거의 같은 분류끼리만 순서를 가릅니다.
+# (예전에는 도수를 술마다 25% 로 섞어 계산해, '도수 높게'만 고르면 산미 · 바디감과 상관없이 증류주가 나왔습니다.)
 TASTE_AXES = ("sweet", "sour", "body", "intensity")
 MAX_TASTE_DISTANCE = len(TASTE_AXES) * 5**2
-WEIGHT_TASTE, WEIGHT_ABV, WEIGHT_AROMA = 0.6, 0.25, 0.15
-ABV_SPAN = 35  # 이만큼(%) 차이 나면 도수 점수 0
-UNKNOWN_ABV_PENALTY = 0.5  # 도수 미확인 술은 중간 점수(맞는지 모르므로 높게도 낮게도 주지 않음)
+AROMA_MISMATCH = 0.15  # 향의 결이 다르면 맛 구조 일치율에서 빼는 몫
+ABV_TIE_BREAK = 0.03  # 도수 범위와의 거리 — 맛 구조가 거의 같은 분류끼리만 순서를 바꿀 만큼 작게
+ABV_SPAN = 35  # 이만큼(%) 차이 나면 도수가 '가장 먼' 것으로 봄
 
 
 def finder_data() -> dict:
@@ -49,34 +52,73 @@ def abv_target(level: int) -> int:
     return next(item["target"] for item in finder_data()["abv_levels"] if item["level"] == level)
 
 
-def drink_match(category: dict, abv: int | None, answer: dict) -> int:
-    """0~100 일치율. 맛 정보가 없는 분류(profile 없음)는 계산하지 않습니다(None 을 넘기지 않도록 호출 쪽에서 거름)."""
-    profile = category["profile"]
-    taste = sum((answer[key] - profile[key]) ** 2 for key in TASTE_AXES) / MAX_TASTE_DISTANCE
-    abv_gap = UNKNOWN_ABV_PENALTY if abv is None else min(abs(abv - abv_target(answer["abv"])) / ABV_SPAN, 1)
+def taste_match(profile: dict, answer: dict, category_aroma: str | None) -> float:
+    """맛 구조 일치율(0~1). 향의 결이 다르면 조금 깎습니다."""
+    distance = sum((answer[key] - profile[key]) ** 2 for key in TASTE_AXES) / MAX_TASTE_DISTANCE
     wanted = answer.get("aroma") or "상관없음"
-    aroma_gap = 0 if wanted == "상관없음" or wanted == category["aroma"] else 1
-    return round((1 - (WEIGHT_TASTE * taste + WEIGHT_ABV * abv_gap + WEIGHT_AROMA * aroma_gap)) * 100)
+    penalty = 0 if wanted in ("상관없음", category_aroma) else AROMA_MISMATCH
+    return max(0.0, 1 - distance - penalty)
+
+
+def abv_gap(abv: int | None, target: int) -> float | None:
+    return None if abv is None else min(abs(abv - target) / ABV_SPAN, 1)
+
+
+def abv_fit_label(abv: int | None, target: int) -> str:
+    if abv is None:
+        return "도수 미확인"
+    diff = abs(abv - target)
+    return "도수 딱 맞음" if diff <= 3 else "도수 가까움" if diff <= 8 else "도수 차이 있음"
+
+
+def category_range_gap(category: dict, target: int) -> float:
+    """분류에 속한 술들의 도수 범위와 원하는 도수 사이 거리(0~1). 범위 안이면 0."""
+    known = [d["abv"] for d in category["drinks"] if d["abv"] is not None]
+    if not known:
+        return 0.5
+    low, high = min(known), max(known)
+    return 0.0 if low <= target <= high else min(min(abs(target - low), abs(target - high)) / ABV_SPAN, 1)
+
+
+def rank_categories(answer: dict) -> list[dict]:
+    target = abv_target(answer["abv"])
+    ranked = []
+    for category in finder_data()["categories"]:
+        if not category["profile"]:
+            continue  # 맛 정보가 없는 기타 분류는 추천에서 뺍니다
+        match = taste_match(category["profile"], answer, category["aroma"])
+        ranked.append({"category": category, "match": match, "order": match - ABV_TIE_BREAK * category_range_gap(category, target)})
+    ranked.sort(key=lambda r: -r["order"])
+    return ranked
 
 
 def recommend_drinks(answer: dict, limit: int = 6) -> dict:
-    """맛 구조가 있는 분류의 술을 일치율 순으로. 가장 잘 맞는 술의 분류를 '나의 취향'으로 보여 줍니다."""
-    scored = []
-    for category in finder_data()["categories"]:
-        if not category["profile"]:
-            continue  # 기타 분류는 맛 정보가 없어 추천에서 뺍니다
-        for drink in category["drinks"]:
-            scored.append({
+    """가장 잘 맞는 분류의 술을 도수가 가까운 순으로 먼저, 모자라면 다음 분류에서 채웁니다."""
+    target = abv_target(answer["abv"])
+    ranked = rank_categories(answer)
+    drinks = []
+    for rank, item in enumerate(ranked):
+        category = item["category"]
+        in_category = sorted(
+            category["drinks"],
+            key=lambda d: (abv_gap(d["abv"], target) is None, abv_gap(d["abv"], target) or 0, d["no"]),
+        )
+        for drink in in_category:
+            drinks.append({
                 **drink,
                 "category_id": category["id"],
                 "category_name": category["name"],
-                "match": drink_match(category, drink["abv"], answer),
+                "category_rank": rank + 1,
+                "match": round(item["match"] * 100),  # 맛 구조 일치율(분류 기준)
+                "abv_fit": abv_fit_label(drink["abv"], target),
             })
-    scored.sort(key=lambda d: (-d["match"], d["no"]))  # 같은 점수면 목록 번호 순
-    best = next(c for c in finder_data()["categories"] if c["id"] == scored[0]["category_id"])
+    best = ranked[0]["category"]
     return {
         "category": {key: best[key] for key in ("id", "name", "like", "profile", "aroma")},
-        "drinks": scored[:limit],
+        "category_match": round(ranked[0]["match"] * 100),
+        "ranking": [{"id": r["category"]["id"], "name": r["category"]["name"], "match": round(r["match"] * 100)} for r in ranked],
+        "drinks": drinks[:limit],
+        "rule": finder_data()["rule"],
         "note": finder_data()["note"],
     }
 

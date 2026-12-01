@@ -6,7 +6,10 @@ import { useEffect, useState } from "react";
 
 type State<T> = { key: string | null; data: T | null; error: string | null };
 
-export function useApi<T>(key: string, load: () => Promise<T>) {
+/**
+ * keepPrevious: 새 값을 불러오는 동안 바로 앞의 결과를 그대로 보여 줍니다(슬라이더처럼 자주 바뀌는 입력에서 화면이 깜빡이지 않게).
+ */
+export function useApi<T>(key: string, load: () => Promise<T>, { keepPrevious = false }: { keepPrevious?: boolean } = {}) {
   const [state, setState] = useState<State<T>>({ key: null, data: null, error: null });
 
   useEffect(() => {
@@ -26,7 +29,7 @@ export function useApi<T>(key: string, load: () => Promise<T>) {
   const current = state.key === key;
   return {
     loading: !current,
-    data: current ? state.data : null,
+    data: current || keepPrevious ? state.data : null,
     error: current ? state.error : null,
   };
 }

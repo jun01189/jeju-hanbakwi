@@ -669,6 +669,7 @@ class NoteTasteCategory(BaseModel):
 
 
 class NoteTasteInfo(BaseModel):
+    rule: list[str]
     axes: list[NoteAxis]
     abv_levels: list[NoteAbvLevel]
     aroma_types: list[str]
@@ -690,7 +691,15 @@ class NoteTasteAnswer(BaseModel):
 class NoteDrinkMatch(NoteDrink):
     category_id: str
     category_name: str
-    match: int  # 0~100 일치율
+    category_rank: int  # 몇 번째로 잘 맞는 분류에 속하는지
+    match: int  # 0~100 맛 구조 일치율 (분류 기준)
+    abv_fit: str  # "도수 딱 맞음" · "도수 가까움" · "도수 차이 있음" · "도수 미확인"
+
+
+class NoteCategoryRank(BaseModel):
+    id: str
+    name: str
+    match: int
 
 
 class NoteTasteBest(BaseModel):
@@ -704,7 +713,10 @@ class NoteTasteBest(BaseModel):
 
 class NoteTasteResult(BaseModel):
     category: NoteTasteBest
+    category_match: int
+    ranking: list[NoteCategoryRank]  # 맛 정보가 있는 분류 7가지의 순위
     drinks: list[NoteDrinkMatch]
+    rule: list[str]
     note: str
 
 
