@@ -2,34 +2,30 @@ import 'package:flutter/material.dart';
 
 import 'api/api_client.dart';
 import 'app_scope.dart';
-import 'auth/ai_key_store.dart';
-import 'auth/auth_service.dart';
-import 'auth/favorites_store.dart';
+import 'controllers/load_controller.dart';
+import 'models/note_home.dart';
 import 'brand.dart';
 import 'screens/home_shell.dart';
+import 'storage/note_store.dart';
 import 'theme.dart';
 
-/// 앱의 뿌리. api 와 auth 를 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
-class JejuApp extends StatefulWidget {
-  const JejuApp({super.key, required this.api, required this.auth, this.aiKey});
+/// 앱의 뿌리. api 와 저장소를 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
+class NoteApp extends StatefulWidget {
+  const NoteApp({super.key, required this.api, required this.store});
   final ApiClient api;
-  final AuthService auth;
-
-  /// 내 AI 키 보관소. 주지 않으면 메모리에만 두는 것을 씁니다(테스트).
-  final AiKeyStore? aiKey;
+  final NoteStore store;
 
   @override
-  State<JejuApp> createState() => _JejuAppState();
+  State<NoteApp> createState() => _NoteAppState();
 }
 
-class _JejuAppState extends State<JejuApp> {
-  late final ShellController _shell = ShellController();
-  late final FavoritesStore _favorites = FavoritesStore(api: widget.api, auth: widget.auth);
-  late final AiKeyStore _aiKey = widget.aiKey ?? AiKeyStore(MemoryKeyVault());
+class _NoteAppState extends State<NoteApp> {
+  final ShellController _shell = ShellController();
+  late final LoadController<NoteHome> _home = LoadController(widget.api.getNoteHome)..load();
 
   @override
   void dispose() {
-    _favorites.dispose();
+    _home.dispose();
     _shell.dispose();
     super.dispose();
   }
@@ -38,10 +34,9 @@ class _JejuAppState extends State<JejuApp> {
   Widget build(BuildContext context) {
     return AppScope(
       api: widget.api,
-      auth: widget.auth,
-      favorites: _favorites,
+      store: widget.store,
       shell: _shell,
-      aiKey: _aiKey,
+      home: _home,
       child: MaterialApp(
         title: Brand.name,
         debugShowCheckedModeBanner: false,

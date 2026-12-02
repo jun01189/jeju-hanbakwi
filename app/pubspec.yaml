@@ -1,5 +1,5 @@
 name: jeju_hanbakwi
-description: "A new Flutter project."
+description: "제주 술 이야기 노트 — 제주 이야기로 읽는 전통주 (학습용 앱)"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -35,15 +35,10 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   http: ^1.6.0
-  supabase_flutter: ^2.18.3
-  flutter_map: ^8.3.2
-  # 내 AI 키를 기기 보안 저장소(안드로이드 Keystore · iOS Keychain)에 두는 데 씁니다.
-  flutter_secure_storage: ^9.2.4
-  latlong2: ^0.10.1
-  # 기업 주제 화면의 공식 안내 · 구글 지도 링크를 바깥 브라우저로 여는 데 씁니다.
+  # 성인 확인 답과 저장한 여행 코스를 기기에 남기는 데 씁니다(웹의 localStorage 와 같은 역할).
+  shared_preferences: ^2.5.3
+  # 지도 · 출처 · 전화 링크를 바깥 앱(브라우저 · 지도 · 전화)으로 여는 데 씁니다.
   url_launcher: ^6.3.2
-  webview_flutter: ^4.13.1
-  webview_flutter_web: ^0.2.3+4
 
 dev_dependencies:
   flutter_test:
@@ -75,10 +70,10 @@ flutter:
         - asset: assets/fonts/Pretendard-Bold.otf
           weight: 700
 
-  # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  # 웹(web/public)과 같은 사진을 앱에도 넣습니다. 첫 화면 사진과, 서버가 /drinks/… 로 알려 주는 술 사진.
+  assets:
+    - assets/hero/
+    - assets/drinks/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

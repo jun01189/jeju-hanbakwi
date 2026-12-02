@@ -7,6 +7,15 @@
 
 # The following line activates a set of recommended lints for Flutter apps,
 # packages, and plugins designed to encourage good coding practices.
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - web/**
+  errors:
+    # Flutter 3.47 부터 package:flutter/material.dart 가 '옮겨 갈 예정(deprecated)'으로 표시됩니다.
+    # 수업에서 쓰는 Flutter 버전과 함께 돌아가도록 material.dart 를 그대로 쓰고, 이 안내만 끕니다.
+    deprecated_member_use: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:

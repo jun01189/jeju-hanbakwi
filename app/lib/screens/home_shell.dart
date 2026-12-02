@@ -3,23 +3,41 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../brand.dart';
 import '../theme.dart';
-import 'explore_screen.dart';
+import '../widgets/adult.dart';
+import 'brewery_tab.dart';
 import 'home_screen.dart';
-import 'my_trips_screen.dart';
-import 'planner_screen.dart';
-import 'topics/topics_screen.dart';
+import 'products_screen.dart';
+import 'taste_screen.dart';
+import 'where_screen.dart';
 
-/// 탭 5개를 담는 틀. 좁은 화면은 하단 탭, 넓은 화면(웹)은 왼쪽 메뉴.
-class HomeShell extends StatelessWidget {
+/// 아래 탭 다섯 개(웹 맨 위 메뉴 줄). 웹의 다섯 메뉴 가운데 "양조장 이야기 · 양조장 여행"은 한 탭 안에 둡니다.
+/// 위에는 성인 확인 창(AdultGate)이 한 번 덮습니다.
+class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
-  static const _tabs = [
-    (icon: Icons.home_outlined, selected: Icons.home, label: '홈'),
-    (icon: Icons.explore_outlined, selected: Icons.explore, label: '탐색'),
-    (icon: Icons.auto_awesome_outlined, selected: Icons.auto_awesome, label: 'AI 플래너'),
-    (icon: Icons.business_outlined, selected: Icons.business, label: '기업 주제'),
-    (icon: Icons.luggage_outlined, selected: Icons.luggage, label: '내 여행'),
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  // 한 번 연 탭만 만듭니다. 앱을 켜자마자 다섯 화면이 한꺼번에 서버를 부르지 않게 하려는 것.
+  final Set<NoteTab> _opened = {NoteTab.home};
+
+  static const _destinations = [
+    NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: '홈'),
+    NavigationDestination(icon: Icon(Icons.tune_outlined), selectedIcon: Icon(Icons.tune), label: '취향'),
+    NavigationDestination(icon: Icon(Icons.wine_bar_outlined), selectedIcon: Icon(Icons.wine_bar), label: '맛 프로필'),
+    NavigationDestination(icon: Icon(Icons.storefront_outlined), selectedIcon: Icon(Icons.storefront), label: '판매처'),
+    NavigationDestination(icon: Icon(Icons.map_outlined), selectedIcon: Icon(Icons.map), label: '양조장'),
   ];
+
+  Widget _screen(NoteTab tab) => switch (tab) {
+    NoteTab.home => const HomeScreen(),
+    NoteTab.taste => const TasteScreen(),
+    NoteTab.products => const ProductsScreen(),
+    NoteTab.where => const WhereScreen(),
+    NoteTab.brewery => const BreweryTab(),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -27,45 +45,46 @@ class HomeShell extends StatelessWidget {
     return ListenableBuilder(
       listenable: shell,
       builder: (context, _) {
-        // IndexedStack: 탭을 바꿔도 각 화면이 상태(검색 결과, 입력 중인 글)를 유지합니다.
-        final body = IndexedStack(
-          index: shell.tab,
-          children: const [HomeScreen(), ExploreScreen(), PlannerScreen(), TopicsScreen(), MyTripsScreen()],
-        );
-        final wide = MediaQuery.sizeOf(context).width >= 768;
-        if (wide) {
-          return Scaffold(
-            body: Row(
+        _opened.add(shell.tab);
+        return Scaffold(
+          appBar: AppBar(
+            titleSpacing: 16,
+            // 좁은 휴대폰에서는 영문 이름이 먼저 줄어 사라지고, 서비스 이름은 끝까지 남습니다.
+            title: const Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                NavigationRail(
-                  selectedIndex: shell.tab,
-                  onDestinationSelected: shell.goTab,
-                  labelType: NavigationRailLabelType.all,
-                  backgroundColor: AppColors.surface,
-                  leading: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Text(Brand.name, style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary)),
+                Text(Brand.name, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+                SizedBox(width: 8),
+                Flexible(
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: 3),
+                    child: Text(
+                      'JEJU SOOL NOTE',
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.fade,
+                      style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, letterSpacing: 2.5, color: AppColors.gold),
+                    ),
                   ),
-                  destinations: [
-                    for (final t in _tabs)
-                      NavigationRailDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: Text(t.label)),
-                  ],
                 ),
-                const VerticalDivider(width: 1, color: AppColors.line),
-                Expanded(child: body),
               ],
             ),
-          );
-        }
-        return Scaffold(
-          body: body,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: shell.tab,
-            onDestinationSelected: shell.goTab,
-            destinations: [
-              for (final t in _tabs)
-                NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: t.label),
+          ),
+          body: Stack(
+            children: [
+              IndexedStack(
+                index: shell.tab.index,
+                children: [
+                  for (final tab in NoteTab.values) _opened.contains(tab) ? _screen(tab) : const SizedBox.shrink(),
+                ],
+              ),
+              const AdultGate(),
             ],
+          ),
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: shell.tab.index,
+            onDestinationSelected: (i) => shell.go(NoteTab.values[i]),
+            destinations: _destinations,
           ),
         );
       },
