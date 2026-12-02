@@ -280,7 +280,8 @@ def test_nearby_places_have_source_phone_and_coords_in_jeju(client):
     assert "저장하지 않습니다" in info["privacy"]
     for place in note.nearby_data()["places"]:
         assert 33.1 < place["lat"] < 33.6 and 126.1 < place["lng"] < 127.0, place["id"]  # 제주 안
-        assert place["phone"] and place["source_url"].startswith("https://thesool.com/")
+        # 출처는 대부분 더술닷컴, 판매 장소를 바로잡은 곳은 그 주소가 적힌 쪽(예: 곶밭마켓 → 와그)
+        assert place["phone"] and place["source_url"].startswith("https://") and place["source_label"]
         assert place["precision"] in ("building", "road", "village")
 
 
@@ -304,10 +305,10 @@ def test_nearby_places_carry_matching_drink_photos(client):
 
 
 def test_nearby_sorts_by_distance_from_me(client):
-    # 제주공항 근처 → 제주시 안쪽 양조장(백록주가 · 제주곶밭)이 먼저
+    # 제주공항 근처 → 제주시 안쪽 양조장(백록주가)이 먼저
     body = client.post("/note/shops/nearby", json={"lat": 33.5104, "lng": 126.4914, "limit": 3}).json()
     names = [p["name"] for p in body["places"]]
-    assert names[0] in ("백록주가", "제주곶밭") and len(names) == 3
+    assert names[0] == "백록주가" and len(names) == 3
     distances = [p["distance_km"] for p in body["places"]]
     assert distances == sorted(distances)
     assert body["outside_jeju"] is False
@@ -317,6 +318,14 @@ def test_nearby_east_side_picks_east_breweries(client):
     # 성산항 근처 → 구좌 · 표선의 동부 양조장이 먼저
     body = client.post("/note/shops/nearby", json={"lat": 33.474, "lng": 126.933, "limit": 2}).json()
     assert {p["name"] for p in body["places"]} <= {"술도가 제주바당", "제주고소리술익는집", "술다끄는집"}
+
+
+def test_nearby_gott_batt_is_its_market_not_the_office(client):
+    """제주곶밭은 술을 파는 곶밭마켓(중문)으로 — 판매하지 않는 제주대학로 사무실 주소로 안내하면 안 됩니다."""
+    body = client.post("/note/shops/nearby", json={"lat": 33.2510, "lng": 126.4120, "limit": 1}).json()  # 중문관광단지
+    first = body["places"][0]
+    assert first["id"] == "gott-batt"
+    assert "일주서로 1262" in first["address"] and "제주대학로" not in first["address"]
 
 
 def test_nearby_outside_jeju_is_flagged(client):

@@ -334,21 +334,21 @@
         },
         {
           "id": "gott-batt",
-          "name": "제주곶밭",
-          "address": "제주특별자치도 제주시 제주대학로 102 (제주테크노파크 바이오융합2호관 208호)",
-          "phone": "010-4238-2358",
-          "lat": 33.45252,
-          "lng": 126.56671,
+          "name": "제주곶밭 곶밭마켓",
+          "address": "제주특별자치도 서귀포시 일주서로 1262 (곶밭마켓&스튜디오)",
+          "phone": "064-739-1254",
+          "lat": 33.26447,
+          "lng": 126.37841,
           "precision": "building",
-          "area": "제주시 · 아라동",
+          "area": "남부 · 중문",
           "visiting": false,
           "drinks": [
             "만다린 약주",
             "제주메밀 맑은술"
           ],
-          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
-          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001198",
-          "address_note": null
+          "source_label": "와그 · 제주곶밭 클래스 안내(곶밭마켓&스튜디오 주소)",
+          "source_url": "https://www.waug.com/ko/activities/138573",
+          "address_note": "제주곶밭이 운영하는 마켓 · 양조 공방(브루잉 스튜디오)입니다."
         },
         {
           "id": "isibo",
