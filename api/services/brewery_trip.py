@@ -1,8 +1,9 @@
-"""양조장 여행 코스 — 양조장을 찾는 손님이 고른 조건(출발지 · 시간 · 하고 싶은 것 · 궁금한 술 · 요일 · 이동 방법)으로
+"""양조장 여행 코스 — 내 위치(GPS)에서 출발해, 손님이 고른 세 가지(시간 · 하고 싶은 것 · 궁금한 술)로
 운영이 확인된 제주 양조장만 이어 하루(또는 반나절) 동선을 짭니다.
+GPS 를 못 쓰면 고른 출발점에서, 제주 밖이면 제주국제공항에서 출발합니다.
 
 규칙은 단순하게 둡니다.
-1. 고른 요일에 쉬는 것으로 알려진 곳은 뺍니다.
+1. 출발지를 정합니다(내 위치 → 출발점 → 제주 밖이면 공항).
 2. 하고 싶은 것(체험 · 견학 · 구매)이 확인된 곳 +3, 궁금한 술을 빚는 곳 +2, 정부 선정 '찾아가는 양조장' +0.5.
 3. 출발지에서 시작해 "점수 − 거리/6km" 가 가장 큰 곳을 차례로 고릅니다(가까우면서 잘 맞는 곳부터 → 섬을 가로지르지 않음).
 4. 이동 시간은 직선거리 × 1.3(도로 굽음) ÷ 시속 40km 로 어림하고 5분 단위로 올립니다.
@@ -33,16 +34,11 @@ def trip_data() -> dict:
 
 
 def info() -> dict:
-    """질문 목록. 출발지 선택지는 '내 위치로 찾기'의 출발점을 그대로 씁니다(한 곳에서만 관리)."""
+    """질문 세 가지 + GPS 를 못 쓸 때 고를 출발점('내 위치로 찾기'와 같은 목록)."""
     data = trip_data()
-    starts = note.nearby_data()["start_points"]
-    questions = []
-    for q in data["questions"]:
-        if q["key"] == "start":
-            q = {**q, "options": [{"value": s["id"], "label": s["label"]} for s in starts]}
-        questions.append(q)
     return {
-        "questions": questions,
+        "questions": data["questions"],
+        "start_points": note.nearby_data()["start_points"],
         "activity_labels": data["activity_labels"],
         "drink_type_labels": data["drink_type_labels"],
         "notice": data["notice"],
@@ -102,22 +98,26 @@ def region_of(stops: list[dict]) -> str:
     return max(set(regions), key=lambda r: (regions.count(r), -regions.index(r)))
 
 
-def plan(answer: dict) -> dict | None:
-    """조건에 맞는 코스. 출발지 id 를 모르면 None."""
-    data = trip_data()
+def resolve_start(answer: dict) -> tuple[dict | None, bool]:
+    """출발지와 '제주 밖이라 공항으로 바꿨는지'. 내 위치가 있으면 내 위치, 없으면 고른 출발점."""
     nearby = note.nearby_data()
-    start = next((s for s in nearby["start_points"] if s["id"] == answer["start"]), None)
+    points = {s["id"]: s for s in nearby["start_points"]}
+    if answer.get("lat") is not None and answer.get("lng") is not None:
+        center = nearby["jeju_center"]
+        if distance_km(answer["lat"], answer["lng"], center["lat"], center["lng"]) > nearby["outside_km"]:
+            return points["airport"], True
+        return {"id": "gps", "label": "내 위치", "lat": answer["lat"], "lng": answer["lng"]}, False
+    return points.get(answer.get("start") or ""), False
+
+
+def plan(answer: dict) -> dict | None:
+    """조건에 맞는 코스. 출발지를 정할 수 없으면(모르는 출발점 id) None."""
+    data = trip_data()
+    start, moved = resolve_start(answer)
     if start is None:
         return None
     labels = {"activity": data["activity_labels"], "drink": data["drink_type_labels"]}
-
-    places = [
-        {**p, "photos": note.drink_photos(p["drinks"]), "drink_types": place_drink_types(p)}
-        for p in nearby["places"]
-    ]
-    day = answer["day"]
-    skipped = [p["name"] for p in places if day != "any" and day in p["closed_days"]]
-    left = [p for p in places if p["name"] not in skipped]
+    left = [{**p, "drink_types": place_drink_types(p)} for p in note.nearby_data()["places"]]
 
     # 가까우면서 잘 맞는 곳부터 하나씩 고르며 바로 시간표를 붙입니다 — 같은 점수면 이름순(결과가 늘 같도록)
     wanted = STOP_COUNT[answer["length"]]
@@ -160,14 +160,14 @@ def plan(answer: dict) -> dict | None:
         now -= LUNCH_MINUTES
 
     back_km, back_min = travel(here, start) if stops else (0.0, 0)
-    notices = [data["notice"], data["car_notice"] if answer["transport"] == "car" else data["taxi_notice"]]
+    notices = [data["notice"]]
+    if moved:
+        notices.append(data["outside_notice"])
     purpose = answer["purpose"]
     if purpose != "any" and not any(purpose in s["place"]["activities"] for s in stops):
-        notices.append(f"이 코스에는 '{labels['activity'][purpose]}' 정보가 확인된 양조장이 없어요. 다른 출발지를 고르거나 전화로 가능 여부를 물어보세요.")
+        notices.append(f"이 코스에는 '{labels['activity'][purpose]}' 정보가 확인된 양조장이 없어요. 전화로 가능 여부를 물어보세요.")
     if len(stops) < wanted:
         notices.append(f"17시 전에 닿을 수 있는 곳만 넣어 {len(stops)}곳으로 줄였어요.")
-    if skipped:
-        notices.append(f"{day}요일은 쉬는 것으로 알려진 곳을 뺐어요: {', '.join(skipped)}")
 
     return {
         "title": f"{start['label']}에서 출발하는 {region_of(stops) if stops else '제주'} 양조장 {LENGTH_LABEL[answer['length']]} 코스",
@@ -177,7 +177,6 @@ def plan(answer: dict) -> dict | None:
         "back_min": back_min,
         "end_time": clock(now + back_min),
         "total_km": round(total_km + back_km, 1),
-        "skipped_closed": skipped,
         "notices": notices,
         "activity_labels": data["activity_labels"],
         "drink_type_labels": data["drink_type_labels"],

@@ -1,14 +1,28 @@
 "use client";
 
 // 양조장 여행 코스 한 장 — 시간표(출발 → 이동 → 양조장 → 점심 → … → 돌아오기)와 코스 지도.
-// 양조장마다 손님에게 필요한 것: 방문 시간 · 고른 까닭 · 할 수 있는 것(출처가 있는 것만) · 휴무 · 빚는 술 · 주소 · 전화 · 길찾기.
+// 양조장마다 손님에게 필요한 것: 그 자리 거리 사진(카카오 로드뷰) · 방문 시간 · 고른 까닭 · 할 수 있는 것(출처가 있는 것만)
+// · 휴무 · 빚는 술 · 주소 · 전화(방문 전 확인) · 길찾기.
 import { useMemo, useState } from "react";
-import { Bookmark, Car, Clock, ExternalLink, MapPin, Navigation, Phone, Share2, UtensilsCrossed } from "lucide-react";
+import { Car, Clock, ExternalLink, MapPin, Navigation, Phone, UtensilsCrossed } from "lucide-react";
 import { useKakaoMaps } from "@/hooks/useKakaoMaps";
 import { formatMinutes, kakaoDirectionsUrl, routeEmbedUrl } from "@/lib/note/pure";
-import { saveCourse } from "@/lib/note/storage";
-import type { NoteBreweryTripPlan, NoteBreweryTripStop } from "@/lib/types";
+import type { NoteBreweryTripPlan, NoteBreweryTripStop, NoteTripBrewery } from "@/lib/types";
 import { KakaoNearbyMap } from "./KakaoNearbyMap";
+import { KakaoRoadview } from "./KakaoRoadview";
+
+/** 양조장 사진 = 그 위치의 카카오 로드뷰. 카카오를 못 불러오면(등록 안 된 주소 등) 안내만 보여 줍니다 */
+function BreweryPhoto({ place }: { place: NoteTripBrewery }) {
+  const kakao = useKakaoMaps();
+  const box = "h-44 w-full rounded-lg md:h-52";
+  if (kakao.status === "ready") return <KakaoRoadview maps={kakao.maps} lat={place.lat} lng={place.lng} name={place.name} className={box} />;
+  if (kakao.status === "loading") return <div className={`${box} animate-pulse bg-sand`} aria-label="거리 사진 불러오는 중" />;
+  return (
+    <div className={`${box} flex flex-col items-center justify-center gap-1 bg-sand text-sm text-muted`}>
+      <MapPin size={18} aria-hidden="true" /> 카카오 거리 사진을 불러오지 못했어요.
+    </div>
+  );
+}
 
 function RouteMap({ plan, selectedId, onSelect }: { plan: NoteBreweryTripPlan; selectedId: string; onSelect: (id: string) => void }) {
   const kakao = useKakaoMaps();
@@ -38,13 +52,10 @@ function Leg({ minutes, km, from, to }: { minutes: number; km: number; from: { n
 
 function StopCard({ stop, index, plan, active, onSelect }: { stop: NoteBreweryTripStop; index: number; plan: NoteBreweryTripPlan; active: boolean; onSelect: () => void }) {
   const p = stop.place;
-  const photo = p.photos[0];
   return (
-    <li className={`rounded-card border bg-surface p-4 transition-colors md:p-5 ${active ? "border-primary shadow-sm" : "border-line"}`}>
+    <li className={`space-y-3 rounded-card border bg-surface p-4 transition-colors md:p-5 ${active ? "border-primary shadow-sm" : "border-line"}`}>
+      <BreweryPhoto place={p} />
       <button type="button" onClick={onSelect} aria-pressed={active} className="flex w-full items-start gap-4 text-left">
-        {photo && (
-          <img src={photo.url} alt={`${p.name}에서 빚는 ${photo.name}`} loading="lazy" className="h-24 w-20 shrink-0 rounded-lg border border-line bg-white object-contain p-1" />
-        )}
         <span className="min-w-0 flex-1 space-y-1">
           <span className="flex flex-wrap items-center gap-2 text-sm">
             <span className="rounded-pill bg-primary px-2.5 py-0.5 font-serif text-white">{index + 1}</span>
@@ -113,20 +124,9 @@ function StopCard({ stop, index, plan, active, onSelect }: { stop: NoteBreweryTr
   );
 }
 
-export function BreweryTripCourse({ plan, query }: { plan: NoteBreweryTripPlan; query: string }) {
+export function BreweryTripCourse({ plan }: { plan: NoteBreweryTripPlan }) {
   const [selectedId, setSelectedId] = useState(plan.stops[0]?.place.id ?? "");
-  const [message, setMessage] = useState<string | null>(null);
   const start = { name: plan.start.label, lat: plan.start.lat, lng: plan.start.lng };
-
-  const share = async () => {
-    const url = `${window.location.origin}/trip?${query}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setMessage("코스 주소를 복사했어요.");
-    } catch {
-      setMessage(url); // 복사를 못 하는 환경이면 주소를 그대로 보여 줍니다
-    }
-  };
 
   return (
     <section className="space-y-5" aria-live="polite">
@@ -141,7 +141,7 @@ export function BreweryTripCourse({ plan, query }: { plan: NoteBreweryTripPlan; 
         </p>
         <ul className="space-y-1.5">
           {plan.notices.map((n, i) => (
-            <li key={n} className={`rounded-card p-3 text-sm ${i === 1 ? "border border-primary/40 bg-white font-semibold text-primary-dark" : "bg-sand"}`}>
+            <li key={n} className={`rounded-card p-3 text-sm ${i === 0 ? "border border-primary/40 bg-white font-semibold text-primary-dark" : "bg-sand"}`}>
               {n}
             </li>
           ))}
@@ -171,7 +171,7 @@ export function BreweryTripCourse({ plan, query }: { plan: NoteBreweryTripPlan; 
           })}
           {plan.stops.length > 0 && (
             <li className="flex flex-wrap items-center gap-2 pl-4 pt-1 text-xs text-muted">
-              <Car size={14} aria-hidden="true" /> 출발지로 돌아오면 약 {formatMinutes(plan.back_min)} · {plan.back_km}km (도착 약 {plan.end_time})
+              <Car size={14} aria-hidden="true" /> 출발지({plan.start.label})로 돌아오면 약 {formatMinutes(plan.back_min)} · {plan.back_km}km (도착 약 {plan.end_time})
             </li>
           )}
         </ol>
@@ -181,19 +181,6 @@ export function BreweryTripCourse({ plan, query }: { plan: NoteBreweryTripPlan; 
             <RouteMap plan={plan} selectedId={selectedId} onSelect={setSelectedId} />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                saveCourse({ id: query, title: plan.title });
-                setMessage("이 브라우저에 코스를 저장했어요.");
-              }}
-              className="inline-flex items-center gap-1 rounded-pill border border-line px-4 py-2 text-sm font-semibold hover:border-primary"
-            >
-              <Bookmark size={14} aria-hidden="true" /> 코스 저장
-            </button>
-            <button type="button" onClick={share} className="inline-flex items-center gap-1 rounded-pill border border-line px-4 py-2 text-sm font-semibold hover:border-primary">
-              <Share2 size={14} aria-hidden="true" /> 공유 주소 복사
-            </button>
             {plan.stops[0] && (
               <a
                 href={kakaoDirectionsUrl(start, plan.stops[0].place)}
@@ -205,11 +192,6 @@ export function BreweryTripCourse({ plan, query }: { plan: NoteBreweryTripPlan; 
               </a>
             )}
           </div>
-          {message && (
-            <p className="break-all text-xs text-secondary" aria-live="polite">
-              {message}
-            </p>
-          )}
         </div>
       </div>
     </section>

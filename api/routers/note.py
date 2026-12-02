@@ -122,13 +122,13 @@ def trip(answer: NoteTripAnswer, request: Request, repo=Depends(get_optional_rep
 
 @router.get("/brewery-trip", response_model=NoteBreweryTripInfo)
 def brewery_trip_questions():
-    """양조장 여행 문항(출발지 · 시간 · 하고 싶은 것 · 궁금한 술 · 요일 · 이동 방법)."""
+    """양조장 여행 문항(시간 · 하고 싶은 것 · 궁금한 술)과 GPS 를 못 쓸 때의 출발점."""
     return brewery_trip.info()
 
 
 @router.post("/brewery-trip", response_model=NoteBreweryTripPlan)
 def brewery_trip_plan(answer: NoteBreweryTripAnswer):
-    """고른 조건으로 운영 확인된 양조장만 이어 시간표가 있는 코스를 짭니다."""
+    """내 위치(또는 출발점)에서 고른 조건으로 운영 확인된 양조장만 이어 시간표가 있는 코스를 짭니다."""
     found = brewery_trip.plan(answer.model_dump())
     if found is None:
         raise HTTPException(status_code=404, detail="모르는 출발지예요.")

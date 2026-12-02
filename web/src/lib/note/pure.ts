@@ -53,25 +53,12 @@ export function filterShops(shops: NoteShop[], region: string | null, type: stri
 }
 
 // ── ⑤ 양조장 여행 ──
-/** 코스를 다시 만들 수 있는 조건을 주소 뒤에 붙일 글자로(순서 고정 → 같은 조건이면 같은 글자) */
-export const TRIP_KEYS = ["start", "length", "purpose", "drink", "day", "transport"] as const;
-export function tripQuery(answer: Partial<Record<(typeof TRIP_KEYS)[number], string>>): string {
-  const params = new URLSearchParams();
-  TRIP_KEYS.forEach((key) => {
-    const value = answer[key];
-    if (value) params.set(key, value);
-  });
-  return params.toString();
-}
-
-/** 주소의 조건을 읽습니다. 고를 수 있는 값(allowed)에 없는 값은 버립니다(잘못된 주소로 화면이 죽지 않게) */
-export function parseTripQuery(search: URLSearchParams, allowed: Record<string, string[]>): Record<string, string> {
-  const answer: Record<string, string> = {};
-  TRIP_KEYS.forEach((key) => {
-    const value = search.get(key);
-    if (value && allowed[key]?.includes(value)) answer[key] = value;
-  });
-  return answer;
+/** 한 점에서 다른 점을 바라보는 방향(북쪽 0도, 시계 방향). 로드뷰 카메라를 양조장 쪽으로 돌릴 때 씁니다 */
+export function bearingDeg(from: { lat: number; lng: number }, to: { lat: number; lng: number }): number {
+  const rad = Math.PI / 180;
+  const y = Math.sin((to.lng - from.lng) * rad) * Math.cos(to.lat * rad);
+  const x = Math.cos(from.lat * rad) * Math.sin(to.lat * rad) - Math.sin(from.lat * rad) * Math.cos(to.lat * rad) * Math.cos((to.lng - from.lng) * rad);
+  return (Math.atan2(y, x) / rad + 360) % 360;
 }
 
 /** 분 → "1시간 25분" / "40분" */
@@ -86,15 +73,6 @@ export function routeEmbedUrl(points: { lat: number; lng: number }[]): string {
   const [first, ...rest] = points.map((p) => `${p.lat},${p.lng}`);
   const daddr = rest.length ? `&daddr=${rest.join("+to:")}` : "";
   return `https://maps.google.com/maps?saddr=${first ?? "33.38,126.55"}${daddr}&output=embed`;
-}
-
-// ── 코스 저장 (브라우저에만) ──
-export type SavedCourse = { id: string; title: string; season?: string };
-
-/** 같은 코스·계절은 한 번만 저장하고, 새로 저장한 것을 맨 앞에 둡니다(최대 10개) */
-export function addSavedCourse(list: SavedCourse[], item: SavedCourse): SavedCourse[] {
-  const rest = list.filter((c) => !(c.id === item.id && c.season === item.season));
-  return [item, ...rest].slice(0, 10);
 }
 
 // ── 내 위치로 찾기 ──

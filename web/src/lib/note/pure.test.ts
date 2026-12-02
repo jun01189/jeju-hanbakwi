@@ -1,16 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { NoteProductSummary, NoteShop } from "@/lib/types";
 import {
-  addSavedCourse,
   directionsEmbedUrl,
   directionsLinkUrl,
   formatDistance,
   kakaoDirectionsUrl,
   roundCoord,
   formatMinutes,
-  parseTripQuery,
   routeEmbedUrl,
-  tripQuery,
+  bearingDeg,
   filterProducts,
   filterShops,
   hasFullTaste,
@@ -63,14 +61,12 @@ describe("판매처 필터", () => {
 });
 
 describe("양조장 여행", () => {
-  it("조건을 늘 같은 순서의 주소 글자로 만든다", () => {
-    expect(tripQuery({ transport: "car", start: "airport", length: "day" })).toBe("start=airport&length=day&transport=car");
-  });
-
-  it("주소에서 고를 수 있는 값만 읽는다", () => {
-    const allowed = { start: ["airport"], length: ["half", "day"], day: ["수", "any"] };
-    const search = new URLSearchParams("start=airport&length=week&day=%EC%88%98&evil=1");
-    expect(parseTripQuery(search, allowed)).toEqual({ start: "airport", day: "수" });
+  it("로드뷰 카메라 방향: 북 0 · 동 90 · 남 180 · 서 270", () => {
+    const here = { lat: 33.4, lng: 126.5 };
+    expect(Math.round(bearingDeg(here, { lat: 33.5, lng: 126.5 }))).toBe(0);
+    expect(Math.round(bearingDeg(here, { lat: 33.4, lng: 126.6 }))).toBe(90);
+    expect(Math.round(bearingDeg(here, { lat: 33.3, lng: 126.5 }))).toBe(180);
+    expect(Math.round(bearingDeg(here, { lat: 33.4, lng: 126.4 }))).toBe(270);
   });
 
   it("분을 시간 · 분으로", () => {
@@ -82,12 +78,6 @@ describe("양조장 여행", () => {
   it("지도는 출발지에서 정류장 순서대로", () => {
     const url = routeEmbedUrl([{ lat: 33.5, lng: 126.4 }, { lat: 33.4, lng: 126.3 }, { lat: 33.3, lng: 126.2 }]);
     expect(url).toBe("https://maps.google.com/maps?saddr=33.5,126.4&daddr=33.4,126.3+to:33.3,126.2&output=embed");
-  });
-
-  it("같은 코스·계절은 한 번만, 새것이 앞에", () => {
-    const list = addSavedCourse([{ id: "a", title: "A", season: "봄" }, { id: "b", title: "B" }], { id: "a", title: "A", season: "봄" });
-    expect(list.map((c) => c.id)).toEqual(["a", "b"]);
-    expect(addSavedCourse(list, { id: "c", title: "C" })[0].id).toBe("c");
   });
 });
 

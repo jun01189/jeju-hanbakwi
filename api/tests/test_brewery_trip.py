@@ -1,20 +1,20 @@
-"""양조장 여행 코스 — 손님이 고른 조건대로, 운영이 확인된 양조장만으로 동선 · 시간표를 짜는지."""
+"""양조장 여행 코스 — 내 위치(또는 출발점)에서 손님이 고른 세 가지대로, 운영이 확인된 양조장만으로 동선 · 시간표를 짜는지."""
 
 from services import brewery_trip, note
 
-BASE = {"start": "airport", "length": "day", "purpose": "any", "drink": "any", "day": "any", "transport": "taxi"}
+BASE = {"start": "airport", "length": "day", "purpose": "any", "drink": "any"}
+SEONGSAN_GPS = {"start": None, "lat": 33.458, "lng": 126.942}  # 성산 근처 내 위치
 
 
 def post(client, **change):
     return client.post("/note/brewery-trip", json={**BASE, **change})
 
 
-def test_questions_are_for_brewery_visitors(client):
+def test_only_three_simple_questions(client):
+    """출발지 · 요일 · 이동 방법은 묻지 않습니다(출발지는 GPS). GPS 를 못 쓸 때의 출발점만 함께 줍니다."""
     body = client.get("/note/brewery-trip").json()
-    keys = [q["key"] for q in body["questions"]]
-    assert keys == ["start", "length", "purpose", "drink", "day", "transport"]
-    start = body["questions"][0]
-    assert {o["value"] for o in start["options"]} == {s["id"] for s in note.nearby_data()["start_points"]}
+    assert [q["key"] for q in body["questions"]] == ["length", "purpose", "drink"]
+    assert body["start_points"] == note.nearby_data()["start_points"]
     assert body["total"] == len(note.nearby_data()["places"])
 
 
@@ -56,30 +56,40 @@ def test_purpose_class_picks_class_brewery_and_longer_stay(client):
 
 
 def test_drink_type_is_reflected(client):
-    body = post(client, drink="spirit", start="seongsan", length="half").json()
+    body = post(client, drink="spirit", **SEONGSAN_GPS, length="half").json()
     assert all("spirit" in s["place"]["drink_types"] for s in body["stops"])
 
 
-def test_known_closed_day_is_skipped(client):
-    # 술도가 제주바당은 수요일 휴무(출처: 케이트립팁스) — 성산에서 출발해도 수요일엔 빠져야 함
-    wednesday = post(client, start="seongsan", day="수").json()
-    assert "술도가 제주바당" not in [s["place"]["name"] for s in wednesday["stops"]]
-    assert "술도가 제주바당" in wednesday["skipped_closed"]
-    thursday = post(client, start="seongsan", day="목").json()
-    assert "술도가 제주바당" in [s["place"]["name"] for s in thursday["stops"]]
+def test_gps_start_is_my_location(client):
+    body = post(client, **SEONGSAN_GPS, length="half").json()
+    assert body["start"]["id"] == "gps" and body["start"]["label"] == "내 위치"
+    assert body["title"].startswith("내 위치에서 출발하는")
+    assert all(s["place"]["area"].startswith("동부") for s in body["stops"])
+
+
+def test_gps_outside_jeju_starts_from_airport(client):
+    body = post(client, start=None, lat=37.5665, lng=126.978).json()  # 서울
+    assert body["start"]["id"] == "airport"
+    assert any("제주 밖" in n for n in body["notices"])
+
+
+def test_needs_gps_or_start_point(client):
+    assert post(client, start=None).status_code == 422
+
+
+def test_only_visit_check_notice_by_default(client):
+    """안내는 '방문 전 확인' 하나만(조건에 따라 설명이 더 붙을 수 있음). 운전자 시음 금지는 그 안에 함께."""
+    body = post(client).json()
+    assert body["notices"][0].startswith("방문 전 꼭 전화로 확인해 주세요")
+    assert "운전하는 분은 시음하지 않습니다" in body["notices"][0]
+    assert not any("렌터카" in n or "택시" in n or "요일" in n for n in body["notices"])
 
 
 def test_route_stays_on_the_start_side(client):
     """동쪽(성산)에서 반나절이면 동부 양조장만 — 섬을 가로지르지 않음."""
     body = post(client, start="seongsan", length="half").json()
+    assert body["start"]["label"] == "성산항"
     assert all(s["place"]["area"].startswith("동부") for s in body["stops"])
-
-
-def test_car_notice_says_driver_does_not_taste(client):
-    car = post(client, transport="car").json()
-    assert any("운전하는 사람은 시음하지 않습니다" in n for n in car["notices"])
-    taxi = post(client, transport="taxi").json()
-    assert not any("운전하는 사람은" in n for n in taxi["notices"])
 
 
 def test_unknown_start_is_404_and_bad_answer_is_422(client):

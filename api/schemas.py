@@ -3,7 +3,7 @@
 import datetime as dt  # 필드 이름 date 와 겹치지 않게 dt 로 부릅니다
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Spot(BaseModel):
@@ -957,6 +957,7 @@ class NoteBreweryTripQuestion(NoteQuestion):
 
 class NoteBreweryTripInfo(BaseModel):
     questions: list[NoteBreweryTripQuestion]
+    start_points: list[NoteStartPoint]  # GPS 를 못 쓸 때 고를 출발점
     activity_labels: dict[str, str]
     drink_type_labels: dict[str, str]
     notice: str
@@ -964,16 +965,23 @@ class NoteBreweryTripInfo(BaseModel):
 
 
 class NoteBreweryTripAnswer(BaseModel):
-    start: str = Field(min_length=1, max_length=30)  # 출발점 id (내 위치로 찾기의 출발점)
+    """출발지는 내 위치(lat, lng — 화면이 약 100m 단위로 줄여 보냄, 저장 안 함) 또는 출발점 id 중 하나."""
+    lat: float | None = Field(default=None, ge=-90, le=90)
+    lng: float | None = Field(default=None, ge=-180, le=180)
+    start: str | None = Field(default=None, min_length=1, max_length=30)
     length: Literal["half", "day", "full"]
     purpose: Literal["shop", "class", "tour", "any"]
     drink: Literal["takju", "yakju", "spirit", "fruit", "any"]
-    day: Literal["월", "화", "수", "목", "금", "토", "일", "any"]
-    transport: Literal["car", "taxi"]
+
+    @model_validator(mode="after")
+    def need_origin(self):
+        has_gps = self.lat is not None and self.lng is not None
+        if not has_gps and not self.start:
+            raise ValueError("내 위치(lat, lng)나 출발점(start) 중 하나가 필요해요")
+        return self
 
 
 class NoteTripBrewery(NoteNearbyPlace):
-    photos: list[NoteNearbyDrinkPhoto]
     drink_types: list[Literal["takju", "yakju", "spirit", "fruit"]]
 
 
@@ -996,7 +1004,6 @@ class NoteBreweryTripPlan(BaseModel):
     back_min: int
     end_time: str
     total_km: float
-    skipped_closed: list[str]
     notices: list[str]
     activity_labels: dict[str, str]
     drink_type_labels: dict[str, str]

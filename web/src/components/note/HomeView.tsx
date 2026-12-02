@@ -32,7 +32,7 @@ const MENU_NOTES = [
   "꽃술 3종과 푸드페어링 4종의 테이스팅 노트",
   "내 위치(GPS)에서 가까운 제주 양조장 추천 · 길찾기",
   "탐라와 아락, 고려에서 이어진 증류주의 길",
-  "출발지 · 시간 · 체험으로 짜는 양조장 하루 코스",
+  "내 위치에서 시작하는 양조장 하루 코스",
 ];
 
 function PhotoCredit({ photo, className = "" }: { photo: typeof BAND_PHOTO; className?: string }) {
