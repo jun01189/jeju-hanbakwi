@@ -9,6 +9,8 @@ GPS 를 못 쓰면 고른 출발점에서, 제주 밖이면 제주국제공항�
 4. 맞는 정도가 큰 곳부터, 같으면 가까운 곳부터 줄 세워 첫째가 추천, 그다음 두 곳이 다른 후보입니다.
    (한 곳만 가니 '맞는 곳'이 먼저 — 얼마나 멀리 갈지는 손님이 고른 시간이 정합니다)
 5. 이동 시간은 직선거리 × 1.3(도로 굽음) ÷ 시속 40km 로 어림하고 5분 단위로 올립니다.
+6. 추천 양조장에서 가까운 명소 3곳(data 의 30곳 가운데)을 '들른 뒤 가볼 만한 곳'으로 붙입니다.
+   양조장 가게 사진은 자유 이용 사진이 없어, 화면은 가장 가까운 명소 사진을 대표 사진으로 씁니다.
 """
 
 import math
@@ -102,6 +104,16 @@ def visit(place: dict, start: dict, answer: dict, labels: dict) -> dict:
     return {"place": place, "travel_km": km, "travel_min": minutes, "stay_min": stay, "reasons": score(place, answer, labels)[1]}
 
 
+def nearby_spots(place: dict, data: dict) -> list[dict]:
+    """양조장에서 가까운 명소 — 가까운 순, 같은 거리면 이름순. 양조장에서의 어림 거리 · 시간을 붙입니다."""
+    ranked = sorted(data["spots"], key=lambda s: (distance_km(place["lat"], place["lng"], s["lat"], s["lng"]), s["name"]))
+    out = []
+    for spot in ranked[: data["spot_count"]]:
+        km, minutes = travel(place, spot)
+        out.append({**spot, "travel_km": km, "travel_min": minutes})
+    return out
+
+
 def plan(answer: dict) -> dict | None:
     """추천 한 곳 + 다른 후보. 출발지를 정할 수 없으면(모르는 출발점 id) None."""
     data = trip_data()
@@ -139,6 +151,8 @@ def plan(answer: dict) -> dict | None:
         "start": start,
         "pick": visit(pick, start, answer, labels),
         "others": [visit(p, start, answer, labels) for p in others],
+        "spots": nearby_spots(pick, data),
+        "spot_note": data["spot_note"],
         "notices": notices,
         "activity_labels": data["activity_labels"],
         "drink_type_labels": data["drink_type_labels"],

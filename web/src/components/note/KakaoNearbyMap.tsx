@@ -1,7 +1,7 @@
 "use client";
 
 // 카카오 지도: 출발점(나) + 양조장 번호 표시. 번호를 누르면 그 양조장을 고릅니다.
-// 고른 곳까지 점선을 긋습니다(내 위치로 찾기 · 양조장 여행 함께 씀).
+// 고른 곳까지 점선을 긋습니다(내 위치로 찾기 · 양조장 여행 함께 씀). 양조장 여행은 가볼 만한 명소(★)도 함께 찍습니다.
 // 지도 SDK 준비는 useKakaoMaps 가, 계산(거리 · 순서)은 서버가 합니다. 이 파일은 그리기만 합니다.
 import { useEffect, useRef } from "react";
 import type { KakaoMapInstance, KakaoMaps, KakaoOverlay } from "@/lib/kakaoMap";
@@ -15,6 +15,8 @@ type Props = {
   places: Place[];
   selectedId: string | undefined;
   onSelect: (id: string) => void;
+  /** 함께 보여 줄 명소(고를 수는 없음). 없으면 양조장만 */
+  spots?: Place[];
 };
 
 /** 지도 위 표시(말풍선 모양 단추). 카카오 기본 핀 대신 사이트 색과 번호를 쓰려고 직접 만듭니다. */
@@ -29,7 +31,9 @@ function pin(text: string, className: string, onClick?: () => void): HTMLElement
   return el;
 }
 
-export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect }: Props) {
+const NO_SPOTS: Place[] = [];
+
+export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spots = NO_SPOTS }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<KakaoMapInstance | null>(null);
 
@@ -40,9 +44,9 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect }: P
       mapRef.current = new maps.Map(boxRef.current, { center: new maps.LatLng(origin.lat, origin.lng), level: 9 });
     }
     const bounds = new maps.LatLngBounds();
-    [origin, ...places].forEach((p) => bounds.extend(new maps.LatLng(p.lat, p.lng)));
+    [origin, ...places, ...spots].forEach((p) => bounds.extend(new maps.LatLng(p.lat, p.lng)));
     mapRef.current.setBounds(bounds, 48, 48, 48, 48);
-  }, [maps, origin, places]);
+  }, [maps, origin, places, spots]);
 
   // 표시는 고를 때마다 다시 그립니다(고른 곳만 크게 + 점선)
   useEffect(() => {
@@ -87,8 +91,18 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect }: P
         }),
       );
     });
+    spots.forEach((s) =>
+      add(
+        new maps.CustomOverlay({
+          map,
+          position: new maps.LatLng(s.lat, s.lng),
+          content: pin(`★ ${s.name}`, "rounded-pill border border-white bg-gold px-2 py-0.5 text-[0.7rem] font-semibold text-white shadow-md"),
+          zIndex: 1,
+        }),
+      ),
+    );
     return () => drawn.forEach((o) => o.setMap(null));
-  }, [maps, origin, places, selectedId, onSelect]);
+  }, [maps, origin, places, selectedId, onSelect, spots]);
 
   return <div ref={boxRef} className="h-72 w-full lg:h-[26rem]" role="application" aria-label="가까운 양조장 지도" />;
 }

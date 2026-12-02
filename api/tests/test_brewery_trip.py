@@ -114,3 +114,31 @@ def test_drink_type_mapping():
     assert brewery_trip.drink_type("오메기술", "약주, 청주") == "yakju"
     assert brewery_trip.drink_type("고소리술", "증류주") == "spirit"
     assert brewery_trip.drink_type("녹고의 눈물", "리큐르/기타주류") == "fruit"
+
+
+def test_thirty_spots_with_photo_and_credit():
+    spots = note.load_data()["brewery_trip"]["spots"]
+    assert len(spots) == 30 and len({s["id"] for s in spots}) == 30
+    for spot in spots:
+        assert spot["photo"]["url"] == f"/spots/{spot['id']}.jpg"
+        assert spot["photo"]["credit"] and spot["photo"]["license"] and spot["photo"]["source_url"].startswith("https://commons.wikimedia.org/")
+        assert 33.1 < spot["lat"] < 33.6 and 126.1 < spot["lng"] < 127.0  # 제주 안
+
+
+def test_pick_comes_with_nearest_spots(client):
+    """성산 근처 양조장(제주바당)을 고르면 동쪽 명소가, 가까운 순으로 붙습니다."""
+    body = post(client, **SEONGSAN_GPS, reach="near").json()
+    spots = body["spots"]
+    assert len(spots) == 3
+    assert [s["travel_km"] for s in spots] == sorted(s["travel_km"] for s in spots)
+    assert all(s["area"].startswith("동부") for s in spots)
+    assert body["spot_note"]
+
+
+def test_spot_photos_exist_in_web():
+    """data 에 적은 사진 파일이 웹(public/spots)에 실제로 있어야 화면이 깨지지 않습니다."""
+    from pathlib import Path
+
+    public = Path(__file__).resolve().parents[2] / "web" / "public"
+    for spot in note.load_data()["brewery_trip"]["spots"]:
+        assert (public / spot["photo"]["url"].lstrip("/")).exists(), spot["id"]

@@ -1866,6 +1866,430 @@
     },
     "notice": "방문 전 꼭 전화로 확인해 주세요. 작은 양조장은 영업시간 · 휴무 · 판매 · 체험 여부가 자주 바뀝니다. 운전하는 분은 시음하지 않습니다.",
     "unknown_visit": "방문 · 판매 여부 전화 확인",
-    "outside_notice": "지금 위치가 제주 밖이라 제주국제공항에서 출발하는 것으로 골랐어요."
+    "outside_notice": "지금 위치가 제주 밖이라 제주국제공항에서 출발하는 것으로 골랐어요.",
+    "spots": [
+      {
+        "id": "yongduam",
+        "name": "용두암",
+        "area": "제주시 · 용담",
+        "intro": "바닷속에서 솟은 용의 머리를 닮은 용암 바위. 공항에서 가까운 바닷가 명소예요.",
+        "lat": 33.51612,
+        "lng": 126.51197,
+        "photo": {
+          "url": "/spots/yongduam.jpg",
+          "credit": "Bohao Zhao",
+          "license": "CC BY 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC_%ED%95%B4%EC%95%88_Yongduam_Rock_-_panoramio.jpg"
+        }
+      },
+      {
+        "id": "gwana",
+        "name": "관덕정 · 제주목 관아",
+        "area": "제주시 · 원도심",
+        "intro": "조선 시대 제주를 다스리던 관아 자리. 1448년에 처음 지은 누각 관덕정이 함께 있어요.",
+        "lat": 33.5142,
+        "lng": 126.522,
+        "photo": {
+          "url": "/spots/gwana.jpg",
+          "credit": "Abasaa",
+          "license": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gwandeokjeong_01.JPG"
+        }
+      },
+      {
+        "id": "samseonghyeol",
+        "name": "삼성혈",
+        "area": "제주시 · 원도심",
+        "intro": "탐라를 연 고 · 양 · 부 세 신인이 솟아났다는 땅의 구멍. 제주 건국 신화가 깃든 곳이에요.",
+        "lat": 33.50443,
+        "lng": 126.52876,
+        "photo": {
+          "url": "/spots/samseonghyeol.jpg",
+          "credit": "Abasaa",
+          "license": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Samseonghyeol_01.JPG"
+        }
+      },
+      {
+        "id": "handam",
+        "name": "애월 한담해안산책로",
+        "area": "서부 · 애월",
+        "intro": "애월 바닷가를 따라 걷는 짧은 산책길. 검은 현무암과 맑은 바다가 이어져요.",
+        "lat": 33.46198,
+        "lng": 126.31057,
+        "photo": {
+          "url": "/spots/handam.jpg",
+          "credit": "Jeong seolah",
+          "license": "CC0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Aewol_in_Jeju.jpg"
+        }
+      },
+      {
+        "id": "gwakji",
+        "name": "곽지해수욕장",
+        "area": "서부 · 애월",
+        "intro": "넓은 백사장과 옥빛 바다의 애월 해변. 바닷가에서 솟는 용천수 '과물'이 있어요.",
+        "lat": 33.45064,
+        "lng": 126.30468,
+        "photo": {
+          "url": "/spots/gwakji.jpg",
+          "credit": "Jeong seolah",
+          "license": "CC0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg"
+        }
+      },
+      {
+        "id": "saebyeol",
+        "name": "새별오름",
+        "area": "서부 · 애월",
+        "intro": "가을 억새로 이름난 오름. 30분 남짓이면 정상에 올라 서쪽 들판을 내려다봐요.",
+        "lat": 33.36628,
+        "lng": 126.35773,
+        "photo": {
+          "url": "/spots/saebyeol.jpg",
+          "credit": "Grapesurgeon",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Saebyeol_Oreum_01.jpg"
+        }
+      },
+      {
+        "id": "hyeopjae",
+        "name": "협재해수욕장",
+        "area": "서부 · 한림",
+        "intro": "에메랄드빛 바다 너머로 비양도가 보이는 해변이에요.",
+        "lat": 33.39431,
+        "lng": 126.23965,
+        "photo": {
+          "url": "/spots/hyeopjae.jpg",
+          "credit": "Lcarrion88",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Hyeopjae.jpg"
+        }
+      },
+      {
+        "id": "hallim-park",
+        "name": "한림공원",
+        "area": "서부 · 한림",
+        "intro": "아열대 식물원과 용암동굴(협재굴 · 쌍용굴)을 한 번에 둘러보는 공원이에요.",
+        "lat": 33.39023,
+        "lng": 126.23969,
+        "photo": {
+          "url": "/spots/hallim-park.jpg",
+          "credit": "lumoplank",
+          "license": "CC0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Hallim_Park,_Jeju_-_Halim2611.jpg"
+        }
+      },
+      {
+        "id": "suwolbong",
+        "name": "수월봉",
+        "area": "서부 · 한경",
+        "intro": "화산재가 겹겹이 쌓인 해안 절벽이 드러난 곳. 제주 서쪽 끝 노을 명소예요.",
+        "lat": 33.29477,
+        "lng": 126.16311,
+        "photo": {
+          "url": "/spots/suwolbong.jpg",
+          "credit": "Grapesurgeon",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Suwolbong_02.jpg"
+        }
+      },
+      {
+        "id": "bijarim",
+        "name": "비자림",
+        "area": "동부 · 구좌",
+        "intro": "수백 년 된 비자나무 수천 그루가 모인 숲. 평평한 숲길이라 걷기 편해요.",
+        "lat": 33.49041,
+        "lng": 126.80999,
+        "photo": {
+          "url": "/spots/bijarim.jpg",
+          "credit": "Sgroey",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Bijarim_nutmeg_forest_jeju_korea_3.jpg"
+        }
+      },
+      {
+        "id": "manjanggul",
+        "name": "만장굴",
+        "area": "동부 · 구좌",
+        "intro": "유네스코 세계자연유산에 든 커다란 용암동굴. 안은 한여름에도 서늘해요.",
+        "lat": 33.52838,
+        "lng": 126.77162,
+        "photo": {
+          "url": "/spots/manjanggul.jpg",
+          "credit": "강형원",
+          "license": "CC BY 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Manjanggul_003.jpg"
+        }
+      },
+      {
+        "id": "woljeong",
+        "name": "월정리해변",
+        "area": "동부 · 구좌",
+        "intro": "하얀 모래와 투명한 바다, 바닷가 카페 거리로 이름난 해변이에요.",
+        "lat": 33.55647,
+        "lng": 126.79581,
+        "photo": {
+          "url": "/spots/woljeong.jpg",
+          "credit": "Sgroey",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Jeju_woljeongri_beach_2.jpg"
+        }
+      },
+      {
+        "id": "sehwa",
+        "name": "세화해변",
+        "area": "동부 · 구좌",
+        "intro": "제주해녀박물관과 가까운 조용한 해변. 해안도로를 따라 달리기 좋아요.",
+        "lat": 33.52514,
+        "lng": 126.86026,
+        "photo": {
+          "url": "/spots/sehwa.jpg",
+          "credit": "Sgroey",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sehwa_jeju_korea_1.jpg"
+        }
+      },
+      {
+        "id": "darangswi",
+        "name": "다랑쉬오름",
+        "area": "동부 · 구좌",
+        "intro": "'오름의 여왕'이라 불리는 오름. 정상의 깊은 분화구와 동쪽 오름 풍경이 펼쳐져요.",
+        "lat": 33.47769,
+        "lng": 126.82154,
+        "photo": {
+          "url": "/spots/darangswi.jpg",
+          "credit": "Commekiss",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%EB%8B%A4%EB%9E%91%EC%89%AC%EC%98%A4%EB%A6%84%EC%9D%98_%EB%B6%84%ED%99%94%EA%B5%AC.JPG"
+        }
+      },
+      {
+        "id": "hamdeok",
+        "name": "함덕해수욕장",
+        "area": "제주시 · 조천",
+        "intro": "얕고 맑은 바다와 서우봉이 어우러진 해변이에요.",
+        "lat": 33.54306,
+        "lng": 126.66924,
+        "photo": {
+          "url": "/spots/hamdeok.jpg",
+          "credit": "Grapesurgeon",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Hamdeok_Beach_May_2026_02.jpg"
+        }
+      },
+      {
+        "id": "sangumburi",
+        "name": "산굼부리",
+        "area": "제주시 · 조천",
+        "intro": "용암을 내뿜지 않고 폭발로만 생긴 커다란 분화구. 가을 억새가 아름다워요.",
+        "lat": 33.43257,
+        "lng": 126.69383,
+        "photo": {
+          "url": "/spots/sangumburi.jpg",
+          "credit": "골뱅이",
+          "license": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sangumburi,_Jeju_(%EC%A0%9C%EC%A3%BC_%EC%82%B0%EA%B5%BC%EB%B6%80%EB%A6%AC)_-_panoramio.jpg"
+        }
+      },
+      {
+        "id": "saryeoni",
+        "name": "사려니숲길",
+        "area": "제주시 · 조천",
+        "intro": "삼나무가 곧게 뻗은 한라산 기슭 숲길. 걷는 내내 숲 향이 짙어요.",
+        "lat": 33.42203,
+        "lng": 126.6265,
+        "photo": {
+          "url": "/spots/saryeoni.jpg",
+          "credit": "Haerang",
+          "license": "CC BY 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Mysterious_Forests_Of_Jeju_Island_(161025101).jpeg"
+        }
+      },
+      {
+        "id": "seongsan",
+        "name": "성산일출봉",
+        "area": "동부 · 성산",
+        "intro": "바다에서 솟은 화산. 유네스코 세계자연유산이자 해돋이 명소예요.",
+        "lat": 33.45913,
+        "lng": 126.94054,
+        "photo": {
+          "url": "/spots/seongsan.jpg",
+          "credit": "Basile Morin",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg"
+        }
+      },
+      {
+        "id": "seopjikoji",
+        "name": "섭지코지",
+        "area": "동부 · 성산",
+        "intro": "바다로 길게 뻗은 곶. 성산일출봉을 바라보며 걷는 해안 산책길이에요.",
+        "lat": 33.42394,
+        "lng": 126.93061,
+        "photo": {
+          "url": "/spots/seopjikoji.jpg",
+          "credit": "song songroov",
+          "license": "CC BY 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Seopjikoji-ro,_Seongsan-eup,_Seogwipo-si,_Jeju-do,_South_Korea_-_panoramio_-_song_songroov_(2).jpg"
+        }
+      },
+      {
+        "id": "seongeup",
+        "name": "성읍민속마을",
+        "area": "동부 · 표선",
+        "intro": "조선 시대 정의현 관아가 있던 마을. 초가와 돌담이 옛 모습대로 남아 있어요.",
+        "lat": 33.38496,
+        "lng": 126.8015,
+        "photo": {
+          "url": "/spots/seongeup.jpg",
+          "credit": "Trainholic",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg"
+        }
+      },
+      {
+        "id": "pyoseon",
+        "name": "표선해수욕장",
+        "area": "동부 · 표선",
+        "intro": "썰물이면 드넓은 원형 백사장이 드러나는 해변이에요.",
+        "lat": 33.32751,
+        "lng": 126.83742,
+        "photo": {
+          "url": "/spots/pyoseon.jpg",
+          "credit": "Jocelyndurrey",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%91%9C%EC%84%A0%ED%95%B4%EB%B9%84%EC%B9%98%ED%95%B4%EB%B3%80_(2).jpg"
+        }
+      },
+      {
+        "id": "soesokkak",
+        "name": "쇠소깍",
+        "area": "남부 · 서귀포",
+        "intro": "민물과 바닷물이 만나는 깊은 물길. 투명 카약과 테우를 타 볼 수 있어요.",
+        "lat": 33.25252,
+        "lng": 126.62344,
+        "photo": {
+          "url": "/spots/soesokkak.jpg",
+          "credit": "David Lee from Redmond, WA, USA",
+          "license": "CC BY 2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Jeju_Island_(53854663914).jpg"
+        }
+      },
+      {
+        "id": "jeongbang",
+        "name": "정방폭포",
+        "area": "남부 · 서귀포",
+        "intro": "물줄기가 바다로 곧장 떨어지는 해안 폭포예요.",
+        "lat": 33.24491,
+        "lng": 126.57153,
+        "photo": {
+          "url": "/spots/jeongbang.jpg",
+          "credit": "SpaceFox",
+          "license": "CC BY 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Jeongbang_loin_de_la_mer.jpg"
+        }
+      },
+      {
+        "id": "cheonjiyeon",
+        "name": "천지연폭포",
+        "area": "남부 · 서귀포",
+        "intro": "난대림 계곡 끝에 떨어지는 폭포. 입구에서 폭포까지 평탄한 산책길이에요.",
+        "lat": 33.24474,
+        "lng": 126.5597,
+        "photo": {
+          "url": "/spots/cheonjiyeon.jpg",
+          "credit": "Sgroey",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cheonjiyeon_waterfall_jeju_korea_2.jpg"
+        }
+      },
+      {
+        "id": "oedolgae",
+        "name": "외돌개",
+        "area": "남부 · 서귀포",
+        "intro": "바다 위에 홀로 선 바위 기둥. 올레 7코스가 지나는 해안 절경이에요.",
+        "lat": 33.23903,
+        "lng": 126.54486,
+        "photo": {
+          "url": "/spots/oedolgae.jpg",
+          "credit": "Lcarrion88",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Oedolgae.jpg"
+        }
+      },
+      {
+        "id": "jusangjeolli",
+        "name": "대포 주상절리대",
+        "area": "남부 · 중문",
+        "intro": "용암이 식으며 생긴 육각 돌기둥이 바닷가에 늘어선 절벽이에요.",
+        "lat": 33.23798,
+        "lng": 126.42601,
+        "photo": {
+          "url": "/spots/jusangjeolli.jpg",
+          "credit": "Bernard Gagnon",
+          "license": "CC0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_02.jpg"
+        }
+      },
+      {
+        "id": "cheonjeyeon",
+        "name": "천제연폭포",
+        "area": "남부 · 중문",
+        "intro": "선녀가 내려와 목욕했다는 전설이 깃든 세 단의 폭포예요.",
+        "lat": 33.25268,
+        "lng": 126.41838,
+        "photo": {
+          "url": "/spots/cheonjeyeon.jpg",
+          "credit": "Norton Ip from Hong Kong",
+          "license": "CC BY-SA 2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cheonjeyeon_Waterfall_(14523695834).jpg"
+        }
+      },
+      {
+        "id": "sanbangsan",
+        "name": "산방산",
+        "area": "서부 · 안덕",
+        "intro": "종 모양으로 우뚝 솟은 산. 중턱 산방굴사에서 바다가 내려다보여요.",
+        "lat": 33.24156,
+        "lng": 126.31337,
+        "photo": {
+          "url": "/spots/sanbangsan.jpg",
+          "credit": "Bernard Gagnon",
+          "license": "CC0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sanbangsan_Mountain_01.jpg"
+        }
+      },
+      {
+        "id": "yongmeori",
+        "name": "용머리해안",
+        "area": "서부 · 안덕",
+        "intro": "켜켜이 쌓인 사암 절벽을 따라 걷는 해안. 물때와 파도에 따라 출입이 막히니 미리 확인하세요.",
+        "lat": 33.23166,
+        "lng": 126.31472,
+        "photo": {
+          "url": "/spots/yongmeori.jpg",
+          "credit": "Sadopaul",
+          "license": "CC BY 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cliff_at_Yongmeori_Beach_(2025-01)_2.jpg"
+        }
+      },
+      {
+        "id": "songaksan",
+        "name": "송악산",
+        "area": "서부 · 대정",
+        "intro": "마라도와 형제섬이 보이는 바닷가 오름 둘레길이에요.",
+        "lat": 33.19908,
+        "lng": 126.28979,
+        "photo": {
+          "url": "/spots/songaksan.jpg",
+          "credit": "Lcarrion88",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Songaksan.jpg"
+        }
+      }
+    ],
+    "spot_count": 3,
+    "spot_note": "가볼 만한 곳: 제주특별자치도 '관내 관광지 이미지데이터'(제주시)의 관광지 목록과 서귀포 대표 명소에서 고른 30곳. 위치는 카카오 지도, 사진은 위키미디어 공용(CC · 퍼블릭 도메인)."
   }
 }

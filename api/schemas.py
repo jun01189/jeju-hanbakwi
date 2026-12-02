@@ -993,11 +993,33 @@ class NoteBreweryTripVisit(BaseModel):
     reasons: list[str]  # 이 양조장을 고른 까닭
 
 
+class NoteSpotPhoto(BaseModel):
+    url: str  # 웹이 내주는 경로(/spots/…jpg)
+    credit: str  # 찍은 사람
+    license: str  # CC BY 2.0 · CC BY-SA 4.0 · CC0 · Public domain …
+    source_url: str  # 위키미디어 공용 파일 문서
+
+
+class NoteTripSpot(BaseModel):
+    """양조장에 들른 뒤 가볼 만한 명소."""
+    id: str
+    name: str
+    area: str
+    intro: str  # 한두 줄 소개
+    lat: float
+    lng: float
+    photo: NoteSpotPhoto
+    travel_km: float  # 추천 양조장에서 어림 도로 거리
+    travel_min: int
+
+
 class NoteBreweryTripPlan(BaseModel):
     title: str
     start: NoteStartPoint
     pick: NoteBreweryTripVisit  # 가기 좋은 한 곳
     others: list[NoteBreweryTripVisit]  # 다른 후보(최대 2곳)
+    spots: list[NoteTripSpot]  # 추천 양조장에서 가까운 명소(가까운 순). 첫째 사진을 대표 사진으로 씀
+    spot_note: str  # 명소 · 사진 출처 안내
     notices: list[str]
     activity_labels: dict[str, str]
     drink_type_labels: dict[str, str]

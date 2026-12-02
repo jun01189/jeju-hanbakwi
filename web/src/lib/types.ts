@@ -304,6 +304,19 @@ export type NoteBreweryTripVisit = {
   stay_min: number;
   reasons: string[];
 };
+/** 양조장에 들른 뒤 가볼 만한 명소. 사진은 위키미디어 공용(CC · 퍼블릭 도메인) — 찍은 사람 · 라이선스를 함께 보여 줍니다 */
+export type NoteTripSpot = {
+  id: string;
+  name: string;
+  area: string;
+  intro: string;
+  lat: number;
+  lng: number;
+  photo: { url: string; credit: string; license: string; source_url: string };
+  /** 추천 양조장에서 어림 도로 거리 · 시간 */
+  travel_km: number;
+  travel_min: number;
+};
 export type NoteBreweryTripPlan = {
   title: string;
   start: NoteStartPoint;
@@ -311,6 +324,9 @@ export type NoteBreweryTripPlan = {
   pick: NoteBreweryTripVisit;
   /** 다른 후보(최대 2곳) */
   others: NoteBreweryTripVisit[];
+  /** 추천 양조장에서 가까운 명소(가까운 순). 첫째 사진을 대표 사진으로 씁니다 */
+  spots: NoteTripSpot[];
+  spot_note: string;
   notices: string[];
   activity_labels: Record<NoteActivity, string>;
   drink_type_labels: Record<NoteDrinkType, string>;
