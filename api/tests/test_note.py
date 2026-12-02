@@ -271,3 +271,48 @@ def test_result_drink_carries_its_own_photo(client):
     top = result["drinks"][0]
     assert top["name"] in ("혼디주", "니모메") and top["photo"]["url"] and top["maker"]
     assert result["drink_photo_note"]
+
+
+# ---------- 어디서 사나요: 내 위치에서 가까운 양조장 ----------
+def test_nearby_places_have_source_phone_and_coords_in_jeju(client):
+    info = client.get("/note/shops/nearby").json()
+    assert info["total"] == 12 and len(info["start_points"]) >= 4
+    assert "저장하지 않습니다" in info["privacy"]
+    for place in note.nearby_data()["places"]:
+        assert 33.1 < place["lat"] < 33.6 and 126.1 < place["lng"] < 127.0, place["id"]  # 제주 안
+        assert place["phone"] and place["source_url"].startswith("https://thesool.com/")
+        assert place["precision"] in ("building", "road", "village")
+
+
+def test_nearby_drinks_are_names_from_the_taste_list():
+    """양조장마다 적은 술 이름은 취향 찾기 33종 목록에 있는 이름이어야 합니다(지어내지 않음)."""
+    names = {d["name"] for c in note.finder_data()["categories"] for d in c["drinks"]}
+    for place in note.nearby_data()["places"]:
+        for drink in place["drinks"]:
+            assert drink in names, (place["id"], drink)
+
+
+def test_nearby_sorts_by_distance_from_me(client):
+    # 제주공항 근처 → 제주시 안쪽 양조장(백록주가 · 제주곶밭)이 먼저
+    body = client.post("/note/shops/nearby", json={"lat": 33.5104, "lng": 126.4914, "limit": 3}).json()
+    names = [p["name"] for p in body["places"]]
+    assert names[0] in ("백록주가", "제주곶밭") and len(names) == 3
+    distances = [p["distance_km"] for p in body["places"]]
+    assert distances == sorted(distances)
+    assert body["outside_jeju"] is False
+
+
+def test_nearby_east_side_picks_east_breweries(client):
+    # 성산항 근처 → 구좌 · 표선의 동부 양조장이 먼저
+    body = client.post("/note/shops/nearby", json={"lat": 33.474, "lng": 126.933, "limit": 2}).json()
+    assert {p["name"] for p in body["places"]} <= {"술도가 제주바당", "제주고소리술익는집", "술다끄는집"}
+
+
+def test_nearby_outside_jeju_is_flagged(client):
+    body = client.post("/note/shops/nearby", json={"lat": 37.5665, "lng": 126.978, "label": "서울"}).json()
+    assert body["outside_jeju"] is True and body["origin"]["label"] == "서울"
+
+
+def test_nearby_rejects_bad_coordinates(client):
+    assert client.post("/note/shops/nearby", json={"lat": 120, "lng": 126.5}).status_code == 422
+    assert client.post("/note/shops/nearby", json={"lat": 33.5, "lng": 126.5, "limit": 0}).status_code == 422

@@ -287,7 +287,280 @@
           "url": "https://wanderlog.com/place/details/4657791"
         }
       }
-    ]
+    ],
+    "nearby": {
+      "places": [
+        {
+          "id": "jeju-saemju",
+          "name": "제주샘주",
+          "address": "제주특별자치도 제주시 애월읍 애원로 283",
+          "phone": "064-799-4225",
+          "lat": 33.4164,
+          "lng": 126.36763,
+          "precision": "road",
+          "area": "서부 · 애월",
+          "visiting": true,
+          "drinks": [
+            "니모메",
+            "바띠",
+            "오메기술",
+            "고소리술",
+            "세우리"
+          ],
+          "source_label": "더술닷컴 '찾아가는 양조장'",
+          "source_url": "https://thesool.com/front/visitingBrewery/M000000072/mapList.do?areaName=jeju",
+          "address_note": null
+        },
+        {
+          "id": "citrus",
+          "name": "시트러스",
+          "address": "제주특별자치도 서귀포시 남원읍 신례천로 46",
+          "phone": "064-767-9800",
+          "lat": 33.29941,
+          "lng": 126.62565,
+          "precision": "road",
+          "area": "남부 · 남원",
+          "visiting": false,
+          "drinks": [
+            "혼디주",
+            "마셔블랑",
+            "미상",
+            "귀감",
+            "신례명주"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000414",
+          "address_note": null
+        },
+        {
+          "id": "gott-batt",
+          "name": "제주곶밭",
+          "address": "제주특별자치도 제주시 제주대학로 102 (제주테크노파크 바이오융합2호관 208호)",
+          "phone": "010-4238-2358",
+          "lat": 33.45586,
+          "lng": 126.56265,
+          "precision": "building",
+          "area": "제주시 · 아라동",
+          "visiting": false,
+          "drinks": [
+            "만다린 약주",
+            "제주메밀 맑은술"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001198",
+          "address_note": null
+        },
+        {
+          "id": "isibo",
+          "name": "이시보 양조장",
+          "address": "제주특별자치도 서귀포시 대정읍 도원남로158번길 36",
+          "phone": "010-8548-4277",
+          "lat": 33.27316,
+          "lng": 126.18596,
+          "precision": "road",
+          "area": "서부 · 대정",
+          "visiting": false,
+          "drinks": [
+            "연하"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001104",
+          "address_note": null
+        },
+        {
+          "id": "deokdoo",
+          "name": "덕두도가",
+          "address": "제주특별자치도 제주시 한림읍 광산로 491-1, 2동",
+          "phone": "010-7772-3081",
+          "lat": 33.34904,
+          "lng": 126.33349,
+          "precision": "road",
+          "area": "서부 · 한림",
+          "visiting": false,
+          "drinks": [
+            "덕두도가 탁주",
+            "덕두도가 약주"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001278",
+          "address_note": null
+        },
+        {
+          "id": "sooldakkeun",
+          "name": "술다끄는집",
+          "address": "제주특별자치도 서귀포시 표선면 성읍리 883",
+          "phone": "02-6927-3013",
+          "lat": 33.40373,
+          "lng": 126.7854,
+          "precision": "village",
+          "area": "동부 · 표선",
+          "visiting": false,
+          "drinks": [
+            "성읍민속마을 오메기술"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000337",
+          "address_note": "더술닷컴에는 '성욱리 883'으로 적혀 있어 성읍리로 바로잡았습니다(확인 필요)."
+        },
+        {
+          "id": "jeju-badang",
+          "name": "술도가 제주바당",
+          "address": "제주특별자치도 제주시 구좌읍 종달로5길 27",
+          "phone": "064-783-1775",
+          "lat": 33.49319,
+          "lng": 126.89962,
+          "precision": "road",
+          "area": "동부 · 구좌",
+          "visiting": false,
+          "drinks": [
+            "맑은바당",
+            "성산포소주",
+            "메밀이슬",
+            "키위술",
+            "제주낭만"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000293",
+          "address_note": null
+        },
+        {
+          "id": "gosori",
+          "name": "제주고소리술익는집",
+          "address": "제주특별자치도 서귀포시 표선면 중산간동로 4726",
+          "phone": "064-787-5046",
+          "lat": 33.3849,
+          "lng": 126.79391,
+          "precision": "building",
+          "area": "동부 · 표선",
+          "visiting": true,
+          "drinks": [
+            "오메기 맑은술"
+          ],
+          "source_label": "더술닷컴 '찾아가는 양조장'",
+          "source_url": "https://thesool.com/front/visitingBrewery/M000000072/mapList.do?areaName=jeju",
+          "address_note": null
+        },
+        {
+          "id": "baekrok",
+          "name": "백록주가",
+          "address": "제주특별자치도 제주시 선반로4길 5-4",
+          "phone": "064-757-1864",
+          "lat": 33.51356,
+          "lng": 126.56068,
+          "precision": "road",
+          "area": "제주시 · 화북",
+          "visiting": false,
+          "drinks": [
+            "별그리안 초설감"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001272",
+          "address_note": null
+        },
+        {
+          "id": "tohyang",
+          "name": "토향",
+          "address": "제주특별자치도 제주시 한경면 연명로 372",
+          "phone": "064-796-2521",
+          "lat": 33.29999,
+          "lng": 126.25879,
+          "precision": "road",
+          "area": "서부 · 한경",
+          "visiting": false,
+          "drinks": [
+            "녹고의 눈물"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000612",
+          "address_note": null
+        },
+        {
+          "id": "coffee-arboretum",
+          "name": "제주커피수목원",
+          "address": "제주특별자치도 서귀포시 안덕면 사계리 3136",
+          "phone": "010-5955-8813",
+          "lat": 33.23171,
+          "lng": 126.30657,
+          "precision": "village",
+          "area": "서부 · 안덕",
+          "visiting": false,
+          "drinks": [
+            "커피냑"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000523",
+          "address_note": null
+        },
+        {
+          "id": "wangjike",
+          "name": "왕지케양조장",
+          "address": "제주특별자치도 제주시 한경면 고산로2길 22-13 (고산1리 다목적회관)",
+          "phone": "064-773-0988",
+          "lat": 33.29121,
+          "lng": 126.16925,
+          "precision": "village",
+          "area": "서부 · 한경",
+          "visiting": false,
+          "drinks": [
+            "무박이일",
+            "어우야"
+          ],
+          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
+          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001197",
+          "address_note": null
+        }
+      ],
+      "start_points": [
+        {
+          "id": "airport",
+          "label": "제주국제공항",
+          "lat": 33.5104,
+          "lng": 126.4914
+        },
+        {
+          "id": "jeju-city",
+          "label": "제주시청",
+          "lat": 33.4996,
+          "lng": 126.5312
+        },
+        {
+          "id": "seogwipo",
+          "label": "서귀포 매일올레시장",
+          "lat": 33.2499,
+          "lng": 126.5634
+        },
+        {
+          "id": "seongsan",
+          "label": "성산항",
+          "lat": 33.474,
+          "lng": 126.933
+        },
+        {
+          "id": "jungmun",
+          "label": "중문관광단지",
+          "lat": 33.251,
+          "lng": 126.412
+        },
+        {
+          "id": "hallim",
+          "label": "한림항",
+          "lat": 33.4148,
+          "lng": 126.262
+        }
+      ],
+      "jeju_center": {
+        "lat": 33.38,
+        "lng": 126.55
+      },
+      "outside_km": 80,
+      "precision_labels": {
+        "building": "정확한 위치",
+        "road": "도로 기준 대략 위치",
+        "village": "마을 기준 대략 위치"
+      },
+      "notice": "양조장에서 직접 사고 · 둘러볼 수 있는지는 곳마다 다릅니다. 가기 전에 꼭 전화로 확인해 주세요. 거리는 직선거리이며, 위치는 더술닷컴 주소를 지도에서 찾은 값이라 대략적일 수 있습니다.",
+      "privacy": "내 위치는 가까운 곳을 계산하는 데만 쓰고 저장하지 않습니다(약 100m 단위로 줄여 보냄)."
+    }
   },
   "brewery": {
     "name_story": [

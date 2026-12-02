@@ -780,6 +780,66 @@ class NoteGift(BaseModel):
     price: str | None = None
 
 
+class NoteStartPoint(BaseModel):
+    id: str
+    label: str
+    lat: float
+    lng: float
+
+
+class NoteNearbyPlace(BaseModel):
+    """제주 양조장 한 곳 (더술닷컴 주소 · 연락처). 직접 구매 · 방문 가능 여부는 전화로 확인."""
+    id: str
+    name: str
+    address: str
+    address_note: str | None = None
+    phone: str
+    lat: float
+    lng: float
+    precision: Literal["building", "road", "village"]  # 위치 정확도 — building 만 정확, 나머지는 대략
+    area: str
+    visiting: bool  # 정부 선정 '찾아가는 양조장'
+    drinks: list[str]  # 우리 목록(취향 찾기 33종) 가운데 이곳에서 빚는 술
+    source_label: str
+    source_url: str
+
+
+class NoteNearbyInfo(BaseModel):
+    """GPS 를 쓰지 못할 때 고를 수 있는 출발점과 안내 문구."""
+    start_points: list[NoteStartPoint]
+    precision_labels: dict[str, str]
+    notice: str
+    privacy: str
+    total: int
+
+
+class NoteNearbyQuery(BaseModel):
+    """내 위치. URL 에 남지 않도록 본문으로 받습니다(접속 기록에 위치가 찍히지 않게)."""
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
+    limit: int = Field(default=5, ge=1, le=12)
+    label: str | None = Field(default=None, max_length=30)  # 출발점을 골랐을 때 그 이름
+
+
+class NoteNearbyPlaceWithDistance(NoteNearbyPlace):
+    distance_km: float
+
+
+class NoteNearbyOrigin(BaseModel):
+    lat: float
+    lng: float
+    label: str | None = None
+
+
+class NoteNearbyResult(BaseModel):
+    origin: NoteNearbyOrigin
+    outside_jeju: bool  # 제주에서 멀리 있으면 true — 화면이 안내 문구를 보여 줌
+    places: list[NoteNearbyPlaceWithDistance]
+    total: int
+    precision_labels: dict[str, str]
+    notice: str
+
+
 class NoteShops(BaseModel):
     official: list[NoteShop]          # 기업이 준 공식 판매처. 비어 있으면 '준비 중'
     official_status: str

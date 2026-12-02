@@ -8,6 +8,7 @@ import {
   getNoteHome,
   getNoteProduct,
   getNoteProducts,
+  getNoteNearbyInfo,
   getNoteShops,
   getNoteTaste,
   getNoteTrip,
@@ -26,6 +27,7 @@ export const useNoteProducts = () => useApi("note:products", getNoteProducts);
 export const useNoteProduct = (id: string) => useApi(`note:product:${id}`, () => getNoteProduct(id));
 export const useNoteTaste = () => useApi("note:taste", getNoteTaste);
 export const useNoteShops = () => useApi("note:shops", getNoteShops);
+export const useNoteNearbyInfo = () => useApi("note:nearby-info", getNoteNearbyInfo);
 export const useNoteBrewery = () => useApi("note:brewery", getNoteBrewery);
 export const useNoteTrip = () => useApi("note:trip", getNoteTrip);
 

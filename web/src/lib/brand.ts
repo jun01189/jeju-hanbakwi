@@ -12,7 +12,7 @@ export const BRAND = {
 export const NOTE_MENU = [
   { href: "/taste", label: "취향으로 찾기", short: "① 취향", adultOnly: true },
   { href: "/products", label: "맛 프로필", short: "② 맛", adultOnly: true },
-  { href: "/where", label: "어디서 사나요", short: "③ 판매처", adultOnly: true },
+  { href: "/where", label: "내 위치로 찾기", short: "③ 내 위치", adultOnly: true },
   { href: "/brewery", label: "양조장 이야기", short: "④ 양조장", adultOnly: false },
   { href: "/trip", label: "양조장 여행", short: "⑤ 여행", adultOnly: false },
 ] as const;

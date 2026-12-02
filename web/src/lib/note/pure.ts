@@ -82,3 +82,24 @@ export function addSavedCourse(list: SavedCourse[], item: SavedCourse): SavedCou
   const rest = list.filter((c) => !(c.id === item.id && c.season === item.season));
   return [item, ...rest].slice(0, 10);
 }
+
+// ── 내 위치로 찾기 ──
+/** 위치를 소수 셋째 자리(약 100m)로 줄입니다 — 가까운 곳을 고르기엔 충분하고, 정확한 위치는 서버로 보내지 않기 위해 */
+export function roundCoord(value: number): number {
+  return Math.round(value * 1000) / 1000;
+}
+
+/** 거리 글자: 1km 미만은 m, 그 이상은 km (소수 한 자리) */
+export function formatDistance(km: number): string {
+  return km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
+}
+
+/** 출발점 → 양조장 길찾기를 보여 주는 화면 안 지도(iframe) 주소 */
+export function directionsEmbedUrl(from: { lat: number; lng: number }, to: { lat: number; lng: number }): string {
+  return `https://maps.google.com/maps?saddr=${from.lat},${from.lng}&daddr=${to.lat},${to.lng}&output=embed`;
+}
+
+/** 새 창에서 여는 길찾기(구글 지도) 주소 */
+export function directionsLinkUrl(from: { lat: number; lng: number }, to: { lat: number; lng: number }): string {
+  return `https://www.google.com/maps/dir/?api=1&origin=${from.lat},${from.lng}&destination=${to.lat},${to.lng}`;
+}

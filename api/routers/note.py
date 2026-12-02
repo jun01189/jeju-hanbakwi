@@ -11,6 +11,9 @@ from schemas import (
     NoteProductDetail,
     NoteProductSummary,
     NoteBrewery,
+    NoteNearbyInfo,
+    NoteNearbyQuery,
+    NoteNearbyResult,
     NoteShops,
     NoteTasteAnswer,
     NoteTasteInfo,
@@ -62,6 +65,19 @@ def taste(answer: NoteTasteAnswer):
 @router.get("/shops", response_model=NoteShops)
 def shops():
     return note.load_data()["shops"]
+
+
+@router.get("/shops/nearby", response_model=NoteNearbyInfo)
+def nearby_info():
+    """내 위치 찾기 화면의 출발점 목록과 안내 문구."""
+    data = note.nearby_data()
+    return {**{key: data[key] for key in ("start_points", "precision_labels", "notice", "privacy")}, "total": len(data["places"])}
+
+
+@router.post("/shops/nearby", response_model=NoteNearbyResult)
+def nearby(query: NoteNearbyQuery):
+    """내 위치(또는 고른 출발점)에서 가까운 제주 양조장을 직선거리 순으로. 위치는 저장하지 않습니다."""
+    return note.nearby_shops(query.lat, query.lng, query.limit, query.label)
 
 
 @router.get("/brewery", response_model=NoteBrewery)

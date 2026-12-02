@@ -168,3 +168,29 @@ def rank_courses(answer: dict) -> list[dict]:
 
 def find_course(course_id: str) -> dict | None:
     return next((c for c in load_data()["courses"] if c["id"] == course_id), None)
+
+
+# ---------- 어디서 사나요: 내 위치에서 가까운 제주 양조장 ----------
+# 거리는 직선거리(services/nearby.py 의 하버사인). 위치는 정확도(building · road · village)를 함께 돌려줘 화면이 '대략'을 밝히게 합니다.
+def nearby_data() -> dict:
+    return load_data()["shops"]["nearby"]
+
+
+def nearby_shops(lat: float, lng: float, limit: int = 5, origin_label: str | None = None) -> dict:
+    from services.nearby import distance_km  # 이미 테스트된 거리 계산을 그대로 씁니다
+
+    data = nearby_data()
+    center = data["jeju_center"]
+    outside = distance_km(lat, lng, center["lat"], center["lng"]) > data["outside_km"]
+    ranked = sorted(
+        ({**place, "distance_km": round(distance_km(lat, lng, place["lat"], place["lng"]), 1)} for place in data["places"]),
+        key=lambda p: (p["distance_km"], p["name"]),
+    )
+    return {
+        "origin": {"lat": lat, "lng": lng, "label": origin_label},
+        "outside_jeju": outside,
+        "places": ranked[:limit],
+        "total": len(ranked),
+        "precision_labels": data["precision_labels"],
+        "notice": data["notice"],
+    }

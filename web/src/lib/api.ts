@@ -6,6 +6,9 @@ import type {
   NoteHome,
   NoteProductDetail,
   NoteProductSummary,
+  NoteNearbyInfo,
+  NoteNearbyQuery,
+  NoteNearbyResult,
   NoteShops,
   NoteTasteAnswer,
   NoteTasteInfo,
@@ -87,6 +90,10 @@ export const getNoteTaste = () => request<NoteTasteInfo>("/note/taste");
 export const postNoteTaste = (answer: NoteTasteAnswer) =>
   request<NoteTasteResult>("/note/taste", { method: "POST", body: answer });
 export const getNoteShops = () => request<NoteShops>("/note/shops");
+export const getNoteNearbyInfo = () => request<NoteNearbyInfo>("/note/shops/nearby");
+/** 내 위치는 URL 이 아니라 본문으로 보냅니다(주소창 · 접속 기록에 남지 않게) */
+export const postNoteNearby = (query: NoteNearbyQuery) =>
+  request<NoteNearbyResult>("/note/shops/nearby", { method: "POST", body: query });
 export const getNoteBrewery = () => request<NoteBrewery>("/note/brewery");
 export const getNoteTrip = () => request<NoteTripInfo>("/note/trip");
 export const postNoteTrip = (answer: NoteTripAnswer) =>

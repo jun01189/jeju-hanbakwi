@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import type { NoteCourse, NoteProductSummary, NoteShop } from "@/lib/types";
 import {
   addSavedCourse,
+  directionsEmbedUrl,
+  directionsLinkUrl,
+  formatDistance,
+  roundCoord,
   courseMapUrl,
   courseShareUrl,
   filterProducts,
@@ -79,5 +83,22 @@ describe("여행 코스", () => {
     const list = addSavedCourse([{ id: "a", title: "A", season: "봄" }, { id: "b", title: "B" }], { id: "a", title: "A", season: "봄" });
     expect(list.map((c) => c.id)).toEqual(["a", "b"]);
     expect(addSavedCourse(list, { id: "c", title: "C" })[0].id).toBe("c");
+  });
+});
+
+describe("내 위치로 찾기", () => {
+  it("위치는 약 100m 단위로 줄인다", () => {
+    expect(roundCoord(33.512345)).toBe(33.512);
+    expect(roundCoord(126.49159)).toBe(126.492);
+  });
+  it("거리 글자", () => {
+    expect(formatDistance(0.42)).toBe("420m");
+    expect(formatDistance(12.34)).toBe("12.3km");
+  });
+  it("길찾기 주소에 출발 · 도착 좌표", () => {
+    const from = { lat: 33.51, lng: 126.49 };
+    const to = { lat: 33.4, lng: 126.79 };
+    expect(directionsEmbedUrl(from, to)).toBe("https://maps.google.com/maps?saddr=33.51,126.49&daddr=33.4,126.79&output=embed");
+    expect(directionsLinkUrl(from, to)).toContain("origin=33.51,126.49&destination=33.4,126.79");
   });
 });

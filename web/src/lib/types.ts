@@ -230,3 +230,39 @@ export type NoteCourse = {
 export type NoteTripInfo = { questions: NoteQuestion[]; notice: string; source: NoteSource };
 export type NoteTripAnswer = { style: string; companion: string; season: string };
 export type NoteTripResult = { best: NoteCourse; others: NoteCourse[]; tip: string; notice: string };
+
+// 내 위치에서 가까운 제주 양조장 (/note/shops/nearby)
+export type NoteStartPoint = { id: string; label: string; lat: number; lng: number };
+export type NotePrecision = "building" | "road" | "village";
+export type NoteNearbyPlace = {
+  id: string;
+  name: string;
+  address: string;
+  address_note: string | null;
+  phone: string;
+  lat: number;
+  lng: number;
+  precision: NotePrecision;
+  area: string;
+  visiting: boolean;
+  drinks: string[];
+  source_label: string;
+  source_url: string;
+  distance_km: number;
+};
+export type NoteNearbyInfo = {
+  start_points: NoteStartPoint[];
+  precision_labels: Record<NotePrecision, string>;
+  notice: string;
+  privacy: string;
+  total: number;
+};
+export type NoteNearbyQuery = { lat: number; lng: number; limit?: number; label?: string };
+export type NoteNearbyResult = {
+  origin: { lat: number; lng: number; label: string | null };
+  outside_jeju: boolean;
+  places: NoteNearbyPlace[];
+  total: number;
+  precision_labels: Record<NotePrecision, string>;
+  notice: string;
+};
