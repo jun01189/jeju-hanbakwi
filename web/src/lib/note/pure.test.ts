@@ -5,6 +5,7 @@ import {
   directionsEmbedUrl,
   directionsLinkUrl,
   formatDistance,
+  kakaoDirectionsUrl,
   roundCoord,
   courseMapUrl,
   courseShareUrl,
@@ -100,5 +101,10 @@ describe("내 위치로 찾기", () => {
     const to = { lat: 33.4, lng: 126.79 };
     expect(directionsEmbedUrl(from, to)).toBe("https://maps.google.com/maps?saddr=33.51,126.49&daddr=33.4,126.79&output=embed");
     expect(directionsLinkUrl(from, to)).toContain("origin=33.51,126.49&destination=33.4,126.79");
+  });
+
+  it("카카오맵 길찾기 주소는 이름을 인코딩해 쉼표가 섞이지 않는다", () => {
+    const url = kakaoDirectionsUrl({ name: "내 위치", lat: 33.51, lng: 126.49 }, { name: "술도가, 바당", lat: 33.4, lng: 126.79 });
+    expect(url).toBe("https://map.kakao.com/link/from/%EB%82%B4%20%EC%9C%84%EC%B9%98,33.51,126.49/to/%EC%88%A0%EB%8F%84%EA%B0%80%2C%20%EB%B0%94%EB%8B%B9,33.4,126.79");
   });
 });

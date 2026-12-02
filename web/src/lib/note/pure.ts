@@ -103,3 +103,12 @@ export function directionsEmbedUrl(from: { lat: number; lng: number }, to: { lat
 export function directionsLinkUrl(from: { lat: number; lng: number }, to: { lat: number; lng: number }): string {
   return `https://www.google.com/maps/dir/?api=1&origin=${from.lat},${from.lng}&destination=${to.lat},${to.lng}`;
 }
+
+/** 새 창에서 여는 길찾기(카카오맵) 주소 — 키 없이 쓰는 공개 링크라 화면 어디서나 씁니다 */
+export function kakaoDirectionsUrl(
+  from: { name: string; lat: number; lng: number },
+  to: { name: string; lat: number; lng: number },
+): string {
+  const point = (p: { name: string; lat: number; lng: number }) => `${encodeURIComponent(p.name)},${p.lat},${p.lng}`;
+  return `https://map.kakao.com/link/from/${point(from)}/to/${point(to)}`;
+}

@@ -292,6 +292,17 @@ def test_nearby_drinks_are_names_from_the_taste_list():
             assert drink in names, (place["id"], drink)
 
 
+def test_nearby_places_carry_matching_drink_photos(client):
+    """양조장 옆 사진은 그곳에서 빚는 술의 사진만 — 이름이 같은 술의 사진만 붙고, 순서도 drinks 그대로."""
+    body = client.post("/note/shops/nearby", json={"lat": 33.38, "lng": 126.55, "limit": 12}).json()
+    for place in body["places"]:
+        assert place["photos"], place["id"]
+        assert [p["name"] for p in place["photos"]] == [d for d in place["drinks"] if d in {p["name"] for p in place["photos"]}]
+        for photo in place["photos"]:
+            assert photo["name"] in place["drinks"]
+            assert photo["url"].startswith("/drinks/") and photo["credit"]
+
+
 def test_nearby_sorts_by_distance_from_me(client):
     # 제주공항 근처 → 제주시 안쪽 양조장(백록주가 · 제주곶밭)이 먼저
     body = client.post("/note/shops/nearby", json={"lat": 33.5104, "lng": 126.4914, "limit": 3}).json()

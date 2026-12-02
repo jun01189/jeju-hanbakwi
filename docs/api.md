@@ -217,8 +217,10 @@
 | 주소 | 응답 |
 |---|---|
 | `GET /note/shops/nearby` | `{ start_points[{id, label, lat, lng}], precision_labels{building, road, village}, notice, privacy, total }` — GPS 를 못 쓸 때 고를 출발점 |
-| `POST /note/shops/nearby` | 본문 `{ lat, lng, limit(1~12, 기본 5), label? }` → `{ origin{lat, lng, label}, outside_jeju, places[{id, name, address, address_note, phone, lat, lng, precision, area, visiting, drinks[], source_label, source_url, distance_km}], total, precision_labels, notice }` |
+| `POST /note/shops/nearby` | 본문 `{ lat, lng, limit(1~12, 기본 5), label? }` → `{ origin{lat, lng, label}, outside_jeju, places[{id, name, address, address_note, phone, lat, lng, precision, area, visiting, drinks[], source_label, source_url, distance_km, photos[{name, url, credit, product_url}]}], total, precision_labels, notice }` |
 
 - 위치는 **본문으로** 받습니다(URL · 접속 기록에 남지 않게). 서버는 저장하지 않습니다. 화면은 약 100m 단위(소수 셋째 자리)로 줄여 보냅니다.
 - 자료는 `api/data/note.json` 의 `shops.nearby` — 더술닷컴 제품 정보 · '찾아가는 양조장'에 적힌 제주 양조장 12곳의 주소 · 연락처. 좌표는 그 주소를 OpenStreetMap(Nominatim)에서 찾은 값이며 `precision` 으로 정확도(건물 · 도로 · 마을)를 밝힙니다.
 - `distance_km` 는 직선거리. 제주 중심에서 80km 넘게 떨어지면 `outside_jeju: true`.
+- `photos` 는 그 양조장이 빚는 술(`drinks`)의 제품 사진. 취향 찾기 33종에 이름 · 도수를 맞춰 둔 사진만 다시 씁니다(웹 `public/drinks` 복사본).
+- 지도는 화면이 카카오 지도 SDK 로 그립니다(키는 `web/.env.local` 의 `NEXT_PUBLIC_KAKAO_MAP_KEY`). 카카오가 막히면 구글 지도 길찾기로 대신 보여 줍니다.

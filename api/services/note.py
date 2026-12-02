@@ -176,6 +176,18 @@ def nearby_data() -> dict:
     return load_data()["shops"]["nearby"]
 
 
+def drink_photos(names: list[str]) -> list[dict]:
+    """양조장이 빚는 술 이름 → 취향 찾기 33종에 이미 있는 제품 사진(같은 이름 · 같은 도수로 확인한 복사본).
+    사진을 새로 모으지 않고 이미 이름을 맞춰 둔 사진만 다시 써서, 술 이름과 다른 사진이 붙지 않게 합니다."""
+    by_name = {d["name"]: d for c in finder_data()["categories"] for d in c["drinks"]}
+    photos = []
+    for name in names:
+        drink = by_name.get(name)
+        if drink and drink.get("photo"):
+            photos.append({"name": name, "url": drink["photo"]["url"], "credit": drink["photo"]["credit"], "product_url": drink["photo"]["product_url"]})
+    return photos
+
+
 def nearby_shops(lat: float, lng: float, limit: int = 5, origin_label: str | None = None) -> dict:
     from services.nearby import distance_km  # 이미 테스트된 거리 계산을 그대로 씁니다
 
@@ -183,7 +195,10 @@ def nearby_shops(lat: float, lng: float, limit: int = 5, origin_label: str | Non
     center = data["jeju_center"]
     outside = distance_km(lat, lng, center["lat"], center["lng"]) > data["outside_km"]
     ranked = sorted(
-        ({**place, "distance_km": round(distance_km(lat, lng, place["lat"], place["lng"]), 1)} for place in data["places"]),
+        (
+            {**place, "distance_km": round(distance_km(lat, lng, place["lat"], place["lng"]), 1), "photos": drink_photos(place["drinks"])}
+            for place in data["places"]
+        ),
         key=lambda p: (p["distance_km"], p["name"]),
     )
     return {

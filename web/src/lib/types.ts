@@ -249,6 +249,8 @@ export type NoteNearbyPlace = {
   source_label: string;
   source_url: string;
   distance_km: number;
+  /** 이곳에서 빚는 술의 제품 사진(drinks 순서) */
+  photos: { name: string; url: string; credit: string; product_url: string }[];
 };
 export type NoteNearbyInfo = {
   start_points: NoteStartPoint[];

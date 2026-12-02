@@ -821,8 +821,17 @@ class NoteNearbyQuery(BaseModel):
     label: str | None = Field(default=None, max_length=30)  # 출발점을 골랐을 때 그 이름
 
 
+class NoteNearbyDrinkPhoto(BaseModel):
+    """양조장이 빚는 술의 제품 사진 (취향 찾기 33종에 맞춰 둔 사진을 다시 씀)."""
+    name: str
+    url: str
+    credit: str
+    product_url: str
+
+
 class NoteNearbyPlaceWithDistance(NoteNearbyPlace):
     distance_km: float
+    photos: list[NoteNearbyDrinkPhoto]  # drinks 순서대로. 사진이 없는 술은 빠짐
 
 
 class NoteNearbyOrigin(BaseModel):
