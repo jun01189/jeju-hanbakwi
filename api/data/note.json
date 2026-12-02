@@ -309,7 +309,15 @@
           ],
           "source_label": "더술닷컴 '찾아가는 양조장'",
           "source_url": "https://thesool.com/front/visitingBrewery/M000000072/mapList.do?areaName=jeju",
-          "address_note": null
+          "address_note": null,
+          "activities": [
+            "tour"
+          ],
+          "closed_days": [],
+          "visit_source": {
+            "label": "농림축산식품부 · 찾아가는 양조장",
+            "url": "https://www.mafra.go.kr"
+          }
         },
         {
           "id": "citrus",
@@ -330,7 +338,10 @@
           ],
           "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
           "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000414",
-          "address_note": null
+          "address_note": null,
+          "activities": [],
+          "closed_days": [],
+          "visit_source": null
         },
         {
           "id": "gott-batt",
@@ -348,7 +359,16 @@
           ],
           "source_label": "와그 · 제주곶밭 클래스 안내(곶밭마켓&스튜디오 주소)",
           "source_url": "https://www.waug.com/ko/activities/138573",
-          "address_note": "제주곶밭이 운영하는 마켓 · 양조 공방(브루잉 스튜디오)입니다."
+          "address_note": "제주곶밭이 운영하는 마켓 · 양조 공방(브루잉 스튜디오)입니다.",
+          "activities": [
+            "class",
+            "shop"
+          ],
+          "closed_days": [],
+          "visit_source": {
+            "label": "와그 · 제주곶밭 진(GIN) 클래스",
+            "url": "https://www.waug.com/ko/activities/138573"
+          }
         },
         {
           "id": "isibo",
@@ -365,33 +385,18 @@
           ],
           "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
           "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001104",
-          "address_note": null
-        },
-        {
-          "id": "deokdoo",
-          "name": "덕두도가",
-          "address": "제주특별자치도 제주시 한림읍 광산로 491-1, 2동",
-          "phone": "010-7772-3081",
-          "lat": 33.36999,
-          "lng": 126.32061,
-          "precision": "building",
-          "area": "서부 · 한림",
-          "visiting": false,
-          "drinks": [
-            "덕두도가 탁주",
-            "덕두도가 약주"
-          ],
-          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
-          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001278",
-          "address_note": null
+          "address_note": null,
+          "activities": [],
+          "closed_days": [],
+          "visit_source": null
         },
         {
           "id": "sooldakkeun",
           "name": "술다끄는집",
-          "address": "제주특별자치도 서귀포시 표선면 성읍리 883",
+          "address": "제주특별자치도 서귀포시 표선면 성읍정의현로56번길 5",
           "phone": "02-6927-3013",
-          "lat": 33.38794,
-          "lng": 126.80163,
+          "lat": 33.38775,
+          "lng": 126.80152,
           "precision": "building",
           "area": "동부 · 표선",
           "visiting": false,
@@ -400,15 +405,18 @@
           ],
           "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
           "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000337",
-          "address_note": "더술닷컴에는 '성욱리 883'으로 적혀 있어 성읍리로 바로잡았습니다(확인 필요)."
+          "address_note": "성읍민속마을 안에 있습니다(카카오맵 주소).",
+          "activities": [],
+          "closed_days": [],
+          "visit_source": null
         },
         {
           "id": "jeju-badang",
           "name": "술도가 제주바당",
-          "address": "제주특별자치도 제주시 구좌읍 종달로5길 27",
-          "phone": "064-783-1775",
-          "lat": 33.49349,
-          "lng": 126.89912,
+          "address": "제주특별자치도 제주시 구좌읍 한동로 27",
+          "phone": "064-782-1770",
+          "lat": 33.53724,
+          "lng": 126.82453,
           "precision": "building",
           "area": "동부 · 구좌",
           "visiting": false,
@@ -419,9 +427,21 @@
             "키위술",
             "제주낭만"
           ],
-          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
-          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000293",
-          "address_note": null
+          "source_label": "케이트립팁스 · 술도가 제주바당 소개",
+          "source_url": "https://www.ktriptips.com/kor/food/3056356",
+          "address_note": "카페를 함께 운영합니다(카카오맵 '카페술도가 제주바당').",
+          "activities": [
+            "tasting",
+            "class",
+            "shop"
+          ],
+          "closed_days": [
+            "수"
+          ],
+          "visit_source": {
+            "label": "케이트립팁스 · 술도가 제주바당 소개",
+            "url": "https://www.ktriptips.com/kor/food/3056356"
+          }
         },
         {
           "id": "gosori",
@@ -438,7 +458,15 @@
           ],
           "source_label": "더술닷컴 '찾아가는 양조장'",
           "source_url": "https://thesool.com/front/visitingBrewery/M000000072/mapList.do?areaName=jeju",
-          "address_note": null
+          "address_note": null,
+          "activities": [
+            "tour"
+          ],
+          "closed_days": [],
+          "visit_source": {
+            "label": "농림축산식품부 · 찾아가는 양조장",
+            "url": "https://www.mafra.go.kr"
+          }
         },
         {
           "id": "baekrok",
@@ -455,7 +483,10 @@
           ],
           "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
           "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001272",
-          "address_note": null
+          "address_note": null,
+          "activities": [],
+          "closed_days": [],
+          "visit_source": null
         },
         {
           "id": "tohyang",
@@ -472,24 +503,10 @@
           ],
           "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
           "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000612",
-          "address_note": null
-        },
-        {
-          "id": "coffee-arboretum",
-          "name": "제주커피수목원",
-          "address": "제주특별자치도 서귀포시 안덕면 사계리 3136",
-          "phone": "010-5955-8813",
-          "lat": 33.23864,
-          "lng": 126.28731,
-          "precision": "building",
-          "area": "서부 · 안덕",
-          "visiting": false,
-          "drinks": [
-            "커피냑"
-          ],
-          "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
-          "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000523",
-          "address_note": null
+          "address_note": null,
+          "activities": [],
+          "closed_days": [],
+          "visit_source": null
         },
         {
           "id": "wangjike",
@@ -507,7 +524,10 @@
           ],
           "source_label": "더술닷컴 제품 정보의 양조장 주소 · 연락처",
           "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00001197",
-          "address_note": null
+          "address_note": null,
+          "activities": [],
+          "closed_days": [],
+          "visit_source": null
         }
       ],
       "start_points": [
@@ -1761,5 +1781,149 @@
     ],
     "photo_note": "사진은 그 취향 분류의 술을 보여 주는 대표 이미지이며, 추천된 제품의 실제 사진이 아닙니다. (위키미디어 공용의 공개 라이선스 사진, 저작자 표시)",
     "drink_photo_note": "술 사진과 종류 · 원재료 · 용량은 더술닷컴(농림축산식품부 · 한국농수산식품유통공사)에서 같은 이름 · 같은 도수 제품을 찾아 옮긴 것입니다(학습용, 출처 표시). 같은 이름의 제품을 찾지 못한 술은 사진을 넣지 않았습니다."
+  },
+  "brewery_trip": {
+    "questions": [
+      {
+        "key": "start",
+        "question": "어디에서 출발하나요?",
+        "hint": "공항 · 숙소와 가까운 곳을 고르세요."
+      },
+      {
+        "key": "length",
+        "question": "얼마나 둘러볼까요?",
+        "options": [
+          {
+            "value": "half",
+            "label": "반나절 · 2곳"
+          },
+          {
+            "value": "day",
+            "label": "하루 · 3곳"
+          },
+          {
+            "value": "full",
+            "label": "하루 꽉 · 4곳"
+          }
+        ]
+      },
+      {
+        "key": "purpose",
+        "question": "양조장에서 무엇을 하고 싶나요?",
+        "options": [
+          {
+            "value": "shop",
+            "label": "술 사 오기"
+          },
+          {
+            "value": "class",
+            "label": "술 빚기 · 클래스 체험"
+          },
+          {
+            "value": "tour",
+            "label": "양조장 견학"
+          },
+          {
+            "value": "any",
+            "label": "가리지 않음"
+          }
+        ]
+      },
+      {
+        "key": "drink",
+        "question": "어떤 술이 궁금한가요?",
+        "options": [
+          {
+            "value": "takju",
+            "label": "탁주 · 막걸리"
+          },
+          {
+            "value": "yakju",
+            "label": "약주 · 청주"
+          },
+          {
+            "value": "spirit",
+            "label": "증류주 · 소주"
+          },
+          {
+            "value": "fruit",
+            "label": "과실주 · 리큐르"
+          },
+          {
+            "value": "any",
+            "label": "가리지 않음"
+          }
+        ]
+      },
+      {
+        "key": "day",
+        "question": "무슨 요일에 가나요?",
+        "hint": "알려진 휴무일이 있는 양조장은 그날 코스에서 뺍니다.",
+        "options": [
+          {
+            "value": "월",
+            "label": "월"
+          },
+          {
+            "value": "화",
+            "label": "화"
+          },
+          {
+            "value": "수",
+            "label": "수"
+          },
+          {
+            "value": "목",
+            "label": "목"
+          },
+          {
+            "value": "금",
+            "label": "금"
+          },
+          {
+            "value": "토",
+            "label": "토"
+          },
+          {
+            "value": "일",
+            "label": "일"
+          },
+          {
+            "value": "any",
+            "label": "아직 모름"
+          }
+        ]
+      },
+      {
+        "key": "transport",
+        "question": "어떻게 이동하나요?",
+        "options": [
+          {
+            "value": "car",
+            "label": "렌터카 · 자가용"
+          },
+          {
+            "value": "taxi",
+            "label": "택시 · 투어 차량"
+          }
+        ]
+      }
+    ],
+    "activity_labels": {
+      "tasting": "시음",
+      "class": "술 빚기 · 클래스",
+      "tour": "견학 · 체험(찾아가는 양조장)",
+      "shop": "술 구매"
+    },
+    "drink_type_labels": {
+      "takju": "탁주",
+      "yakju": "약주 · 청주",
+      "spirit": "증류주",
+      "fruit": "과실주 · 리큐르"
+    },
+    "notice": "양조장은 작은 곳이 많아 영업시간 · 휴무 · 판매 · 체험 여부가 자주 바뀝니다. 출발 전에 꼭 전화로 확인해 주세요. 이동 시간은 직선거리로 어림한 값입니다.",
+    "car_notice": "운전하는 사람은 시음하지 않습니다. 시음을 하려면 택시 · 투어 차량을 이용하거나, 술은 사서 숙소에서 즐겨 주세요.",
+    "taxi_notice": "택시 · 투어 차량은 양조장 사이 이동이 길 수 있으니 미리 예약해 두면 편합니다.",
+    "unknown_visit": "방문 · 판매 여부 전화 확인"
   }
 }

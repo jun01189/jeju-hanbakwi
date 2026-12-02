@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { NoteCourse, NoteProductSummary, NoteShop } from "@/lib/types";
+import type { NoteProductSummary, NoteShop } from "@/lib/types";
 import {
   addSavedCourse,
   directionsEmbedUrl,
@@ -7,8 +7,10 @@ import {
   formatDistance,
   kakaoDirectionsUrl,
   roundCoord,
-  courseMapUrl,
-  courseShareUrl,
+  formatMinutes,
+  parseTripQuery,
+  routeEmbedUrl,
+  tripQuery,
   filterProducts,
   filterShops,
   hasFullTaste,
@@ -60,24 +62,26 @@ describe("판매처 필터", () => {
   });
 });
 
-describe("여행 코스", () => {
-  const course = {
-    id: "oreum",
-    stops: [
-      { name: "아부오름", note: "", spot: { lat: 33.4, lng: 126.7 } },
-      { name: "탐라아라길 양조장 (구좌읍)", note: "", spot: null },
-    ],
-  } as unknown as NoteCourse;
-
-  it("좌표가 있으면 좌표로, 양조장은 구좌읍으로 길을 그린다", () => {
-    const url = courseMapUrl(course);
-    expect(url).toContain("saddr=33.4%2C126.7");
-    expect(url).toContain(`daddr=${encodeURIComponent("제주특별자치도 제주시 구좌읍")}`);
-    expect(url).toMatch(/output=embed$/);
+describe("양조장 여행", () => {
+  it("조건을 늘 같은 순서의 주소 글자로 만든다", () => {
+    expect(tripQuery({ transport: "car", start: "airport", length: "day" })).toBe("start=airport&length=day&transport=car");
   });
 
-  it("공유 주소에 코스와 계절을 담는다", () => {
-    expect(courseShareUrl("http://x", "flowers", "봄")).toBe(`http://x/trip?course=flowers&season=${encodeURIComponent("봄")}`);
+  it("주소에서 고를 수 있는 값만 읽는다", () => {
+    const allowed = { start: ["airport"], length: ["half", "day"], day: ["수", "any"] };
+    const search = new URLSearchParams("start=airport&length=week&day=%EC%88%98&evil=1");
+    expect(parseTripQuery(search, allowed)).toEqual({ start: "airport", day: "수" });
+  });
+
+  it("분을 시간 · 분으로", () => {
+    expect(formatMinutes(40)).toBe("40분");
+    expect(formatMinutes(60)).toBe("1시간");
+    expect(formatMinutes(85)).toBe("1시간 25분");
+  });
+
+  it("지도는 출발지에서 정류장 순서대로", () => {
+    const url = routeEmbedUrl([{ lat: 33.5, lng: 126.4 }, { lat: 33.4, lng: 126.3 }, { lat: 33.3, lng: 126.2 }]);
+    expect(url).toBe("https://maps.google.com/maps?saddr=33.5,126.4&daddr=33.4,126.3+to:33.3,126.2&output=embed");
   });
 
   it("같은 코스·계절은 한 번만, 새것이 앞에", () => {

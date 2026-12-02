@@ -6,6 +6,9 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from deps import get_optional_repo
 from schemas import (
+    NoteBreweryTripAnswer,
+    NoteBreweryTripInfo,
+    NoteBreweryTripPlan,
     NoteCourse,
     NoteHome,
     NoteProductDetail,
@@ -22,7 +25,7 @@ from schemas import (
     NoteTripInfo,
     NoteTripResult,
 )
-from services import note
+from services import brewery_trip, note
 from services.photos import with_photo_addresses
 
 log = logging.getLogger("note")
@@ -115,6 +118,21 @@ def trip(answer: NoteTripAnswer, request: Request, repo=Depends(get_optional_rep
         "tip": data["companion_tips"].get(answer.companion, ""),
         "notice": data["trip_notice"],
     }
+
+
+@router.get("/brewery-trip", response_model=NoteBreweryTripInfo)
+def brewery_trip_questions():
+    """양조장 여행 문항(출발지 · 시간 · 하고 싶은 것 · 궁금한 술 · 요일 · 이동 방법)."""
+    return brewery_trip.info()
+
+
+@router.post("/brewery-trip", response_model=NoteBreweryTripPlan)
+def brewery_trip_plan(answer: NoteBreweryTripAnswer):
+    """고른 조건으로 운영 확인된 양조장만 이어 시간표가 있는 코스를 짭니다."""
+    found = brewery_trip.plan(answer.model_dump())
+    if found is None:
+        raise HTTPException(status_code=404, detail="모르는 출발지예요.")
+    return found
 
 
 @router.get("/courses/{course_id}", response_model=NoteCourse)

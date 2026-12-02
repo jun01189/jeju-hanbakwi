@@ -2,7 +2,9 @@
 // 주소·응답 모양은 docs/api.md 를 따릅니다.
 import type {
   NoteBrewery,
-  NoteCourse,
+  NoteBreweryTripAnswer,
+  NoteBreweryTripInfo,
+  NoteBreweryTripPlan,
   NoteHome,
   NoteProductDetail,
   NoteProductSummary,
@@ -13,9 +15,6 @@ import type {
   NoteTasteAnswer,
   NoteTasteInfo,
   NoteTasteResult,
-  NoteTripAnswer,
-  NoteTripInfo,
-  NoteTripResult,
   ServerStatus,
   SoolEvent,
   SoolFinderResult,
@@ -95,8 +94,6 @@ export const getNoteNearbyInfo = () => request<NoteNearbyInfo>("/note/shops/near
 export const postNoteNearby = (query: NoteNearbyQuery) =>
   request<NoteNearbyResult>("/note/shops/nearby", { method: "POST", body: query });
 export const getNoteBrewery = () => request<NoteBrewery>("/note/brewery");
-export const getNoteTrip = () => request<NoteTripInfo>("/note/trip");
-export const postNoteTrip = (answer: NoteTripAnswer) =>
-  request<NoteTripResult>("/note/trip", { method: "POST", body: answer });
-export const getNoteCourse = (id: string, season?: string) =>
-  request<NoteCourse>(`/note/courses/${encodeURIComponent(id)}${buildQuery({ season })}`);
+export const getNoteBreweryTrip = () => request<NoteBreweryTripInfo>("/note/brewery-trip");
+export const postNoteBreweryTrip = (answer: NoteBreweryTripAnswer) =>
+  request<NoteBreweryTripPlan>("/note/brewery-trip", { method: "POST", body: answer });

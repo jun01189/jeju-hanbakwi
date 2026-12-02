@@ -251,7 +251,13 @@ export type NoteNearbyPlace = {
   distance_km: number;
   /** 이곳에서 빚는 술의 제품 사진(drinks 순서) */
   photos: { name: string; url: string; credit: string; product_url: string }[];
+  /** 출처가 있는 방문 정보만. 비어 있으면 화면이 "전화 확인"으로 안내 */
+  activities: NoteActivity[];
+  closed_days: string[];
+  visit_source: { label: string; url: string | null } | null;
 };
+export type NoteActivity = "tasting" | "class" | "tour" | "shop";
+export type NoteDrinkType = "takju" | "yakju" | "spirit" | "fruit";
 export type NoteNearbyInfo = {
   start_points: NoteStartPoint[];
   precision_labels: Record<NotePrecision, string>;
@@ -267,4 +273,47 @@ export type NoteNearbyResult = {
   total: number;
   precision_labels: Record<NotePrecision, string>;
   notice: string;
+};
+
+// ── 양조장 여행 (양조장을 찾는 손님 기준 문항 → 시간표가 있는 코스) ──
+export type NoteBreweryTripQuestion = { key: keyof NoteBreweryTripAnswer; question: string; hint: string | null; options: { value: string; label: string }[] };
+export type NoteBreweryTripInfo = {
+  questions: NoteBreweryTripQuestion[];
+  activity_labels: Record<NoteActivity, string>;
+  drink_type_labels: Record<NoteDrinkType, string>;
+  notice: string;
+  total: number;
+};
+export type NoteBreweryTripAnswer = {
+  start: string;
+  length: "half" | "day" | "full";
+  purpose: NoteActivity | "any";
+  drink: NoteDrinkType | "any";
+  day: string;
+  transport: "car" | "taxi";
+};
+export type NoteTripBrewery = Omit<NoteNearbyPlace, "distance_km"> & { drink_types: NoteDrinkType[] };
+export type NoteBreweryTripStop = {
+  place: NoteTripBrewery;
+  arrive: string;
+  leave: string;
+  stay_min: number;
+  travel_km: number;
+  travel_min: number;
+  reasons: string[];
+  lunch_after: boolean;
+};
+export type NoteBreweryTripPlan = {
+  title: string;
+  start: NoteStartPoint;
+  stops: NoteBreweryTripStop[];
+  back_km: number;
+  back_min: number;
+  end_time: string;
+  total_km: number;
+  skipped_closed: string[];
+  notices: string[];
+  activity_labels: Record<NoteActivity, string>;
+  drink_type_labels: Record<NoteDrinkType, string>;
+  unknown_visit: string;
 };

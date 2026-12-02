@@ -276,7 +276,7 @@ def test_result_drink_carries_its_own_photo(client):
 # ---------- 어디서 사나요: 내 위치에서 가까운 양조장 ----------
 def test_nearby_places_have_source_phone_and_coords_in_jeju(client):
     info = client.get("/note/shops/nearby").json()
-    assert info["total"] == 12 and len(info["start_points"]) >= 4
+    assert info["total"] == 10 and len(info["start_points"]) >= 4
     assert "저장하지 않습니다" in info["privacy"]
     for place in note.nearby_data()["places"]:
         assert 33.1 < place["lat"] < 33.6 and 126.1 < place["lng"] < 127.0, place["id"]  # 제주 안

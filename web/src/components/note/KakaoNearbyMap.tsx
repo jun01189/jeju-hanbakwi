@@ -1,6 +1,7 @@
 "use client";
 
-// 카카오 지도: 출발점(나) + 가까운 양조장 번호 표시. 번호를 누르면 그 양조장을 고르고, 고른 곳까지 점선을 긋습니다.
+// 카카오 지도: 출발점(나) + 양조장 번호 표시. 번호를 누르면 그 양조장을 고릅니다.
+// 내 위치로 찾기는 고른 곳까지 점선, 양조장 여행(route)은 코스 순서대로 실선을 긋습니다.
 // 지도 SDK 준비는 useKakaoMaps 가, 계산(거리 · 순서)은 서버가 합니다. 이 파일은 그리기만 합니다.
 import { useEffect, useRef } from "react";
 import type { KakaoMapInstance, KakaoMaps, KakaoOverlay } from "@/lib/kakaoMap";
@@ -14,6 +15,8 @@ type Props = {
   places: Place[];
   selectedId: string | undefined;
   onSelect: (id: string) => void;
+  /** true 면 출발지 → 1 → 2 → … 순서로 코스 선을 긋습니다(양조장 여행). 아니면 고른 곳까지만 점선(내 위치로 찾기) */
+  route?: boolean;
 };
 
 /** 지도 위 표시(말풍선 모양 단추). 카카오 기본 핀 대신 사이트 색과 번호를 쓰려고 직접 만듭니다. */
@@ -28,7 +31,7 @@ function pin(text: string, className: string, onClick?: () => void): HTMLElement
   return el;
 }
 
-export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect }: Props) {
+export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, route = false }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<KakaoMapInstance | null>(null);
 
@@ -51,7 +54,18 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect }: P
     const add = (o: KakaoOverlay) => drawn.push(o);
 
     const selected = places.find((p) => p.id === selectedId);
-    if (selected) {
+    if (route) {
+      add(
+        new maps.Polyline({
+          map,
+          path: [origin, ...places].map((p) => new maps.LatLng(p.lat, p.lng)),
+          strokeWeight: 4,
+          strokeColor: "#7b1e2c",
+          strokeOpacity: 0.75,
+          strokeStyle: "solid",
+        }),
+      );
+    } else if (selected) {
       add(
         new maps.Polyline({
           map,
@@ -87,7 +101,7 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect }: P
       );
     });
     return () => drawn.forEach((o) => o.setMap(null));
-  }, [maps, origin, places, selectedId, onSelect]);
+  }, [maps, origin, places, selectedId, onSelect, route]);
 
-  return <div ref={boxRef} className="h-72 w-full lg:h-[26rem]" role="application" aria-label="가까운 양조장 지도" />;
+  return <div ref={boxRef} className="h-72 w-full lg:h-[26rem]" role="application" aria-label={route ? "양조장 여행 코스 지도" : "가까운 양조장 지도"} />;
 }

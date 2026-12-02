@@ -14,5 +14,5 @@ export const NOTE_MENU = [
   { href: "/products", label: "맛 프로필", short: "② 맛", adultOnly: true },
   { href: "/where", label: "내 위치로 찾기", short: "③ 내 위치", adultOnly: true },
   { href: "/brewery", label: "양조장 이야기", short: "④ 양조장", adultOnly: false },
-  { href: "/trip", label: "양조장 여행", short: "⑤ 여행", adultOnly: false },
+  { href: "/trip", label: "양조장 여행", short: "⑤ 여행", adultOnly: true },
 ] as const;

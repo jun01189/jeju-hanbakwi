@@ -1,5 +1,5 @@
 // 「제주 술 이야기 노트」 화면의 순수 함수. 화면 없이 테스트합니다.
-import type { NoteCourse, NoteProductSummary, NoteShop, NoteTasteAxis } from "@/lib/types";
+import type { NoteProductSummary, NoteShop, NoteTasteAxis } from "@/lib/types";
 
 /** 기업 확인 전인 값을 화면에 보여 줄 글자 */
 export const PENDING = "[기업 확인 중]";
@@ -52,26 +52,40 @@ export function filterShops(shops: NoteShop[], region: string | null, type: stri
   return shops.filter((s) => (!region || s.region === region) && (!type || s.type === type));
 }
 
-// ── ⑤ 여행 코스 ──
-/** 정류장 순서대로 길을 그리는 화면 안 지도(iframe) 주소. DB 좌표가 있으면 좌표, 없으면 이름으로 */
-export function courseMapUrl(course: NoteCourse, breweryQuery = "제주특별자치도 제주시 구좌읍"): string {
-  const points = course.stops.map((stop) =>
-    stop.spot?.lat && stop.spot?.lng
-      ? `${stop.spot.lat},${stop.spot.lng}`
-      : stop.name.includes("양조장")
-        ? breweryQuery
-        : `제주 ${stop.name}`,
-  );
-  const [first, ...rest] = points;
-  const daddr = rest.length ? `&daddr=${rest.map(encodeURIComponent).join("+to:")}` : "";
-  return `https://maps.google.com/maps?saddr=${encodeURIComponent(first ?? "제주")}${daddr}&output=embed`;
+// ── ⑤ 양조장 여행 ──
+/** 코스를 다시 만들 수 있는 조건을 주소 뒤에 붙일 글자로(순서 고정 → 같은 조건이면 같은 글자) */
+export const TRIP_KEYS = ["start", "length", "purpose", "drink", "day", "transport"] as const;
+export function tripQuery(answer: Partial<Record<(typeof TRIP_KEYS)[number], string>>): string {
+  const params = new URLSearchParams();
+  TRIP_KEYS.forEach((key) => {
+    const value = answer[key];
+    if (value) params.set(key, value);
+  });
+  return params.toString();
 }
 
-/** 공유용 주소. 같은 코스를 같은 계절로 다시 엽니다 */
-export function courseShareUrl(origin: string, courseId: string, season?: string): string {
-  const params = new URLSearchParams({ course: courseId });
-  if (season) params.set("season", season);
-  return `${origin}/trip?${params.toString()}`;
+/** 주소의 조건을 읽습니다. 고를 수 있는 값(allowed)에 없는 값은 버립니다(잘못된 주소로 화면이 죽지 않게) */
+export function parseTripQuery(search: URLSearchParams, allowed: Record<string, string[]>): Record<string, string> {
+  const answer: Record<string, string> = {};
+  TRIP_KEYS.forEach((key) => {
+    const value = search.get(key);
+    if (value && allowed[key]?.includes(value)) answer[key] = value;
+  });
+  return answer;
+}
+
+/** 분 → "1시간 25분" / "40분" */
+export function formatMinutes(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h ? (m ? `${h}시간 ${m}분` : `${h}시간`) : `${m}분`;
+}
+
+/** 출발지 → 정류장들을 차례로 잇는 구글 지도(카카오 지도를 못 불러올 때 대신 씀) */
+export function routeEmbedUrl(points: { lat: number; lng: number }[]): string {
+  const [first, ...rest] = points.map((p) => `${p.lat},${p.lng}`);
+  const daddr = rest.length ? `&daddr=${rest.join("+to:")}` : "";
+  return `https://maps.google.com/maps?saddr=${first ?? "33.38,126.55"}${daddr}&output=embed`;
 }
 
 // ── 코스 저장 (브라우저에만) ──

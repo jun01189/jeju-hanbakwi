@@ -802,6 +802,10 @@ class NoteNearbyPlace(BaseModel):
     drinks: list[str]  # 우리 목록(취향 찾기 33종) 가운데 이곳에서 빚는 술
     source_label: str
     source_url: str
+    # 방문 정보 — 출처가 있는 것만 적고, 모르는 곳은 비워 둡니다(화면은 "전화 확인"으로 안내)
+    activities: list[Literal["tasting", "class", "tour", "shop"]] = []
+    closed_days: list[Literal["월", "화", "수", "목", "금", "토", "일"]] = []
+    visit_source: NoteSource | None = None
 
 
 class NoteNearbyInfo(BaseModel):
@@ -942,3 +946,58 @@ class NoteTripResult(BaseModel):
     others: list[NoteCourse]
     tip: str
     notice: str
+
+
+# ---- 양조장 여행 코스 (양조장을 찾는 손님 기준 문항 → 운영 확인된 양조장으로 짠 동선) ----
+
+
+class NoteBreweryTripQuestion(NoteQuestion):
+    hint: str | None = None
+
+
+class NoteBreweryTripInfo(BaseModel):
+    questions: list[NoteBreweryTripQuestion]
+    activity_labels: dict[str, str]
+    drink_type_labels: dict[str, str]
+    notice: str
+    total: int  # 코스에 쓰는 양조장 수
+
+
+class NoteBreweryTripAnswer(BaseModel):
+    start: str = Field(min_length=1, max_length=30)  # 출발점 id (내 위치로 찾기의 출발점)
+    length: Literal["half", "day", "full"]
+    purpose: Literal["shop", "class", "tour", "any"]
+    drink: Literal["takju", "yakju", "spirit", "fruit", "any"]
+    day: Literal["월", "화", "수", "목", "금", "토", "일", "any"]
+    transport: Literal["car", "taxi"]
+
+
+class NoteTripBrewery(NoteNearbyPlace):
+    photos: list[NoteNearbyDrinkPhoto]
+    drink_types: list[Literal["takju", "yakju", "spirit", "fruit"]]
+
+
+class NoteBreweryTripStop(BaseModel):
+    place: NoteTripBrewery
+    arrive: str  # "10:25"
+    leave: str
+    stay_min: int
+    travel_km: float  # 앞 정류장(또는 출발지)에서 어림 도로 거리
+    travel_min: int
+    reasons: list[str]  # 이 양조장을 고른 까닭
+    lunch_after: bool  # 이곳 다음에 점심
+
+
+class NoteBreweryTripPlan(BaseModel):
+    title: str
+    start: NoteStartPoint
+    stops: list[NoteBreweryTripStop]
+    back_km: float
+    back_min: int
+    end_time: str
+    total_km: float
+    skipped_closed: list[str]
+    notices: list[str]
+    activity_labels: dict[str, str]
+    drink_type_labels: dict[str, str]
+    unknown_visit: str
