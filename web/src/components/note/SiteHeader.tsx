@@ -26,7 +26,7 @@ export function SiteHeader() {
   return (
     <header
       className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b transition-colors duration-300 ${
-        overPhoto ? "border-olive/25 bg-transparent" : "border-line/70 bg-sand/85 backdrop-blur-md"
+        overPhoto ? "border-olive/25 bg-transparent" : "border-line bg-page/90 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between md:py-4">
