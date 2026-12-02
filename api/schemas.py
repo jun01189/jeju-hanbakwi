@@ -787,6 +787,16 @@ class NoteStartPoint(BaseModel):
     lng: float
 
 
+class NoteBreweryPhoto(BaseModel):
+    """양조장 대표 사진 — 한국관광공사 TourAPI(공공누리 1 · 3유형). 출처 · 유형을 화면에 함께 적습니다."""
+    url: str
+    title: str  # TourAPI 에 올라 있는 장소 이름
+    license: str
+    credit: str
+    source_label: str
+    content_id: str
+
+
 class NoteNearbyPlace(BaseModel):
     """제주 양조장 한 곳 (더술닷컴 주소 · 연락처). 직접 구매 · 방문 가능 여부는 전화로 확인."""
     id: str
@@ -806,6 +816,7 @@ class NoteNearbyPlace(BaseModel):
     activities: list[Literal["tasting", "class", "tour", "shop"]] = []
     closed_days: list[Literal["월", "화", "수", "목", "금", "토", "일"]] = []
     visit_source: NoteSource | None = None
+    photo: NoteBreweryPhoto | None = None  # 없으면 화면이 카카오 로드뷰로 보여 줌
 
 
 class NoteNearbyInfo(BaseModel):
