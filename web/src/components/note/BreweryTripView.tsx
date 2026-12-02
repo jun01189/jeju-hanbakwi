@@ -1,7 +1,7 @@
 "use client";
 
-// ⑤ 양조장 여행 — 세 가지(얼마나 · 무엇을 · 어떤 술)만 고르고 [내 위치에서 코스 만들기]를 누르면
-// 지금 위치(GPS)에서 출발하는 양조장 코스를 서버(POST /note/brewery-trip)가 짜 줍니다.
+// ⑤ 양조장 여행 — 세 가지(차로 얼마나 · 무엇을 · 어떤 술)만 고르고 [내 위치에서 양조장 찾기]를 누르면
+// 지금 위치(GPS)에서 가기 좋은 양조장 한 곳과 다른 후보를 서버(POST /note/brewery-trip)가 골라 줍니다.
 // 위치는 버튼을 눌렀을 때만 묻고 약 100m 단위로 줄여 보냅니다(저장 안 함). GPS 를 못 쓰면 그때만 출발점을 고르게 합니다.
 import { useState } from "react";
 import { LocateFixed } from "lucide-react";
@@ -12,7 +12,7 @@ import { useGeolocation } from "@/hooks/useGeolocation";
 import { useNoteBreweryTrip } from "@/hooks/useNote";
 import { postNoteBreweryTrip } from "@/lib/api";
 import type { NoteBreweryTripAnswer, NoteBreweryTripChoice, NoteBreweryTripInfo } from "@/lib/types";
-import { BreweryTripCourse } from "./BreweryTripCourse";
+import { BreweryTripResult } from "./BreweryTripResult";
 
 type Choice = Partial<NoteBreweryTripChoice>;
 
@@ -20,7 +20,7 @@ function TripResult({ answer }: { answer: NoteBreweryTripAnswer }) {
   const state = useApi(`note:brewery-trip:${JSON.stringify(answer)}`, () => postNoteBreweryTrip(answer));
   return (
     <Loadable {...state} empty="조건에 맞는 양조장을 찾지 못했어요. 조건을 바꿔 보세요.">
-      {(plan) => <BreweryTripCourse plan={plan} />}
+      {(plan) => <BreweryTripResult plan={plan} />}
     </Loadable>
   );
 }
@@ -46,14 +46,15 @@ function TripForm({ info }: { info: NoteBreweryTripInfo }) {
       <section className="space-y-5 rounded-card border border-line bg-surface p-5 shadow-sm md:p-8">
         <div className="space-y-1">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Brewery Trip</p>
-          <h2 className="text-xl font-bold">내 위치에서 시작하는 양조장 코스</h2>
-          <p className="text-sm text-muted">세 가지만 고르면, 지금 있는 곳에서 가까운 양조장으로 하루 일정을 짜 드려요.</p>
+          <h2 className="text-xl font-bold">내 위치에서 가기 좋은 양조장</h2>
+          <p className="text-sm text-muted">세 가지만 고르면, 지금 있는 곳에서 가기 좋은 양조장 한 곳과 다른 후보를 골라 드려요.</p>
         </div>
         {info.questions.map((q, index) => (
           <fieldset key={q.key} className="space-y-2">
             <legend className="font-semibold">
               {index + 1}. {q.question}
             </legend>
+            {q.hint && <p className="text-xs text-muted">{q.hint}</p>}
             <div className="flex flex-wrap gap-2">
               {q.options.map((option) => (
                 <button
@@ -76,7 +77,7 @@ function TripForm({ info }: { info: NoteBreweryTripInfo }) {
           className="inline-flex items-center gap-2 rounded-pill bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
           <LocateFixed size={16} aria-hidden="true" />
-          {geo.status === "locating" ? "내 위치 찾는 중…" : "내 위치에서 코스 만들기"}
+          {geo.status === "locating" ? "내 위치 찾는 중…" : "내 위치에서 양조장 찾기"}
         </button>
         <p className="text-xs text-muted">{info.notice}</p>
       </section>

@@ -275,7 +275,7 @@ export type NoteNearbyResult = {
   notice: string;
 };
 
-// ── 양조장 여행 (양조장을 찾는 손님 기준 문항 → 시간표가 있는 코스) ──
+// ── 양조장 여행 (내 위치에서 가기 좋은 양조장 한 곳 + 다른 후보) ──
 export type NoteBreweryTripQuestion = { key: keyof NoteBreweryTripChoice; question: string; hint: string | null; options: { value: string; label: string }[] };
 export type NoteBreweryTripInfo = {
   questions: NoteBreweryTripQuestion[];
@@ -287,31 +287,30 @@ export type NoteBreweryTripInfo = {
   total: number;
 };
 export type NoteBreweryTripChoice = {
-  length: "half" | "day" | "full";
+  /** 차로 갈 수 있는 시간: 30분 · 1시간 · 상관없음 */
+  reach: "near" | "hour" | "any";
   purpose: NoteActivity | "any";
   drink: NoteDrinkType | "any";
 };
 /** 출발지는 내 위치(lat, lng)나 출발점 id 중 하나 */
 export type NoteBreweryTripAnswer = NoteBreweryTripChoice & ({ lat: number; lng: number } | { start: string });
 export type NoteTripBrewery = Omit<NoteNearbyPlace, "distance_km" | "photos"> & { drink_types: NoteDrinkType[] };
-export type NoteBreweryTripStop = {
+export type NoteBreweryTripVisit = {
   place: NoteTripBrewery;
-  arrive: string;
-  leave: string;
-  stay_min: number;
+  /** 출발지에서 어림 도로 거리 · 시간 */
   travel_km: number;
   travel_min: number;
+  /** 머무는 시간 어림(클래스면 2시간) */
+  stay_min: number;
   reasons: string[];
-  lunch_after: boolean;
 };
 export type NoteBreweryTripPlan = {
   title: string;
   start: NoteStartPoint;
-  stops: NoteBreweryTripStop[];
-  back_km: number;
-  back_min: number;
-  end_time: string;
-  total_km: number;
+  /** 가기 좋은 한 곳 */
+  pick: NoteBreweryTripVisit;
+  /** 다른 후보(최대 2곳) */
+  others: NoteBreweryTripVisit[];
   notices: string[];
   activity_labels: Record<NoteActivity, string>;
   drink_type_labels: Record<NoteDrinkType, string>;

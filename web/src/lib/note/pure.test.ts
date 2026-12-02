@@ -7,7 +7,6 @@ import {
   kakaoDirectionsUrl,
   roundCoord,
   formatMinutes,
-  routeEmbedUrl,
   bearingDeg,
   filterProducts,
   filterShops,
@@ -60,7 +59,7 @@ describe("판매처 필터", () => {
   });
 });
 
-describe("양조장 여행", () => {
+describe("로드뷰 · 이동 시간", () => {
   it("로드뷰 카메라 방향: 북 0 · 동 90 · 남 180 · 서 270", () => {
     const here = { lat: 33.4, lng: 126.5 };
     expect(Math.round(bearingDeg(here, { lat: 33.5, lng: 126.5 }))).toBe(0);
@@ -75,10 +74,6 @@ describe("양조장 여행", () => {
     expect(formatMinutes(85)).toBe("1시간 25분");
   });
 
-  it("지도는 출발지에서 정류장 순서대로", () => {
-    const url = routeEmbedUrl([{ lat: 33.5, lng: 126.4 }, { lat: 33.4, lng: 126.3 }, { lat: 33.3, lng: 126.2 }]);
-    expect(url).toBe("https://maps.google.com/maps?saddr=33.5,126.4&daddr=33.4,126.3+to:33.3,126.2&output=embed");
-  });
 });
 
 describe("내 위치로 찾기", () => {

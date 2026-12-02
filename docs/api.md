@@ -225,16 +225,17 @@
 - `photos` 는 그 양조장이 빚는 술(`drinks`)의 제품 사진. 취향 찾기 33종에 이름 · 도수를 맞춰 둔 사진만 다시 씁니다(웹 `public/drinks` 복사본).
 - 지도는 화면이 카카오 지도 SDK 로 그립니다(키는 `web/.env.local` 의 `NEXT_PUBLIC_KAKAO_MAP_KEY`). 카카오가 막히면 구글 지도 길찾기로 대신 보여 줍니다.
 
-## 양조장 여행 — 양조장을 찾는 손님 기준 코스 (`/note/brewery-trip`)
+## 양조장 여행 — 내 위치에서 가기 좋은 양조장 한 곳 (`/note/brewery-trip`)
 
 `/note/trip`(여행 스타일 · 동행 · 계절 → 미리 만든 5코스)은 앱이 아직 쓰고 있어 그대로 둡니다. 웹의 ⑤ 양조장 여행은 아래 주소를 씁니다.
+손님은 보통 양조장을 한 곳만 들르므로, 여러 곳을 잇는 시간표 대신 추천 한 곳과 다른 후보 두 곳을 돌려줍니다.
 
 | 주소 | 설명 |
 |---|---|
-| `GET /note/brewery-trip` | `{ questions[{key, question, hint?, options[{value, label}]}], start_points[{id,label,lat,lng}], activity_labels, drink_type_labels, notice, total }` — 문항은 세 가지: `length`(half/day/full) · `purpose`(shop/class/tour/any) · `drink`(takju/yakju/spirit/fruit/any). `start_points` 는 GPS 를 못 쓸 때 고를 출발점 |
-| `POST /note/brewery-trip` | 본문 `{ lat?, lng?, start?, length, purpose, drink }` — 내 위치(lat, lng, 약 100m 단위로 줄여 보냄 · 저장 안 함)나 출발점 id 중 하나. 제주 밖 위치면 제주국제공항에서 출발 → `{ title, start{id("gps" 또는 출발점 id),label,lat,lng}, stops[{place{…양조장, activities[], closed_days[], visit_source?, drink_types[]}, arrive, leave, stay_min, travel_km, travel_min, reasons[], lunch_after}], back_km, back_min, end_time, total_km, notices[], activity_labels, drink_type_labels, unknown_visit }`. 둘 다 없으면 422, 모르는 출발점 404 |
+| `GET /note/brewery-trip` | `{ questions[{key, question, hint?, options[{value, label}]}], start_points[{id,label,lat,lng}], activity_labels, drink_type_labels, notice, total }` — 문항은 세 가지: `reach`(near 30분 / hour 1시간 / any 상관없음, 차로 갈 수 있는 시간) · `purpose`(shop/class/tour/any) · `drink`(takju/yakju/spirit/fruit/any). `start_points` 는 GPS 를 못 쓸 때 고를 출발점 |
+| `POST /note/brewery-trip` | 본문 `{ lat?, lng?, start?, reach, purpose, drink }` — 내 위치(lat, lng, 약 100m 단위로 줄여 보냄 · 저장 안 함)나 출발점 id 중 하나. 제주 밖 위치면 제주국제공항에서 출발 → `{ title, start{id("gps" 또는 출발점 id),label,lat,lng}, pick{place{…양조장, activities[], closed_days[], visit_source?, drink_types[]}, travel_km, travel_min, stay_min, reasons[]}, others[pick 과 같은 모양, 최대 2곳], notices[], activity_labels, drink_type_labels, unknown_visit }`. 둘 다 없으면 422, 모르는 출발점 404 |
 
-- 양조장 여행 카드에는 가게 사진을 넣지 않습니다(자유 이용 사진 가운데 가게 자체를 찍은 것이 없음). 서버도 사진을 주지 않습니다.
+- 양조장 여행 화면에는 가게 사진을 넣지 않습니다(자유 이용 사진 가운데 가게 자체를 찍은 것이 없음). 서버도 사진을 주지 않습니다.
 - 양조장은 `shops.nearby.places`(운영 확인된 10곳) 한 목록만 씁니다. 체험 · 휴무 같은 방문 정보는 출처가 있는 곳만 적고(`visit_source`), 모르면 비워 둬 화면이 "전화 확인"으로 안내합니다.
-- 규칙: 출발지(내 위치 → 출발점 → 제주 밖이면 공항) → 하고 싶은 것 +3 · 궁금한 술 +2 · 찾아가는 양조장 +0.5 → 출발지에서 "점수 − 거리/6km" 가 큰 곳부터, 한 구간 1시간 이내 우선, 17시 이후 도착은 넣지 않음. 10:00 출발 · 방문 60분(클래스 120분) · 정오 넘으면 점심 60분.
+- 규칙: 출발지(내 위치 → 출발점 → 제주 밖이면 공항) → 차로 고른 시간 안의 양조장만(없으면 전체에서 고르고 안내) → 맞는 정도(하고 싶은 것 +3 · 궁금한 술 +2)가 큰 곳, 같으면 가까운 곳이 추천, 그다음 두 곳이 후보. 이동 시간은 직선거리 × 1.3 ÷ 시속 40km(5분 단위 올림), 머무는 시간은 60분(클래스 120분).
 - `nearby` 응답의 양조장에도 `activities`, `closed_days`, `visit_source` 가 더해졌습니다.

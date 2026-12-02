@@ -68,13 +68,6 @@ export function formatMinutes(minutes: number): string {
   return h ? (m ? `${h}시간 ${m}분` : `${h}시간`) : `${m}분`;
 }
 
-/** 출발지 → 정류장들을 차례로 잇는 구글 지도(카카오 지도를 못 불러올 때 대신 씀) */
-export function routeEmbedUrl(points: { lat: number; lng: number }[]): string {
-  const [first, ...rest] = points.map((p) => `${p.lat},${p.lng}`);
-  const daddr = rest.length ? `&daddr=${rest.join("+to:")}` : "";
-  return `https://maps.google.com/maps?saddr=${first ?? "33.38,126.55"}${daddr}&output=embed`;
-}
-
 // ── 내 위치로 찾기 ──
 /** 위치를 소수 셋째 자리(약 100m)로 줄입니다 — 가까운 곳을 고르기엔 충분하고, 정확한 위치는 서버로 보내지 않기 위해 */
 export function roundCoord(value: number): number {

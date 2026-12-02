@@ -1785,20 +1785,21 @@
   "brewery_trip": {
     "questions": [
       {
-        "key": "length",
-        "question": "얼마나 둘러볼까요?",
+        "key": "reach",
+        "question": "차로 얼마나 갈 수 있나요?",
+        "hint": "양조장은 보통 한 곳만 들르니, 가기 좋은 한 곳과 다른 후보 두 곳을 골라 드려요.",
         "options": [
           {
-            "value": "half",
-            "label": "반나절 · 2곳"
+            "value": "near",
+            "label": "30분 안 · 가까운 곳"
           },
           {
-            "value": "day",
-            "label": "하루 · 3곳"
+            "value": "hour",
+            "label": "1시간 안"
           },
           {
-            "value": "full",
-            "label": "하루 꽉 · 4곳"
+            "value": "any",
+            "label": "멀어도 괜찮아요"
           }
         ]
       },
@@ -1865,6 +1866,6 @@
     },
     "notice": "방문 전 꼭 전화로 확인해 주세요. 작은 양조장은 영업시간 · 휴무 · 판매 · 체험 여부가 자주 바뀝니다. 운전하는 분은 시음하지 않습니다.",
     "unknown_visit": "방문 · 판매 여부 전화 확인",
-    "outside_notice": "지금 위치가 제주 밖이라 제주국제공항에서 출발하는 코스로 짰어요."
+    "outside_notice": "지금 위치가 제주 밖이라 제주국제공항에서 출발하는 것으로 골랐어요."
   }
 }

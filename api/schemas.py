@@ -969,7 +969,7 @@ class NoteBreweryTripAnswer(BaseModel):
     lat: float | None = Field(default=None, ge=-90, le=90)
     lng: float | None = Field(default=None, ge=-180, le=180)
     start: str | None = Field(default=None, min_length=1, max_length=30)
-    length: Literal["half", "day", "full"]
+    reach: Literal["near", "hour", "any"]  # 차로 30분 · 1시간 · 상관없음
     purpose: Literal["shop", "class", "tour", "any"]
     drink: Literal["takju", "yakju", "spirit", "fruit", "any"]
 
@@ -985,25 +985,19 @@ class NoteTripBrewery(NoteNearbyPlace):
     drink_types: list[Literal["takju", "yakju", "spirit", "fruit"]]
 
 
-class NoteBreweryTripStop(BaseModel):
+class NoteBreweryTripVisit(BaseModel):
     place: NoteTripBrewery
-    arrive: str  # "10:25"
-    leave: str
-    stay_min: int
-    travel_km: float  # 앞 정류장(또는 출발지)에서 어림 도로 거리
+    travel_km: float  # 출발지에서 어림 도로 거리
     travel_min: int
+    stay_min: int  # 머무는 시간 어림(클래스면 2시간)
     reasons: list[str]  # 이 양조장을 고른 까닭
-    lunch_after: bool  # 이곳 다음에 점심
 
 
 class NoteBreweryTripPlan(BaseModel):
     title: str
     start: NoteStartPoint
-    stops: list[NoteBreweryTripStop]
-    back_km: float
-    back_min: int
-    end_time: str
-    total_km: float
+    pick: NoteBreweryTripVisit  # 가기 좋은 한 곳
+    others: list[NoteBreweryTripVisit]  # 다른 후보(최대 2곳)
     notices: list[str]
     activity_labels: dict[str, str]
     drink_type_labels: dict[str, str]

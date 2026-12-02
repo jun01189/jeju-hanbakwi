@@ -18,7 +18,7 @@ const FULL_BLEED = "relative ml-[calc(50%-50cqw)] w-[100cqw]";
 const FLOWS = [
   { no: "01", title: "알다", body: "어렵게 느껴지던 전통주를 좋아하는 계절과 맛, 제주 이야기로 시작합니다.", menus: [0, 1] },
   { no: "02", title: "찾다", body: "내 위치에서 가까운 제주 양조장과 그곳의 술을 찾아봅니다.", menus: [2] },
-  { no: "03", title: "경험하다", body: "양조장 이야기를 읽고, 이동 시간과 방문 시간까지 넣은 양조장 코스로 찾아갑니다.", menus: [3, 4] },
+  { no: "03", title: "경험하다", body: "양조장 이야기를 읽고, 내 위치에서 가기 좋은 양조장을 찾아갑니다.", menus: [3, 4] },
 ];
 
 const SEASON_ACCENT: Record<string, { dot: string; label: string }> = {
@@ -32,7 +32,7 @@ const MENU_NOTES = [
   "꽃술 3종과 푸드페어링 4종의 테이스팅 노트",
   "내 위치(GPS)에서 가까운 제주 양조장 추천 · 길찾기",
   "탐라와 아락, 고려에서 이어진 증류주의 길",
-  "내 위치에서 시작하는 양조장 하루 코스",
+  "내 위치에서 가기 좋은 양조장 찾기",
 ];
 
 function PhotoCredit({ photo, className = "" }: { photo: typeof BAND_PHOTO; className?: string }) {
@@ -90,7 +90,7 @@ export function HomeView() {
                 href="/trip"
                 className="inline-flex items-center gap-2 rounded-pill border border-olive/60 bg-white/50 px-6 py-3 text-sm font-semibold text-olive backdrop-blur-sm transition-colors hover:bg-white/80"
               >
-                양조장 여행 코스
+                양조장 여행
               </Link>
             </div>
           </div>
@@ -160,7 +160,7 @@ export function HomeView() {
               href="/trip"
               className="inline-flex items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-white hover:text-gold"
             >
-              나에게 맞는 여행 코스 보기 <ArrowRight size={16} aria-hidden="true" />
+              나에게 맞는 양조장 찾기 <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
