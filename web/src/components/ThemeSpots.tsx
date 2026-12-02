@@ -45,7 +45,7 @@ export function ThemeSpots({ themes }: { themes: string[] }) {
                     <MapPin size={12} aria-hidden="true" /> {spot.area} · {spot.category}
                   </p>
                   {spot.one_liner && <p className="text-sm">{spot.one_liner}</p>}
-                  {spot.image_credit && <p className="text-[11px] text-muted">사진: {spot.image_credit}</p>}
+                  {spot.image_credit && <p className="text-[0.6875rem] text-muted">사진: {spot.image_credit}</p>}
                 </div>
               </li>
             ))}

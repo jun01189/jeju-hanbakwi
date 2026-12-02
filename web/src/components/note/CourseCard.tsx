@@ -47,7 +47,7 @@ export function CourseCard({ course, season, highlight = false }: { course: Note
                   {i + 1}. {stop.name}
                 </p>
                 <p className="text-sm text-muted">{stop.note}</p>
-                {stop.spot?.image_credit && <p className="text-[11px] text-muted">사진: {stop.spot.image_credit}</p>}
+                {stop.spot?.image_credit && <p className="text-[0.6875rem] text-muted">사진: {stop.spot.image_credit}</p>}
               </div>
             </li>
           ))}

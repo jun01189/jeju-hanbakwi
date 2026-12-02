@@ -3,6 +3,7 @@
 // 맨 위 머리줄(서비스 이름 + 메뉴).
 // 첫 화면("/")에서는 참고 이미지처럼 배경 사진이 메뉴 줄 뒤까지 이어지도록, 머리줄을 사진 위에 투명하게 띄웁니다.
 // 조금이라도 내려가면(또는 다른 화면에서는) 늘 보던 반투명 바탕 · 아래 선으로 돌아와 글자가 잘 읽히게 합니다.
+// 글자를 110%로 키운 뒤 태블릿 폭에서는 이름 · 메뉴 한 줄이 넘쳐서, 한 줄 배치는 넓은 화면(lg)에서만 씁니다.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -29,10 +30,10 @@ export function SiteHeader() {
         overPhoto ? "border-olive/25 bg-transparent" : "border-line bg-page/90 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between md:py-4">
-        <Link href="/" className="group flex items-baseline gap-2">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:py-4">
+        <Link href="/" className="group flex items-baseline gap-2 whitespace-nowrap">
           <span className={`font-serif text-xl font-bold tracking-tight ${overPhoto ? "text-olive" : "text-ink"}`}>{BRAND.name}</span>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">Jeju Sool Note</span>
+          <span className="text-[0.625rem] font-semibold uppercase tracking-[0.3em] text-gold">Jeju Sool Note</span>
         </Link>
         <SiteNav />
       </div>

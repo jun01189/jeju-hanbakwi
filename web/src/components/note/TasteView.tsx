@@ -80,7 +80,7 @@ function DrinkPhoto({
     return (
       <div className={`flex flex-col items-center justify-center gap-1 bg-sand p-3 text-center ${className}`}>
         <span className="text-xs font-semibold text-muted">사진 없음</span>
-        {showMissing && drink.photo_missing && <span className="text-[11px] text-muted">{drink.photo_missing}</span>}
+        {showMissing && drink.photo_missing && <span className="text-[0.6875rem] text-muted">{drink.photo_missing}</span>}
       </div>
     );
   }
@@ -109,7 +109,7 @@ function introduce(drink: NoteDrink): string {
 function DrinkCredit({ drink }: { drink: NoteDrink }) {
   if (!drink.photo) return null;
   return (
-    <a href={drink.photo.product_url} target="_blank" rel="noopener noreferrer" className="text-[11px] text-secondary underline-offset-2 hover:underline">
+    <a href={drink.photo.product_url} target="_blank" rel="noopener noreferrer" className="text-[0.6875rem] text-secondary underline-offset-2 hover:underline">
       사진 · 정보: {drink.photo.credit} — 더술닷컴에서 &lsquo;{drink.photo.listed_name}&rsquo; 보기
     </a>
   );
@@ -127,12 +127,12 @@ function TasteResult({ answer, info }: { answer: NoteTasteAnswer; info: NoteTast
           <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr]">
             <div className="relative border-b border-line md:border-b-0 md:border-r">
               <DrinkPhoto drink={drink} showMissing eager className="aspect-[4/5] w-full p-6 md:aspect-auto md:h-full md:min-h-[440px]" />
-              <span className="absolute left-4 top-4 rounded-pill bg-primary px-3 py-1 text-[11px] font-semibold text-white">{res.category.name}</span>
+              <span className="absolute left-4 top-4 rounded-pill bg-primary px-3 py-1 text-[0.6875rem] font-semibold text-white">{res.category.name}</span>
             </div>
 
             <div className="flex flex-col gap-5 p-6 md:p-8">
               <div className="space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">My Jeju Sool · 맛 구조 일치 {res.category_match}%</p>
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-gold">My Jeju Sool · 맛 구조 일치 {res.category_match}%</p>
                 <h2 className="text-3xl font-bold md:text-4xl">{drink.name}</h2>
                 {drink.maker && <p className="text-sm text-muted">{drink.maker}</p>}
                 <p className="break-keep text-sm leading-relaxed">{introduce(drink)}</p>
@@ -167,11 +167,11 @@ function TasteResult({ answer, info }: { answer: NoteTasteAnswer; info: NoteTast
                   </div>
                 ))}
               </dl>
-              <p className="-mt-3 text-[11px] text-muted">내가 고른 값 / 이 술이 속한 분류의 맛 구조 (0~5)</p>
+              <p className="-mt-3 text-[0.6875rem] text-muted">내가 고른 값 / 이 술이 속한 분류의 맛 구조 (0~5)</p>
 
               <div className="mt-auto space-y-1">
                 <DrinkCredit drink={drink} />
-                <p className="text-[10px] text-muted">{res.drink_photo_note}</p>
+                <p className="text-[0.625rem] text-muted">{res.drink_photo_note}</p>
               </div>
             </div>
           </article>
@@ -285,7 +285,7 @@ export function TasteView() {
                         ))}
                     </div>
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-basalt/60 p-8 text-center text-white">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">Jeju Sool · 33</p>
+                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-gold">Jeju Sool · 33</p>
                       <p className="font-serif text-2xl font-bold">나에게 맞는 제주 술은?</p>
                       <p className="text-sm text-white/80">왼쪽에서 맛 구조를 고르고 [나의 맛 구조 확인]을 눌러 보세요.</p>
                     </div>

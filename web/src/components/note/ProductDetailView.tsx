@@ -16,7 +16,7 @@ function Block({ no, title, source, children }: { no: string; title: string; sou
         <h2 className="font-bold">
           <span className="text-primary">{no}</span> {title}
         </h2>
-        <span className="shrink-0 rounded-pill bg-sand px-2 py-0.5 text-[11px] text-muted">{source}</span>
+        <span className="shrink-0 rounded-pill bg-sand px-2 py-0.5 text-[0.6875rem] text-muted">{source}</span>
       </div>
       {children}
     </section>

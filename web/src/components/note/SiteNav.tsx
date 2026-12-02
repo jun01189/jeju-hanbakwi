@@ -8,7 +8,7 @@ import { NOTE_MENU } from "@/lib/brand";
 export function SiteNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="주 메뉴" className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 md:gap-7">
+    <nav aria-label="주 메뉴" className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 lg:gap-7">
       {NOTE_MENU.map((item) => {
         const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (

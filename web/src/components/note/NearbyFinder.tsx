@@ -104,7 +104,7 @@ function NearbyResults({ origin }: { origin: Origin }) {
                               <span className="flex flex-wrap items-center gap-2 text-xs text-muted">
                                 <span className="font-serif text-sm text-gold">{i + 1}</span>
                                 {p.area}
-                                {p.visiting && <span className="rounded-pill bg-secondary px-2 py-0.5 text-[10px] font-semibold text-white">찾아가는 양조장</span>}
+                                {p.visiting && <span className="rounded-pill bg-secondary px-2 py-0.5 text-[0.625rem] font-semibold text-white">찾아가는 양조장</span>}
                               </span>
                               <span className="mt-0.5 block text-lg font-bold">{p.name}</span>
                             </span>
@@ -219,7 +219,7 @@ export function NearbyFinder() {
                   ))}
                 </div>
               </div>
-              <p className="text-[11px] text-muted">{data.privacy}</p>
+              <p className="text-[0.6875rem] text-muted">{data.privacy}</p>
             </section>
 
             {origin ? (
