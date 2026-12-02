@@ -234,7 +234,7 @@
 | `GET /note/brewery-trip` | `{ questions[{key, question, hint?, options[{value, label}]}], start_points[{id,label,lat,lng}], activity_labels, drink_type_labels, notice, total }` — 문항은 세 가지: `length`(half/day/full) · `purpose`(shop/class/tour/any) · `drink`(takju/yakju/spirit/fruit/any). `start_points` 는 GPS 를 못 쓸 때 고를 출발점 |
 | `POST /note/brewery-trip` | 본문 `{ lat?, lng?, start?, length, purpose, drink }` — 내 위치(lat, lng, 약 100m 단위로 줄여 보냄 · 저장 안 함)나 출발점 id 중 하나. 제주 밖 위치면 제주국제공항에서 출발 → `{ title, start{id("gps" 또는 출발점 id),label,lat,lng}, stops[{place{…양조장, activities[], closed_days[], visit_source?, drink_types[]}, arrive, leave, stay_min, travel_km, travel_min, reasons[], lunch_after}], back_km, back_min, end_time, total_km, notices[], activity_labels, drink_type_labels, unknown_visit }`. 둘 다 없으면 422, 모르는 출발점 404 |
 
-- 양조장마다 `photo` 가 붙습니다: `{ url, title, license, credit, source_label, content_id }` 또는 `null`. 한국관광공사 TourAPI 대표 사진(공공누리 제1 · 3유형)을 `python -m tools.sync_brewery_photos` 로 미리 받아 `data/brewery_photos.json` 에 둔 것입니다(손님 요청마다 TourAPI 를 부르지 않음). `null` 이면 화면이 카카오 로드뷰(양조장 위치의 거리 사진)로 대신 보여 줍니다. `nearby` 응답의 양조장에도 같은 `photo` 가 있습니다.
+- 양조장 사진은 화면이 카카오 로드뷰(양조장 위치의 거리 사진)로 보여 줍니다. 서버는 사진을 주지 않습니다.
 - 양조장은 `shops.nearby.places`(운영 확인된 10곳) 한 목록만 씁니다. 체험 · 휴무 같은 방문 정보는 출처가 있는 곳만 적고(`visit_source`), 모르면 비워 둬 화면이 "전화 확인"으로 안내합니다.
 - 규칙: 출발지(내 위치 → 출발점 → 제주 밖이면 공항) → 하고 싶은 것 +3 · 궁금한 술 +2 · 찾아가는 양조장 +0.5 → 출발지에서 "점수 − 거리/6km" 가 큰 곳부터, 한 구간 1시간 이내 우선, 17시 이후 도착은 넣지 않음. 10:00 출발 · 방문 60분(클래스 120분) · 정오 넘으면 점심 60분.
 - `nearby` 응답의 양조장에도 `activities`, `closed_days`, `visit_source` 가 더해졌습니다.

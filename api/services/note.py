@@ -172,22 +172,8 @@ def find_course(course_id: str) -> dict | None:
 
 # ---------- 어디서 사나요: 내 위치에서 가까운 제주 양조장 ----------
 # 거리는 직선거리(services/nearby.py 의 하버사인). 위치는 정확도(building · road · village)를 함께 돌려줘 화면이 '대략'을 밝히게 합니다.
-BREWERY_PHOTO_FILE = Path(__file__).parent.parent / "data" / "brewery_photos.json"
-
-
-def brewery_photos() -> dict:
-    """양조장 id → TourAPI 대표 사진(tools/sync_brewery_photos.py 가 미리 받아 둔 것). 파일이 없으면 빈 사전."""
-    if not BREWERY_PHOTO_FILE.exists():
-        return {}
-    return json.loads(BREWERY_PHOTO_FILE.read_text(encoding="utf-8"))
-
-
 def nearby_data() -> dict:
-    """양조장 목록 — 사진이 있는 곳은 photo 를, 없는 곳은 None 을 붙입니다(화면은 None 이면 로드뷰)."""
-    data = load_data()["shops"]["nearby"]
-    photos = brewery_photos()
-    data["places"] = [{**p, "photo": photos.get(p["id"])} for p in data["places"]]
-    return data
+    return load_data()["shops"]["nearby"]
 
 
 def drink_photos(names: list[str]) -> list[dict]:

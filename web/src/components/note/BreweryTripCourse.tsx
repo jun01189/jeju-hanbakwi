@@ -1,7 +1,7 @@
 "use client";
 
 // 양조장 여행 코스 한 장 — 시간표(출발 → 이동 → 양조장 → 점심 → … → 돌아오기)와 코스 지도.
-// 양조장마다 손님에게 필요한 것: 대표 사진(TourAPI, 없으면 카카오 로드뷰) · 방문 시간 · 고른 까닭 · 할 수 있는 것(출처가 있는 것만)
+// 양조장마다 손님에게 필요한 것: 그 자리 거리 사진(카카오 로드뷰) · 방문 시간 · 고른 까닭 · 할 수 있는 것(출처가 있는 것만)
 // · 휴무 · 빚는 술 · 주소 · 전화(방문 전 확인) · 길찾기.
 import { useMemo, useState } from "react";
 import { Car, Clock, ExternalLink, MapPin, Navigation, Phone, UtensilsCrossed } from "lucide-react";
@@ -11,26 +11,10 @@ import type { NoteBreweryTripPlan, NoteBreweryTripStop, NoteTripBrewery } from "
 import { KakaoNearbyMap } from "./KakaoNearbyMap";
 import { KakaoRoadview } from "./KakaoRoadview";
 
-/** 양조장 대표 사진 — 한국관광공사 TourAPI 사진이 있으면 그 사진(출처 · 공공누리 유형을 함께),
- * 없거나 사진 주소가 깨지면 그 위치의 카카오 로드뷰, 카카오도 못 불러오면 안내만 보여 줍니다 */
+/** 양조장 사진 = 그 위치의 카카오 로드뷰. 카카오를 못 불러오면(등록 안 된 주소 등) 안내만 보여 줍니다 */
 function BreweryPhoto({ place }: { place: NoteTripBrewery }) {
-  const [broken, setBroken] = useState(false);
-  const box = "h-44 w-full rounded-lg md:h-52";
-  if (place.photo && !broken) {
-    return (
-      <figure className="space-y-1">
-        <img src={place.photo.url} alt={`${place.name} 사진`} loading="lazy" onError={() => setBroken(true)} className={`${box} border border-line bg-sand object-cover`} />
-        <figcaption className="text-[0.7rem] text-muted">
-          사진: {place.photo.source_label} · {place.photo.license}
-        </figcaption>
-      </figure>
-    );
-  }
-  return <RoadviewPhoto place={place} box={box} />;
-}
-
-function RoadviewPhoto({ place, box }: { place: NoteTripBrewery; box: string }) {
   const kakao = useKakaoMaps();
+  const box = "h-44 w-full rounded-lg md:h-52";
   if (kakao.status === "ready") return <KakaoRoadview maps={kakao.maps} lat={place.lat} lng={place.lng} name={place.name} className={box} />;
   if (kakao.status === "loading") return <div className={`${box} animate-pulse bg-sand`} aria-label="거리 사진 불러오는 중" />;
   return (

@@ -234,16 +234,6 @@ export type NoteTripResult = { best: NoteCourse; others: NoteCourse[]; tip: stri
 // 내 위치에서 가까운 제주 양조장 (/note/shops/nearby)
 export type NoteStartPoint = { id: string; label: string; lat: number; lng: number };
 export type NotePrecision = "building" | "road" | "village";
-/** 양조장 대표 사진 — 한국관광공사 TourAPI(공공누리 1 · 3유형). 출처 · 유형을 함께 보여 줍니다 */
-export type NoteBreweryPhoto = {
-  url: string;
-  title: string;
-  license: string;
-  credit: string;
-  source_label: string;
-  content_id: string;
-};
-
 export type NoteNearbyPlace = {
   id: string;
   name: string;
@@ -265,8 +255,6 @@ export type NoteNearbyPlace = {
   activities: NoteActivity[];
   closed_days: string[];
   visit_source: { label: string; url: string | null } | null;
-  /** 없으면 null — 화면은 카카오 로드뷰로 대신 보여 줍니다 */
-  photo: NoteBreweryPhoto | null;
 };
 export type NoteActivity = "tasting" | "class" | "tour" | "shop";
 export type NoteDrinkType = "takju" | "yakju" | "spirit" | "fruit";
