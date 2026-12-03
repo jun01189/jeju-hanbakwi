@@ -298,6 +298,38 @@ export type NoteNearbyResult = {
   source_note: string;
 };
 
+// ── 술길 안내 챗봇 (docs/api.md '술길 안내 챗봇') ──
+export type NoteGuideInfo = { greeting: string; examples: string[]; notice: string; privacy: string };
+export type NoteGuideQuery = { message: string; drink?: string; lat?: number; lng?: number; label?: string };
+export type NoteGuideBrewery = {
+  id: string;
+  name: string;
+  area: string;
+  address: string;
+  phone: string | null;
+  lat: number;
+  lng: number;
+  visiting: boolean;
+  activities: string[];
+  closed_days: string[];
+  can_buy: boolean;
+  distance_km: number | null;
+  travel_min: number | null;
+  booking: string;
+  source: { label: string; url: string | null };
+};
+export type NoteGuideReply = {
+  reply: string;
+  drink: string | null;
+  maker: string | null;
+  intent: "buy" | "visit" | "where" | null;
+  origin: { lat: number; lng: number; label: string | null } | null;
+  breweries: NoteGuideBrewery[];
+  sellers: NoteSeller[];
+  suggestions: string[];
+  notice: string;
+};
+
 // ── 양조장 여행 (내 위치에서 가기 좋은 양조장 한 곳 + 다른 후보) ──
 export type NoteBreweryTripQuestion = { key: keyof NoteBreweryTripChoice; question: string; hint: string | null; options: { value: string; label: string }[] };
 export type NoteBreweryTripInfo = {

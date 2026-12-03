@@ -3,7 +3,7 @@
 // 술 사기 — '취향으로 찾기' 결과 술을 내 위치(GPS) 근처에서 살 수 있는 곳. 양조장 체험은 '양조장 여행'이 따로 맡습니다.
 // 서버(POST /note/shops/nearby)가 제주 술을 확실히 파는 전통주 가게 · 양조장 직판 가운데 가까운 세 곳을 골라 줍니다.
 // 위치는 버튼을 눌렀을 때만 묻고, 약 100m 단위로 줄여 본문으로 보냅니다(저장하지 않음).
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ExternalLink,
   LocateFixed,
@@ -15,6 +15,7 @@ import { Loadable } from "@/components/sool/Loadable";
 import { chip } from "@/components/ui";
 import { useApi } from "@/hooks/useApi";
 import { useGeolocation } from "@/hooks/useGeolocation";
+import { setGuideDrink } from "@/hooks/useGuide";
 import { useKakaoMaps } from "@/hooks/useKakaoMaps";
 import { useNoteNearbyInfo } from "@/hooks/useNote";
 import { postNoteNearby } from "@/lib/api";
@@ -257,6 +258,11 @@ export function SellerFinder({
   topName: string;
 }) {
   const info = useNoteNearbyInfo();
+  // 취향 결과 술을 챗봇에 알려 줘, "이 술 어디서 사?"를 이 술로 알아듣게 합니다
+  useEffect(() => {
+    setGuideDrink(topName);
+    return () => setGuideDrink(null);
+  }, [topName]);
   const { state: geo, locate } = useGeolocation();
   const [mode, setMode] = useState<"gps" | string | null>(null); // "gps" 또는 고른 출발점 id
 

@@ -89,3 +89,8 @@ export function kakaoDirectionsUrl(
   const point = (p: { name: string; lat: number; lng: number }) => `${encodeURIComponent(p.name)},${p.lat},${p.lng}`;
   return `https://map.kakao.com/link/from/${point(from)}/to/${point(to)}`;
 }
+
+/** 출발점을 모를 때의 길찾기(카카오맵) — 도착지만 정하면 카카오맵이 내 위치에서 출발하게 합니다 */
+export function kakaoToUrl(to: { name: string; lat: number; lng: number }): string {
+  return `https://map.kakao.com/link/to/${encodeURIComponent(to.name)},${to.lat},${to.lng}`;
+}

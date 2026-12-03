@@ -10,6 +10,9 @@ from schemas import (
     NoteBreweryTripInfo,
     NoteBreweryTripPlan,
     NoteCourse,
+    NoteGuideInfo,
+    NoteGuideQuery,
+    NoteGuideReply,
     NoteHome,
     NoteProductDetail,
     NoteProductSummary,
@@ -25,7 +28,7 @@ from schemas import (
     NoteTripInfo,
     NoteTripResult,
 )
-from services import brewery_trip, note, sellers
+from services import brewery_trip, guide, note, sellers
 from services.photos import with_photo_addresses
 
 log = logging.getLogger("note")
@@ -80,6 +83,18 @@ def nearby_info():
 def nearby(query: NoteNearbyQuery):
     """취향 술을 내 위치(또는 고른 출발점) 근처에서 살 수 있는 곳. 위치는 저장하지 않습니다."""
     return sellers.recommend(query.lat, query.lng, query.drinks, query.limit, query.label)
+
+
+@router.get("/guide", response_model=NoteGuideInfo)
+def guide_info():
+    """술길 안내 챗봇의 첫 인사와 예시 질문."""
+    return guide.info()
+
+
+@router.post("/guide", response_model=NoteGuideReply)
+def guide_answer(query: NoteGuideQuery):
+    """노트 자료만으로 양조장 · 구매처 · 체험을 답합니다. 질문 글과 위치는 저장하지 않습니다."""
+    return guide.answer(query.message, query.drink, query.lat, query.lng, query.label)
 
 
 @router.get("/brewery", response_model=NoteBrewery)

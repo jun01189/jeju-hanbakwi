@@ -229,6 +229,26 @@
 - 위치는 **본문으로** 받고 저장하지 않습니다. 화면은 약 100m 단위로 줄여 보냅니다. 제주 중심에서 80km 넘게 떨어지면 `outside_jeju: true`.
 - 지도는 화면이 카카오 지도 SDK 로 그립니다(키는 `web/.env.local` 의 `NEXT_PUBLIC_KAKAO_MAP_KEY`). 카카오가 막히면 구글 지도 길찾기로 대신 보여 줍니다. 로드뷰는 쓰지 않습니다.
 
+### 술길 안내 챗봇 — 양조장 · 구매처 · 체험 묻고 답하기 (2026-12-03 새로)
+
+모든 화면 오른쪽 아래 버튼으로 여는 대화창이 부릅니다. "이 술 지금 서귀포 근처에서 살 수 있는 곳 있어?" 같은 물음에 **노트 자료(양조장 10곳 · 판매처 · 취향 술 목록)에 있는 것만으로** 답합니다. AI 를 쓰지 않는 규칙 방식이라 없는 가게를 지어내지 않습니다.
+
+| 주소 | 응답 |
+|---|---|
+| `GET /note/guide` | `{ greeting, examples[], notice, privacy }` — 첫 인사와 예시 질문 |
+| `POST /note/guide` | 본문 `{ message(1~200자), drink?(지금 보던 술 이름), lat?, lng?, label? }` → `GuideReply` |
+
+`GuideReply` = `{ reply, drink, maker, intent("buy" 구매 · "visit" 체험 · "where" 위치 · null), origin{lat, lng, label} \| null, breweries[GuideBrewery], sellers[Seller + {distance_km, travel_min, matched[], reasons[]}], suggestions[], notice }`
+
+`GuideBrewery` = `{ id, name, area, address, phone, lat, lng, visiting, activities[라벨], closed_days[], can_buy, travel_min?, distance_km?, booking, source{label, url} }`
+
+- 술 이름: 질문 글에서 노트에 있는 술 이름(띄어쓰기 무시, 긴 이름 먼저)을 찾고, 없으면 `drink`(보던 술)를 씁니다.
+- 위치: 질문 글의 동네 이름(서귀포 · 중문 · 성산 · 애월 · 한림 · 함덕 · 표선 · 구좌 · 공항 · 제주시 · 동문시장 등, `guide.areas`)이 먼저, 없으면 `lat · lng`(약 100m 로 줄여 보냄, 저장 안 함).
+- 하려는 일: "사/구매/파는" → 구매, "체험/시음/투어/견학/예약/클래스" → 체험, "어디/위치/양조장" → 위치. 없으면 위치를 알면 구매, 술만 알면 위치로 봅니다.
+- 구매는 '어디서 사나요'와 같은 셈(전통주 가게 · 양조장 직판, 가까운 세 곳)을 씁니다. 가게에 그 술이 있는지는 자료에 없어 "전화로 확인"이라고 답합니다.
+- 체험 · 시음 예약 정보는 자료에 없어, 있는 체험 종류만 알려 주고 예약은 전화 확인으로 안내합니다(`booking`).
+- 질문 글은 저장하지 않습니다.
+
 ## 양조장 여행 — 내 위치에서 가기 좋은 양조장 한 곳 (`/note/brewery-trip`)
 
 `/note/trip`(여행 스타일 · 동행 · 계절 → 미리 만든 5코스)은 앱이 아직 쓰고 있어 그대로 둡니다. 웹의 ⑤ 양조장 여행은 아래 주소를 씁니다.

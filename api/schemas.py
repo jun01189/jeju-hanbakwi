@@ -1039,3 +1039,50 @@ class NoteBreweryTripPlan(BaseModel):
     activity_labels: dict[str, str]
     drink_type_labels: dict[str, str]
     unknown_visit: str
+
+
+# ---------- 술길 안내 챗봇 (docs/api.md '술길 안내 챗봇') ----------
+
+class NoteGuideInfo(BaseModel):
+    greeting: str
+    examples: list[str]
+    notice: str
+    privacy: str
+
+
+class NoteGuideQuery(BaseModel):
+    message: str = Field(min_length=1, max_length=200)
+    drink: str | None = Field(default=None, max_length=40)  # 지금 보던 술 이름
+    lat: float | None = Field(default=None, ge=-90, le=90)
+    lng: float | None = Field(default=None, ge=-180, le=180)
+    label: str | None = Field(default=None, max_length=30)
+
+
+class NoteGuideBrewery(BaseModel):
+    id: str
+    name: str
+    area: str
+    address: str
+    phone: str | None = None
+    lat: float
+    lng: float
+    visiting: bool
+    activities: list[str]  # 라벨(시음 · 클래스 …)
+    closed_days: list[str]
+    can_buy: bool
+    distance_km: float | None = None
+    travel_min: int | None = None
+    booking: str
+    source: NoteSource
+
+
+class NoteGuideReply(BaseModel):
+    reply: str
+    drink: str | None
+    maker: str | None
+    intent: Literal["buy", "visit", "where"] | None
+    origin: NoteNearbyOrigin | None
+    breweries: list[NoteGuideBrewery]
+    sellers: list[NoteSellerWithTravel]
+    suggestions: list[str]
+    notice: str

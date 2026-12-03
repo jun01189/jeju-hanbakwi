@@ -15,3 +15,12 @@ export const NOTE_MENU = [
   { href: "/brewery", label: "양조장 이야기", short: "③ 양조장", adultOnly: false },
   { href: "/trip", label: "양조장 여행", short: "④ 여행", adultOnly: true },
 ] as const;
+
+/** 술길 안내 챗봇(모든 화면 오른쪽 아래 버튼) 문구 */
+export const GUIDE = {
+  name: "술길 안내",
+  subtitle: "양조장 · 구매처 · 체험을 노트 자료로 답해요",
+  placeholder: "예: 맑은바당 서귀포 근처에서 살 수 있어?",
+  locate: "내 위치 쓰기",
+  located: "내 위치 쓰는 중",
+} as const;
