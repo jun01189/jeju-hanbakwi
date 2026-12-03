@@ -226,8 +226,8 @@ function SellerResults({
                 출발점(예: 제주국제공항)을 골라 보세요.
               </p>
             )}
-            <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-              <ol className="order-2 space-y-3 xl:order-1">
+            <div className="grid gap-4">
+              <ol className="order-2 space-y-3">
                 {res.sellers.map((s, i) => (
                   <SellerCard
                     key={s.id}
@@ -241,7 +241,7 @@ function SellerResults({
                 ))}
               </ol>
               {selected && (
-                <div className="order-1 xl:sticky xl:top-28 xl:order-2 xl:self-start">
+                <div className="order-1">
                   <div className="overflow-hidden rounded-card border border-line bg-surface">
                     <SellerMap
                       origin={point}
@@ -296,7 +296,7 @@ export function SellerFinder({
             aria-label="내 위치 근처에서 살 수 있는 곳"
           >
             <div className="space-y-4 rounded-card border border-line bg-surface p-5 shadow-sm md:p-7">
-              <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+              <div className="flex flex-col gap-4">
                 <div className="space-y-1">
                   <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
                     Where to Buy
@@ -322,7 +322,7 @@ export function SellerFinder({
                     locate();
                   }}
                   disabled={geo.status === "locating"}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-pill bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 self-start rounded-pill bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark disabled:opacity-60"
                 >
                   <LocateFixed size={16} aria-hidden="true" />
                   {geo.status === "locating"
