@@ -15,6 +15,8 @@ def test_three_questions_ask_where_not_how_far(client):
     body = client.get("/note/brewery-trip").json()
     assert [q["key"] for q in body["questions"]] == ["where", "purpose", "drink"]
     assert [o["value"] for o in body["questions"][0]["options"]] == ["gps", "jeju-city", "east", "west", "south"]
+    labels = [o["label"] for o in body["questions"][0]["options"]]
+    assert not any(w in label for label in labels for w in ("동부", "서부", "남부", "(")), labels  # 관광객이 헷갈리는 방위 이름 · 괄호 없이
     assert [o["value"] for o in body["questions"][1]["options"]] == ["class", "tour", "any"]
     assert body["start_points"] == note.nearby_data()["start_points"]
     assert body["total"] == len(note.nearby_data()["places"])
@@ -45,7 +47,7 @@ def test_every_brewery_is_in_exactly_one_region():
 def test_region_picks_only_that_region_without_distance(client):
     """지역을 고르면 그 지역 양조장만, 손님 위치를 모르니 거리 · 시간은 null."""
     body = post(client, where="west", start=None).json()
-    assert body["mode"] == "region" and body["title"] == "서부 지역에서 가기 좋은 양조장"
+    assert body["mode"] == "region" and body["title"] == "애월 · 한림 지역에서 가기 좋은 양조장"
     for visit in [body["pick"], *body["others"]]:
         assert visit["place"]["area"].startswith("서부")
         assert visit["travel_km"] is None and visit["travel_min"] is None
@@ -57,7 +59,7 @@ def test_region_ignores_location_and_says_when_few(client):
     body = post(client, where="jeju-city", **SEONGSAN_GPS).json()
     assert body["pick"]["place"]["id"] == "baekrok" and body["others"] == []
     assert body["pick"]["travel_min"] is None
-    assert any("제주시 지역에는" in n and "1곳" in n for n in body["notices"])
+    assert any("제주시 · 공항 지역에는" in n and "1곳" in n for n in body["notices"])
 
 
 def test_gps_gives_distance_and_time(client):
