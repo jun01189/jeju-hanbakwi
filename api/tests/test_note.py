@@ -98,12 +98,37 @@ def test_rule_aroma_type_steers_category():
 
 
 def test_rule_drinks_of_best_category_come_first_sorted_by_abv(client):
+    """가장 맞는 분류에서 두 가지가 먼저 — 도수가 가까운 순."""
     body = _top(client, **{**BASE, "sweet": 5, "abv": 1})
     best = body["category"]["id"]
-    first = [d for d in body["drinks"] if d["category_id"] == best]
-    assert body["drinks"][: len(first)] == first  # 가장 맞는 분류의 술이 앞에 모여 있음
-    assert [d["name"] for d in first] == ["니모메", "혼디주", "바띠"]  # 11% · 12% · 21% — 낮게(8%)에 가까운 순
-    assert first[0]["abv_fit"] == "도수 딱 맞음"
+    assert [d["category_id"] for d in body["drinks"][:2]] == [best, best]
+    assert [d["name"] for d in body["drinks"][:2]] == ["니모메", "혼디주"]  # 11% · 12% — 낮게(8%)에 가까운 순(21% 바띠는 빠짐)
+    assert body["drinks"][0]["abv_fit"] == "도수 딱 맞음"
+
+
+def test_six_drinks_come_from_three_or_more_categories_without_same_name(client):
+    """비슷한 술만 나오지 않게: 한 분류에서 두 가지까지, 같은 이름은 한 번만 → 늘 세 분류 이상."""
+    import itertools
+
+    for sweet, sour, body_, intensity, abv in itertools.product((0, 3, 5), (0, 3, 5), (0, 3, 5), (0, 3, 5), (1, 3, 5)):
+        result = note.recommend_drinks({"sweet": sweet, "sour": sour, "body": body_, "intensity": intensity, "abv": abv, "aroma": "상관없음"})
+        cats = [d["category_id"] for d in result["drinks"]]
+        names = [d["name"] for d in result["drinks"]]
+        assert len(result["drinks"]) == 6 and len(set(names)) == 6
+        assert max(cats.count(c) for c in cats) <= note.PER_CATEGORY and len(set(cats)) >= 3
+        assert cats[0] == result["category"]["id"]  # 맛이 가장 맞는 분류가 언제나 첫째
+
+
+def test_same_answer_same_result_and_close_abv_drinks_take_turns():
+    """도수가 ±3% 안으로 비슷한 술은 같은 점수 — 고른 맛에 따라 돌아가며 앞에 서고, 같은 답이면 결과가 같습니다."""
+    answer = {"sweet": 1, "sour": 1, "body": 4, "intensity": 5, "abv": 5, "aroma": "상관없음"}
+    assert note.recommend_drinks(answer) == note.recommend_drinks(answer)
+    seen = set()
+    for body_ in range(6):
+        for sweet in range(6):
+            drinks = note.recommend_drinks({**answer, "body": body_, "sweet": sweet})["drinks"]
+            seen |= {d["name"] for d in drinks if d["category_id"] == "unique"}
+    assert {"제주낭만", "커피냑", "세우리"} <= seen  # 40% · 40% · 45% — 높게(42%)엔 모두 '딱 맞음'이라 번갈아 나옴
 
 
 def test_rule_abv_reorders_within_category(client):
@@ -114,13 +139,13 @@ def test_rule_abv_reorders_within_category(client):
 
 
 def test_unknown_abv_goes_last_in_its_category(monkeypatch, client):
-    """도수를 모르는 술이 생기면 그 분류의 맨 뒤로 갑니다."""
+    """도수를 모르는 술이 생기면 그 분류의 맨 뒤 — 두 자리만 고르니 다른 두 술에 밀려 빠집니다."""
     data = note.finder_data()
     cats = [{**c, "drinks": [{**d, "abv": None} if d["name"] == "연하" else d for d in c["drinks"]]} for c in data["categories"]]
     monkeypatch.setattr(note, "finder_data", lambda: {**data, "categories": cats})
     body = _top(client, **{**BASE, "body": 5, "sweet": 3, "abv": 3})
     names = [d["name"] for d in body["drinks"] if d["category_id"] == "smooth-full"]
-    assert names[-1] == "연하"
+    assert names == ["덕두도가 탁주", "덕두도가 약주"] and "연하" not in names
 
 
 def test_other_category_is_never_recommended(client):

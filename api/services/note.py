@@ -35,13 +35,17 @@ def find_product(product_id: str) -> dict | None:
 # 규칙 (data/note.json 의 wine_finder.rule 과 같음)
 #   1. 맛 구조(단맛 · 산미 · 바디감 · 향의 강도, 각 0~5)가 가장 가까운 취향 분류를 먼저 고릅니다.
 #   2. 향의 결을 골랐다면 결이 다른 분류는 뒤로 밀립니다.
-#   3. 분류 안에서 술은 원하는 도수에 가까운 순서. 도수는 분류를 바꾸지 않고, 맛이 거의 같은 분류끼리만 순서를 가릅니다.
+#   3. 술마다 '분류의 맛 구조 점수 − 원하는 도수와의 거리'로 점수를 매깁니다. 가장 맞는 분류의 술이 먼저(도수가 가까운 순).
+#   4. 비슷한 술만 나오지 않게 한 분류에서 2가지까지, 같은 이름은 한 번만 골라 여섯 가지를 채웁니다.
+#   5. 점수가 같은 술(도수 ±3% 안)은 고른 맛 구조에 따라 돌아가며 앞에 섭니다.
 # (예전에는 도수를 술마다 25% 로 섞어 계산해, '도수 높게'만 고르면 산미 · 바디감과 상관없이 증류주가 나왔습니다.)
 TASTE_AXES = ("sweet", "sour", "body", "intensity")
 MAX_TASTE_DISTANCE = len(TASTE_AXES) * 5**2
 AROMA_MISMATCH = 0.15  # 향의 결이 다르면 맛 구조 일치율에서 빼는 몫
 ABV_TIE_BREAK = 0.03  # 도수 범위와의 거리 — 맛 구조가 거의 같은 분류끼리만 순서를 바꿀 만큼 작게
 ABV_SPAN = 35  # 이만큼(%) 차이 나면 도수가 '가장 먼' 것으로 봄
+ABV_WEIGHT = 0.15  # 술마다 도수 거리를 빼는 몫 — 맛 구조 한두 단계 차이만큼. 분류 고르기는 여전히 맛이 먼저
+PER_CATEGORY = 2  # 여섯 가지 가운데 한 분류에서 고르는 최대 수 → 늘 3개 이상의 분류에서 나옴
 
 
 def finder_data() -> dict:
@@ -92,32 +96,64 @@ def rank_categories(answer: dict) -> list[dict]:
     return ranked
 
 
+def drink_score(order: float, abv: int | None, target: int) -> float:
+    """술 한 가지의 점수 = 분류의 맛 구조 점수 − 원하는 도수와의 거리.
+    ±3% 안('도수 딱 맞음')은 같다고 봐서, 1~2% 차이로 늘 같은 술만 이기지 않게 합니다. 도수를 모르면 가장 먼 것으로 봅니다."""
+    if abv is None:
+        return order - ABV_WEIGHT
+    gap = 0.0 if abs(abv - target) <= 3 else abv_gap(abv, target)
+    return order - ABV_WEIGHT * gap
+
+
+def turn_key(answer: dict, drink_no: int) -> int:
+    """점수가 같은 술끼리의 순서. 고른 맛 구조에 따라 돌아가며 앞에 서게 합니다(같은 답이면 늘 같은 결과)."""
+    seed = sum((i + 1) * answer[key] for i, key in enumerate(TASTE_AXES)) + 7 * answer["abv"]
+    return (drink_no * 7 + seed) % 31
+
+
+def pick_varied(candidates: list[dict], limit: int) -> list[dict]:
+    """점수 높은 순으로 고르되, 한 분류에서 PER_CATEGORY 가지까지 · 같은 이름은 한 번만.
+    (예전에는 가장 맞는 분류의 술을 모두 앞에 놓아, 여섯 가지가 한두 분류 · 비슷한 술로만 채워졌습니다)
+    그래도 모자라면 남은 술로 채웁니다."""
+    picked, per_category, names = [], {}, set()
+    for drink in candidates:
+        if len(picked) == limit:
+            break
+        if per_category.get(drink["category_id"], 0) >= PER_CATEGORY or drink["name"] in names:
+            continue
+        picked.append(drink)
+        per_category[drink["category_id"]] = per_category.get(drink["category_id"], 0) + 1
+        names.add(drink["name"])
+    picked += [d for d in candidates if d not in picked][: limit - len(picked)]
+    return picked
+
+
 def recommend_drinks(answer: dict, limit: int = 6) -> dict:
-    """가장 잘 맞는 분류의 술을 도수가 가까운 순으로 먼저, 모자라면 다음 분류에서 채웁니다."""
+    """술마다 '맛 구조 + 도수' 점수를 매기고, 가장 맞는 분류의 술 두 가지를 먼저, 나머지는 여러 분류에서 고르게 채웁니다."""
     target = abv_target(answer["abv"])
     ranked = rank_categories(answer)
-    drinks = []
+    candidates = []
     for rank, item in enumerate(ranked):
         category = item["category"]
-        in_category = sorted(
-            category["drinks"],
-            key=lambda d: (abv_gap(d["abv"], target) is None, abv_gap(d["abv"], target) or 0, d["no"]),
-        )
-        for drink in in_category:
-            drinks.append({
+        for drink in category["drinks"]:
+            candidates.append({
                 **drink,
                 "category_id": category["id"],
                 "category_name": category["name"],
                 "category_rank": rank + 1,
                 "match": round(item["match"] * 100),  # 맛 구조 일치율(분류 기준)
                 "abv_fit": abv_fit_label(drink["abv"], target),
+                "_score": drink_score(item["order"], drink["abv"], target),
             })
+    # 가장 맞는 분류가 언제나 먼저(맛이 우선) — 그 안에서는 도수가 가까운 순
+    candidates.sort(key=lambda d: (d["category_rank"] != 1, -round(d["_score"], 6), turn_key(answer, d["no"])))
+    drinks = [{k: v for k, v in d.items() if k != "_score"} for d in pick_varied(candidates, limit)]
     best = ranked[0]["category"]
     return {
         "category": {key: best.get(key) for key in ("id", "name", "like", "profile", "aroma", "photo")},
         "category_match": round(ranked[0]["match"] * 100),
         "ranking": [{"id": r["category"]["id"], "name": r["category"]["name"], "match": round(r["match"] * 100)} for r in ranked],
-        "drinks": drinks[:limit],
+        "drinks": drinks,
         "rule": finder_data()["rule"],
         "note": finder_data()["note"],
         "photo_note": finder_data()["photo_note"],

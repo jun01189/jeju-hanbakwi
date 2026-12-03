@@ -165,7 +165,7 @@ function TasteResult({
   return (
     <Loadable {...state}>
       {(res) => {
-        const drink = res.drinks[0]; // 규칙대로 고른 1순위 — 가장 맞는 분류 안에서 도수가 가장 가까운 술
+        const drink = res.drinks[0]; // 규칙대로 고른 1순위 — 가장 맞는 분류 안에서 도수가 가까운 술(비슷하면 맛에 따라 돌아가며)
         return (
           // 넓은 화면(xl)에서는 추천 술 | 판매처를 나란히 둡니다. 판매처는 지도 · 목록을 담아 더 넓게(5:7)
           <div className="space-y-8 xl:grid xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:items-stretch xl:gap-6 xl:space-y-0">
@@ -246,6 +246,25 @@ function TasteResult({
                 <p className="-mt-3 text-[0.6875rem] text-muted">
                   내가 고른 값 / 이 술이 속한 분류의 맛 구조 (0~5)
                 </p>
+
+                {/* 다른 추천 다섯 가지 — 서버가 여러 분류에서 고르게 골라 줍니다(한 분류 두 가지까지) */}
+                {res.drinks.length > 1 && (
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-semibold text-muted">이런 술도 맞아요</p>
+                    <ul className="flex flex-wrap gap-1.5">
+                      {res.drinks.slice(1).map((d) => (
+                        <li
+                          key={d.id}
+                          title={d.category_name}
+                          className="rounded-pill border border-line px-2.5 py-1 text-xs"
+                        >
+                          {d.name}
+                          <span className="text-muted"> · {abvText(d.abv)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div className="mt-auto space-y-1">
                   <DrinkCredit drink={drink} />
