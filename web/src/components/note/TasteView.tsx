@@ -19,6 +19,7 @@ import type {
 } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
 import { SellerFinder } from "./SellerFinder";
+import { SwipeRow } from "./SwipeRow";
 
 const START: NoteTasteAnswer = {
   sweet: 2,
@@ -399,7 +400,7 @@ export function TasteView() {
                     </div>
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-basalt/60 p-8 text-center text-white">
                       <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-gold">
-                        Jeju Sool · 33
+                        Jeju Sool · 29
                       </p>
                       <p className="font-serif text-2xl font-bold">
                         나에게 맞는 제주 술은?
@@ -418,19 +419,23 @@ export function TasteView() {
             <section className="space-y-5">
               <div className="flex items-end justify-between border-b border-ink pb-3">
                 <h2 className="text-2xl font-bold">
-                  취향 분류 8가지 · 제주 술 33종
+                  취향 분류 8가지 · 제주 술 29종
                 </h2>
                 <p className="hidden items-center gap-1 text-xs text-muted md:flex">
                   옆으로 넘겨 보기 <ArrowRight size={14} aria-hidden="true" />
                 </p>
               </div>
-              <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2">
+              <SwipeRow label="취향 분류">
                 {data.categories.map((category, i) => (
                   <article
                     key={category.id}
                     className="w-72 shrink-0 snap-start overflow-hidden rounded-card border border-line bg-surface"
                   >
-                    <div className="relative grid h-36 grid-cols-3 gap-px bg-line">
+                    <div
+                      className="relative grid h-36 gap-px bg-line"
+                      // 술이 두 가지뿐인 분류는 두 칸으로(빈 회색 칸이 남지 않게)
+                      style={{ gridTemplateColumns: `repeat(${Math.min(3, category.drinks.length)}, minmax(0, 1fr))` }}
+                    >
                       {category.drinks.slice(0, 3).map((d) => (
                         <DrinkPhoto key={d.id} drink={d} className="h-36 p-2" />
                       ))}
@@ -484,7 +489,7 @@ export function TasteView() {
                     </div>
                   </article>
                 ))}
-              </div>
+              </SwipeRow>
               <p className="text-xs text-muted">
                 {data.drink_photo_note} {data.note}
               </p>

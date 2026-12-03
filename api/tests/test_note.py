@@ -47,19 +47,20 @@ def test_no_drinking_amount_question_and_no_banned_words():
 
 
 # ---------- ① 취향 찾기 (와인처럼) ----------
-def test_taste_info_has_33_drinks_in_8_categories(client):
+def test_taste_info_has_29_drinks_in_8_categories(client):
     body = client.get("/note/taste").json()
     assert len(body["categories"]) == 8
     drinks = [d for c in body["categories"] for d in c["drinks"]]
-    assert len(drinks) == 33 and [d["no"] for d in drinks] == list(range(1, 34))
+    assert len(drinks) == 29 and [d["no"] for d in drinks] == list(range(1, 30))
+    assert all(c["drinks"] for c in body["categories"])  # 사진 없는 4종을 빼도 빈 분류는 없음
     assert [a["key"] for a in body["axes"]] == ["sweet", "sour", "body", "intensity"]
     assert len(body["abv_levels"]) == 5 and body["filters"]
 
 
 def test_unknown_abv_stays_null_and_other_has_no_profile():
+    """도수를 모르는 술은 지어내지 않고 null — 지금 29종은 모두 도수가 있고, 규칙은 남겨 둡니다."""
     cats = {c["id"]: c for c in note.finder_data()["categories"]}
-    udo = next(d for d in cats["smooth-full"]["drinks"] if d["name"] == "우도 땅콩 생전통주")
-    assert udo["abv"] is None
+    assert note.abv_gap(None, 13) is None and note.abv_fit_label(None, 13)
     assert cats["other"]["profile"] is None
 
 
@@ -112,10 +113,14 @@ def test_rule_abv_reorders_within_category(client):
     assert low["drinks"][0]["abv"] == 25 and high["drinks"][0]["abv"] == 40
 
 
-def test_unknown_abv_goes_last_in_its_category(client):
+def test_unknown_abv_goes_last_in_its_category(monkeypatch, client):
+    """도수를 모르는 술이 생기면 그 분류의 맨 뒤로 갑니다."""
+    data = note.finder_data()
+    cats = [{**c, "drinks": [{**d, "abv": None} if d["name"] == "연하" else d for d in c["drinks"]]} for c in data["categories"]]
+    monkeypatch.setattr(note, "finder_data", lambda: {**data, "categories": cats})
     body = _top(client, **{**BASE, "body": 5, "sweet": 3, "abv": 3})
     names = [d["name"] for d in body["drinks"] if d["category_id"] == "smooth-full"]
-    assert names[-1] in ("우도 땅콩 생전통주", "한바당")
+    assert names[-1] == "연하"
 
 
 def test_other_category_is_never_recommended(client):
@@ -243,14 +248,12 @@ def test_axes_are_named_by_both_ends(client):
 
 
 def test_drink_photos_match_name_and_never_borrow_another_drink(client):
-    """술 사진은 그 술 이름 · 도수와 맞는 더술닷컴 제품만. 못 찾은 술은 사진 없이 까닭을 적습니다."""
+    """술 사진은 그 술 이름 · 도수와 맞는 더술닷컴 제품만. 사진을 못 찾은 4종(만다린 탁주 · 우도 땅콩 생전통주 · 한바당 · 신례명주 마일드)은 목록에서 뺐습니다."""
     body = client.get("/note/taste").json()
     drinks = [d for c in body["categories"] for d in c["drinks"]]
     with_photo = [d for d in drinks if d["photo"]]
     without = [d for d in drinks if not d["photo"]]
-    assert len(with_photo) == 29 and len(without) == 4
-    assert {d["name"] for d in without} == {"만다린 탁주", "우도 땅콩 생전통주", "한바당", "신례명주 마일드"}
-    assert all(d["photo_missing"] for d in without)
+    assert len(with_photo) == 29 and without == []
     for d in with_photo:
         photo = d["photo"]
         assert photo["url"] == f'/drinks/{photo["product_id"]}.jpg'  # 웹에 저장한 복사본
@@ -284,7 +287,7 @@ def test_nearby_places_have_source_phone_and_coords_in_jeju():
 
 
 def test_nearby_drinks_are_names_from_the_taste_list():
-    """양조장마다 적은 술 이름은 취향 찾기 33종 목록에 있는 이름이어야 합니다(지어내지 않음)."""
+    """양조장마다 적은 술 이름은 취향 찾기 29종 목록에 있는 이름이어야 합니다(지어내지 않음)."""
     names = {d["name"] for c in note.finder_data()["categories"] for d in c["drinks"]}
     for place in note.nearby_data()["places"]:
         for drink in place["drinks"]:
