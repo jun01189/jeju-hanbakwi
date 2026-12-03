@@ -237,7 +237,7 @@
 - AI 에게는 질문 · 앞 대화(최대 6개) · 노트 자료(술 이름과 만드는 곳, 양조장, 추천 판매처 7곳, 동네 이름)만 줍니다. 위치 좌표는 주지 않고, 위치를 알면 장소별 "차로 약 N분"만 적어 줍니다.
 - 모델은 `GEMINI_GUIDE_MODEL`(기본 `gemini-3.5-flash-lite`, 일정 짜기의 `GEMINI_MODEL` 과 따로). 무료 키에서 `gemini-3.8-flash` 는 분당 5번 한도에 자주 붐벼(503) 가벼운 모델을 씁니다. 503 이면 1초 뒤 한 번만 다시 묻고, 그래도 안 되면 규칙 방식.
 - 출발점은 사용자가 쓴 동네(이번 질문 → 앞 질문 최근 것부터) → GPS 순. AI 가 고른 동네는 쓰지 않습니다(양조장이 있는 동네를 출발점으로 착각할 수 있어서).
-- AI 는 JSON `{ reply, drink, intent, brewery_ids[], seller_ids[], suggestions[] }` 로 답합니다. 서버가 검사합니다: 자료에 없는 id · 술 이름은 버리고, 카드(양조장 · 판매처)는 서버 자료로 다시 만듭니다.
+- AI 는 JSON `{ reply, drink, intent, brewery_ids[], seller_ids[], spot_ids[], suggestions[] }` 로 답합니다. 관광지는 노트의 관광지 30곳(`brewery_trip.spots`, 양조장 여행과 같은 자료)에서만 고릅니다. 서버가 검사합니다: 자료에 없는 id · 술 이름은 버리고, 카드(양조장 · 판매처)는 서버 자료로 다시 만듭니다.
 - 구매를 물었는데 AI 가 판매처를 고르지 않았고 위치를 알면, '어디서 사나요'와 같은 셈으로 가까운 세 곳을 채웁니다.
 
 | 주소 | 응답 |
@@ -245,7 +245,11 @@
 | `GET /note/guide` | `{ greeting, examples[], notice, privacy }` — 첫 인사와 예시 질문 |
 | `POST /note/guide` | 본문 `{ message(1~200자), drink?(지금 보던 술 이름), lat?, lng?, label?, history?[{role:"user"\|"bot", text(1~400자)}](최대 6개) }` → `GuideReply` |
 
-`GuideReply` = `{ mode("ai" · "rule"), reply, drink, maker, intent("buy" 구매 · "visit" 체험 · "where" 위치 · null), origin{lat, lng, label} \| null, breweries[GuideBrewery], sellers[Seller + {distance_km, travel_min, matched[], reasons[]}], suggestions[], notice }`
+`GuideReply` = `{ mode("ai" · "rule"), reply, drink, maker, intent("buy" 구매 · "visit" 체험 · "where" 위치 · "spots" 근처 관광지 · null), origin{lat, lng, label} \| null, breweries[GuideBrewery], sellers[Seller + {distance_km, travel_min, matched[], reasons[]}], spots[GuideSpot], suggestions[], notice }`
+
+`GuideSpot` = `{ id, name, area, intro, lat, lng, from_name, travel_min }` — `from_name` 에서 차로 약 `travel_min` 분 (기준 장소가 없으면 둘 다 null)
+
+**근처 관광지 (2026-12-03 더함)**: "오메기술 파는 곳 근처 관광지" 처럼 물으면, 그 술을 살 수 있는 곳(직접 파는 양조장 → 빚는 양조장 → 가까운 판매처)이나 말한 동네를 기준으로 가까운 관광지 세 곳을 답합니다. 관광지 낱말("관광지 · 명소 · 볼거리 · 가볼 · 구경 · 여행지 · 놀 곳")이 있으면 구매 · 체험보다 먼저 봅니다.
 
 `GuideBrewery` = `{ id, name, area, address, phone, lat, lng, visiting, activities[라벨], closed_days[], can_buy, travel_min?, distance_km?, booking, source{label, url} }`
 

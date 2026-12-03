@@ -10,7 +10,7 @@ import logging
 import time
 
 from config import settings
-from services import guide, note, sellers
+from services import brewery_trip, guide, note, sellers
 from services.brewery_trip import travel
 from services.plan_ai import add_tokens, extract_json
 
@@ -19,12 +19,14 @@ log = logging.getLogger("guide_ai")
 AI_TIMEOUT_MS = 15_000  # 대화창이라 오래 기다리게 하지 않습니다. 넘으면 규칙 방식으로
 RETRY_WAIT_S = 1  # Gemini 가 잠깐 붐빌 때(503) 한 번만 다시 묻기 전에 기다리는 시간
 MAX_OUTPUT_TOKENS = 800  # 답이 길어지지 않게 (요금도 줄임)
-INTENTS = ("buy", "visit", "where")
+INTENTS = ("buy", "visit", "where", "spots")
 
 # AI 의 역할과 규칙. 답 모양(JSON)은 서버가 검사하므로 여기와 build_reply 를 함께 고칩니다.
 SYSTEM_PROMPT = """너는 '제주 술 이야기 노트'의 술길 안내 도우미다. 제주 전통주 양조장 · 살 수 있는 곳 · 체험을 안내한다.
 규칙:
 - 아래 [노트 자료]에 있는 양조장 · 판매처 · 술만 말한다. 자료에 없는 가게 · 술 · 영업시간 · 가격 · 재고를 지어내지 않는다.
+- 관광지(볼거리 · 명소)는 [노트 자료]의 spots 에서만 고른다. 양조장 · 판매처의 nearby_spot_ids 가 그곳에서 가까운 관광지다.
+  "○○ 파는 곳 근처 관광지"는 그 술을 살 수 있는 곳(can_buy_here 인 양조장, 없으면 빚는 양조장)을 기준으로 고른다.
 - 판매처는 [노트 자료]의 sellers(제주 술을 판다고 확인된 전통주 가게 · 양조장 직판)에서만 고른다. 마트 · 편의점 · 바틀샵은 추천하지 않는다.
 - 가게에 특정 술이 있는지, 체험 예약이 되는지는 자료에 없다. 그런 것은 "전화로 확인해 주세요"라고 말한다.
 - 위치(출발점)를 모르는데 가까운 곳을 물으면 동네 이름을 알려 달라고 한다. travel_min 이 있으면 "차로 약 N분"으로 말할 수 있다.
@@ -33,9 +35,9 @@ SYSTEM_PROMPT = """너는 '제주 술 이야기 노트'의 술길 안내 도우�
 - 한국어 존댓말, reply 는 2~4문장.
 - 설명 없이 JSON 하나만 출력한다:
 {"reply": "답", "drink": "자료에 있는 술 이름 또는 null",
- "intent": "buy | visit | where | null", "brewery_ids": ["양조장 id"], "seller_ids": ["판매처 id"],
- "suggestions": ["사용자가 이어서 물을 만한 짧은 질문 두세 개"]}
-- brewery_ids 와 seller_ids 는 각각 3개 이하, 답에서 말한 곳만 넣는다."""
+ "intent": "buy | visit | where | spots | null", "brewery_ids": ["양조장 id"], "seller_ids": ["판매처 id"],
+ "spot_ids": ["관광지 id"], "suggestions": ["사용자가 이어서 물을 만한 짧은 질문 두세 개(사용자 말투)"]}
+- brewery_ids · seller_ids · spot_ids 는 각각 3개 이하, 답에서 말한 곳만 넣는다. 관광지를 물으면 기준이 된 양조장 · 판매처 id 도 함께 넣는다."""
 
 
 def guide_ask_gemini(system: str, prompt: str) -> tuple[str, dict]:
@@ -77,6 +79,7 @@ def brewery_facts(place: dict, origin: dict | None) -> dict:
     }
     if origin:
         facts["travel_min"] = travel(origin, place)[1]
+    facts["nearby_spot_ids"] = [s["id"] for s in guide.spots_near(place)]
     return facts
 
 
@@ -86,6 +89,7 @@ def seller_facts(seller: dict, origin: dict | None) -> dict:
              "drinks_known": seller["drinks"]}
     if origin:
         facts["travel_min"] = travel(origin, seller)[1]
+    facts["nearby_spot_ids"] = [s["id"] for s in guide.spots_near(seller)]
     return facts
 
 
@@ -96,6 +100,8 @@ def note_context(origin: dict | None) -> dict:
         "drinks": [{"name": name, "maker": maker or None} for name, maker in guide.drink_makers().items()],
         "breweries": [brewery_facts(p, origin) for p in guide.breweries()],
         "sellers": [seller_facts(s, origin) for s in sellers.recommendable()],
+        "spots": [{"id": s["id"], "name": s["name"], "area": s["area"], "intro": s["intro"][:50]}
+                  for s in brewery_trip.trip_data()["spots"]],
     }
 
 
@@ -147,6 +153,20 @@ def build_reply(ai: dict, origin: dict | None) -> dict:
         shop_cards = sellers.recommend(origin["lat"], origin["lng"], [drink] if drink else [], guide.LIMIT,
                                        origin.get("label"))["sellers"]
 
+    # 관광지: 자료에 있는 id 만. 기준 장소(답에 나온 양조장 · 판매처 → 출발점)에서 차로 걸리는 시간을 붙입니다
+    all_spots = {s["id"]: s for s in brewery_trip.trip_data()["spots"]}
+    anchors = cards + shop_cards or ([origin] if origin else [])
+    anchor = anchors[0] if anchors else None
+
+    def nearest(spot: dict) -> dict | None:
+        # 답에 양조장이 둘 이상이면 관광지마다 가장 가까운 곳을 기준으로 (먼 곳에서 잰 시간이 나오지 않게)
+        return min(anchors, key=lambda a: travel(a, spot)[1]) if anchors else None
+
+    spot_ids = list(dict.fromkeys(i for i in ai.get("spot_ids") or [] if i in all_spots))[: guide.LIMIT]
+    spots = [guide.spot_card(all_spots[i], nearest(all_spots[i])) for i in spot_ids]
+    if intent == "spots" and not spots and anchor:
+        spots = guide.spots_near(anchor)
+
     reply = str(ai.get("reply") or "").strip()
     if not reply:
         raise ValueError("AI 답에 reply 가 없습니다.")
@@ -160,6 +180,7 @@ def build_reply(ai: dict, origin: dict | None) -> dict:
         "origin": origin,
         "breweries": cards,
         "sellers": shop_cards,
+        "spots": spots,
         "suggestions": suggestions,
         "notice": data["notice"],
     }

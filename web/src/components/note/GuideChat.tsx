@@ -22,7 +22,12 @@ import {
 import { useAdult } from "@/hooks/useNote";
 import { GUIDE } from "@/lib/brand";
 import { formatMinutes, kakaoToUrl } from "@/lib/note/pure";
-import type { NoteGuideBrewery, NoteGuideReply, NoteSeller } from "@/lib/types";
+import type {
+  NoteGuideBrewery,
+  NoteGuideReply,
+  NoteGuideSpot,
+  NoteSeller,
+} from "@/lib/types";
 
 const SELLER_KIND: Record<NoteSeller["kind"], string> = {
   brewery: "양조장 직판",
@@ -82,6 +87,25 @@ function BreweryItem({ b }: { b: NoteGuideBrewery }) {
   );
 }
 
+function SpotItem({ s }: { s: NoteGuideSpot }) {
+  return (
+    <li className="rounded-card border border-line bg-surface p-3">
+      <p className="flex items-baseline justify-between gap-2">
+        <span className="truncate font-bold">{s.name}</span>
+        {s.travel_min !== null && (
+          <span className="shrink-0 text-xs text-primary">
+            {s.from_name}에서 차로 약 {formatMinutes(s.travel_min)}
+          </span>
+        )}
+      </p>
+      <p className="truncate text-xs text-muted">
+        {s.area} · {s.intro}
+      </p>
+      <PlaceActions place={{ ...s, phone: null }} />
+    </li>
+  );
+}
+
 function SellerItem({ s }: { s: NoteSeller }) {
   return (
     <li className="rounded-card border border-line bg-surface p-3">
@@ -135,6 +159,16 @@ function BotReply({
           <ul className="space-y-1.5">
             {reply.sellers.map((s) => (
               <SellerItem key={s.id} s={s} />
+            ))}
+          </ul>
+        </div>
+      )}
+      {reply.spots.length > 0 && (
+        <div>
+          <p className="mb-1 text-xs font-semibold text-muted">가 볼 만한 곳</p>
+          <ul className="space-y-1.5">
+            {reply.spots.map((s) => (
+              <SpotItem key={s.id} s={s} />
             ))}
           </ul>
         </div>

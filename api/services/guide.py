@@ -8,11 +8,13 @@ AI 를 쓰지 않는 규칙 방식입니다. 질문 글에서 세 가지만 찾�
 자료에 없는 것(가게 재고 · 체험 예약)은 지어내지 않고 "전화로 확인"이라고 답합니다.
 """
 
-from services import note, sellers
-from services.brewery_trip import travel
+from services import brewery_trip, note, sellers
+from services.brewery_trip import nearby_spots, travel
 
 # 하려는 일을 알아보는 낱말. 앞에 있는 일이 먼저 잡힙니다(체험 낱말이 있으면 '양조장'이 있어도 체험).
 INTENT_WORDS = {
+    # 관광지가 맨 앞: "오메기술 파는 곳 근처 관광지"는 '파는'이 있어도 관광지를 묻는 것
+    "spots": ("관광지", "명소", "볼거리", "볼 만한", "가볼", "가 볼", "구경", "여행지", "놀 곳", "놀거리"),
     "visit": ("체험", "시음", "투어", "견학", "예약", "클래스", "빚기", "방문"),
     "buy": ("살 수", "살 곳", "어디서 사", "사요", "사려", "사고", "살까", "사러", "구매", "구입", "파는", "판매", "가게", "바틀샵"),
     "where": ("어디", "위치", "양조장", "만드는", "빚는", "주소"),
@@ -134,6 +136,34 @@ def visit_places(origin: dict | None) -> list[dict]:
     return by_travel(found, origin)[:LIMIT]
 
 
+def spot_card(spot: dict, anchor: dict | None) -> dict:
+    """관광지 카드. anchor(기준 장소)가 있으면 거기서 차로 걸리는 시간을 붙입니다."""
+    minutes = travel(anchor, spot)[1] if anchor else None
+    return {
+        "id": spot["id"], "name": spot["name"], "area": spot["area"], "intro": spot["intro"],
+        "lat": spot["lat"], "lng": spot["lng"],
+        "from_name": (anchor.get("name") or anchor.get("label") or "내 위치") if anchor else None,
+        "travel_min": minutes,
+    }
+
+
+def spots_near(anchor: dict) -> list[dict]:
+    """기준 장소에서 가까운 관광지 세 곳 — 양조장 여행과 같은 자료 · 같은 셈."""
+    return [spot_card(s, anchor) for s in nearby_spots(anchor, brewery_trip.trip_data())][:LIMIT]
+
+
+def spot_anchor(drink: str | None, cards: list[dict], origin: dict | None) -> dict | None:
+    """관광지를 찾을 기준 장소: 그 술을 직접 파는 양조장 → 빚는 양조장 → 동네 근처 판매처 → 동네."""
+    if cards:
+        return next((c for c in cards if c["can_buy"]), cards[0])
+    if origin:
+        nearest = sellers.recommend(origin["lat"], origin["lng"], [drink] if drink else [], 1)["sellers"]
+        if drink and nearest:  # 술을 물었으면 그 술을 살 만한 가까운 가게 근처
+            return nearest[0]
+        return {"lat": origin["lat"], "lng": origin["lng"], "label": origin.get("label")}
+    return None
+
+
 def brewery_sentence(drink: str, maker: str, cards: list[dict]) -> str:
     if not cards:
         if maker:
@@ -163,11 +193,27 @@ def answer(message: str, drink: str | None = None, lat: float | None = None, lng
     intent = find_intent(message) or ("buy" if origin else "where" if drink_name else None)
     maker = drink_makers().get(drink_name, "") if drink_name else None
 
-    lines, cards, shops, suggestions = [], [], [], []
+    lines, cards, shops, spots, suggestions = [], [], [], [], []
 
     if drink_name:
         cards = [brewery_card(p, origin) for p in by_travel(makers_of(drink_name), origin)]
-    if intent == "visit":
+    if intent == "spots":
+        anchor = spot_anchor(drink_name, cards, origin)
+        if anchor:
+            spots = spots_near(anchor)
+            name = anchor.get("name") or anchor.get("label") or "내 위치"
+            if drink_name and cards:
+                where = f"{name}({anchor['area']})"
+                verb = "살 수 있는" if anchor["can_buy"] else "빚는"  # 직접 판다고 확인되지 않은 곳은 '빚는'
+                lines.append(f"{drink_name}{sellers.object_particle(drink_name)} {verb} {where} 근처에서 가 볼 만한 곳이에요.")
+            else:
+                lines.append(f"{name} 근처에서 가 볼 만한 곳이에요.")
+            if "id" in anchor:  # 기준이 양조장 · 가게일 때만
+                lines.append(f"{name}에 들를 때는 영업 여부를 전화로 먼저 확인해 주세요.")
+        else:
+            lines.append("어느 양조장이나 동네 근처인지 알려 주세요. 예: '오메기술 파는 곳 근처 관광지', '애월 근처 볼거리'.")
+            suggestions += ["오메기술 파는 곳 근처 관광지", "애월 근처 볼거리"]
+    elif intent == "visit":
         if drink_name and cards:
             lines.append(brewery_sentence(drink_name, maker, cards))
             if not cards[0]["activities"] and not cards[0]["visiting"]:
@@ -208,6 +254,8 @@ def answer(message: str, drink: str | None = None, lat: float | None = None, lng
         suggestions.append(f"{drink_name} 서귀포 근처에서 살 수 있는 곳")
     if drink_name and intent != "visit":
         suggestions.append(f"{drink_name} 양조장 체험할 수 있어?")
+    if drink_name and intent != "spots":
+        suggestions.append(f"{drink_name} 파는 곳 근처 관광지")
 
     return {
         "reply": " ".join(lines),
@@ -217,6 +265,7 @@ def answer(message: str, drink: str | None = None, lat: float | None = None, lng
         "origin": origin,
         "breweries": cards[:LIMIT],
         "sellers": shops,
+        "spots": spots,
         "suggestions": list(dict.fromkeys(suggestions))[:3],
         "notice": data["notice"],
     }

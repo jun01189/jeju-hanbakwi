@@ -1082,14 +1082,26 @@ class NoteGuideBrewery(BaseModel):
     source: NoteSource
 
 
+class NoteGuideSpot(BaseModel):
+    id: str
+    name: str
+    area: str
+    intro: str
+    lat: float
+    lng: float
+    from_name: str | None  # 이 장소에서
+    travel_min: int | None  # 차로 약 몇 분 (기준 장소가 없으면 None)
+
+
 class NoteGuideReply(BaseModel):
     mode: Literal["ai", "rule"]  # AI(Gemini)가 답했는지, 규칙 방식인지
     reply: str
     drink: str | None
     maker: str | None
-    intent: Literal["buy", "visit", "where"] | None
+    intent: Literal["buy", "visit", "where", "spots"] | None
     origin: NoteNearbyOrigin | None
     breweries: list[NoteGuideBrewery]
     sellers: list[NoteSellerWithTravel]
+    spots: list[NoteGuideSpot] = []
     suggestions: list[str]
     notice: str

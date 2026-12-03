@@ -178,3 +178,55 @@ def test_ai_failure_falls_back_to_rules(client, fake_ai, bad):
 def test_history_is_limited(client):
     turns = [{"role": "user", "text": "a"}] * 7
     assert client.post("/note/guide", json={"message": "a", "history": turns}).status_code == 422
+
+
+# ---------- 근처 관광지 ----------
+def spot_ids() -> set[str]:
+    from services import brewery_trip
+    return {s["id"] for s in brewery_trip.trip_data()["spots"]}
+
+
+def test_spots_near_place_selling_the_drink(client):
+    """'오메기술 파는 곳 근처 관광지' — '파는'이 있어도 관광지를 묻는 것. 오메기술을 직접 파는 제주샘주 근처."""
+    body = ask(client, message="오메기 술 파는 곳 근처 관광지 추천해줘")
+    assert body["intent"] == "spots" and body["drink"] == "오메기술"
+    assert body["breweries"][0]["name"] == "제주샘주" and len(body["spots"]) == 3
+    assert all(s["id"] in spot_ids() and s["from_name"] == "제주샘주" for s in body["spots"])
+    minutes = [s["travel_min"] for s in body["spots"]]
+    assert minutes == sorted(minutes) and "살 수 있는 제주샘주" in body["reply"]
+
+
+def test_spots_near_brewery_that_does_not_sell_says_brews(client):
+    body = ask(client, message="연하 근처 볼거리")  # 이시보 양조장 — 직접 판다는 자료 없음
+    assert body["intent"] == "spots" and "빚는 이시보 양조장" in body["reply"]
+
+
+def test_spots_near_area_and_without_anchor(client):
+    body = ask(client, message="애월 근처 볼거리")
+    assert body["spots"][0]["from_name"] == "애월" and body["breweries"] == []
+    body = ask(client, message="관광지 추천해줘")
+    assert body["spots"] == [] and "어느 양조장이나 동네" in body["reply"]
+
+
+def test_ai_spots_keep_only_note_spots_and_fill_when_missing(client, fake_ai):
+    fake_ai({"reply": "곽지해수욕장이 가까워요.", "intent": "spots", "brewery_ids": ["jeju-saemju"],
+             "spot_ids": ["gwakji-made-up", "fake-spot"]})
+    body = ask(client, message="오메기술 파는 곳 근처 관광지")
+    assert body["mode"] == "ai" and len(body["spots"]) == 3  # 지어낸 id 는 버리고 제주샘주 근처로 채움
+    assert all(s["id"] in spot_ids() and s["from_name"] == "제주샘주" for s in body["spots"])
+
+
+def test_ai_prompt_has_spots_and_nearby_spot_ids(client, fake_ai):
+    fake = fake_ai({"reply": "네", "intent": None})
+    ask(client, message="볼거리")
+    assert '"spots"' in fake.prompts[0] and "nearby_spot_ids" in fake.prompts[0]
+
+
+def test_ai_spot_time_is_from_nearest_place_in_answer(client, fake_ai):
+    """양조장이 둘이면 관광지마다 가까운 양조장에서 잰 시간 (성읍민속마을은 제주샘주가 아니라 고소리술익는집에서)."""
+    from services import brewery_trip
+    seongeup = next(s["id"] for s in brewery_trip.trip_data()["spots"] if "성읍" in s["name"])
+    fake_ai({"reply": "두 곳이 있어요.", "intent": "spots", "brewery_ids": ["jeju-saemju", "gosori"],
+             "spot_ids": [seongeup]})
+    spot = ask(client, message="오메기술 파는 곳 근처 관광지")["spots"][0]
+    assert spot["from_name"] == "제주고소리술익는집" and spot["travel_min"] <= 15

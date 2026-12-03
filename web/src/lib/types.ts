@@ -405,15 +405,26 @@ export type NoteGuideBrewery = {
   booking: string;
   source: { label: string; url: string | null };
 };
+export type NoteGuideSpot = {
+  id: string;
+  name: string;
+  area: string;
+  intro: string;
+  lat: number;
+  lng: number;
+  from_name: string | null; // 이 장소에서
+  travel_min: number | null; // 차로 약 몇 분
+};
 export type NoteGuideReply = {
   mode: "ai" | "rule"; // AI(Gemini)가 답했는지, 규칙 방식인지
   reply: string;
   drink: string | null;
   maker: string | null;
-  intent: "buy" | "visit" | "where" | null;
+  intent: "buy" | "visit" | "where" | "spots" | null;
   origin: { lat: number; lng: number; label: string | null } | null;
   breweries: NoteGuideBrewery[];
   sellers: NoteSeller[];
+  spots: NoteGuideSpot[]; // 근처 관광지 (양조장 여행과 같은 자료)
   suggestions: string[];
   notice: string;
 };
