@@ -371,7 +371,7 @@ export function TasteView() {
                 )}
               </aside>
 
-              <div ref={resultRef} aria-live="polite" className="scroll-mt-28">
+              <div ref={resultRef} aria-live="polite" className="min-w-0 scroll-mt-28">
                 {checked ? (
                   <TasteResult
                     key={JSON.stringify(checked)}

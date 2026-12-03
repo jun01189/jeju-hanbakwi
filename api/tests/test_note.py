@@ -299,7 +299,7 @@ def nearby(client, **body):
 def test_sellers_are_thirty_shops_without_marts_or_bars(client):
     """판매처는 가게 26곳 + 직접 살 수 있는 양조장 4곳. 마트 · 술집은 넣지 않습니다."""
     info = client.get("/note/shops/nearby").json()
-    assert info["total"] == 30 and len(info["start_points"]) >= 4
+    assert len(info["start_points"]) >= 4
     assert "저장하지 않습니다" in info["privacy"] and info["notice"] and info["source_note"]
     sellers = sellers_service.all_sellers()
     assert len({s["id"] for s in sellers}) == 30
@@ -316,8 +316,8 @@ def test_sellers_cover_every_region():
 
 
 def test_sellers_near_me_come_with_travel_and_reasons(client):
-    body = nearby(client, lat=33.5104, lng=126.4914, limit=5)  # 제주공항 근처
-    assert len(body["sellers"]) == 5 and body["total"] == 30 and body["outside_jeju"] is False
+    body = nearby(client, lat=33.5104, lng=126.4914)  # 제주공항 근처, 기본 세 곳
+    assert len(body["sellers"]) == 3 and body["total"] == 7 and body["outside_jeju"] is False
     for s in body["sellers"]:
         assert s["travel_min"] >= 5 and s["distance_km"] > 0 and s["reasons"]
     assert body["sellers"][0]["area"].startswith("제주시")
@@ -336,17 +336,20 @@ def test_object_particle_follows_last_letter():
     assert sellers_service.object_particle("니모메") == "를"
 
 
-def test_sool_shop_beats_slightly_closer_bottle_shop(client):
-    """동문시장 앞: 전통주 가게(제주수울 · 돌코롬마켓)가 바로 옆 와인 가게보다 먼저."""
-    body = nearby(client, lat=33.5126, lng=126.5287, limit=3)
-    kinds = [s["kind"] for s in body["sellers"]]
-    assert kinds[0] in ("sool", "brewery")
+def test_only_jeju_sool_shops_and_breweries_are_recommended(client):
+    """추천은 제주 전통주를 판다고 확인된 전통주 가게 · 양조장 직판 7곳만. 바틀샵 · 맥주 가게는 빼요."""
+    info = client.get("/note/shops/nearby").json()
+    assert info["total"] == 7 and len(info["picks"]) == 7
+    assert {p["kind"] for p in info["picks"]} == {"sool", "brewery"}
+    body = nearby(client, lat=33.25, lng=126.42, limit=10)  # 중문 — 바로 옆이 와인 가게여도
+    assert len(body["sellers"]) == 7
+    assert all(s["kind"] in ("sool", "brewery") and s["jeju_sool"] for s in body["sellers"])
+    assert "bonbon" not in {s["id"] for s in body["sellers"]}  # 제주 술 확인 안 된 전통주 가게도 빼요
 
 
-def test_bottle_shop_without_jeju_sool_says_call_first(client):
-    body = nearby(client, lat=33.25, lng=126.42, limit=10)  # 중문
-    bottle = next(s for s in body["sellers"] if s["kind"] == "bottle" and not s["jeju_sool"])
-    assert "전화로 확인" in bottle["reasons"][0]
+def test_dongmun_market_starts_with_sool_shop(client):
+    body = nearby(client, lat=33.5126, lng=126.5287)  # 동문시장 앞
+    assert body["sellers"][0]["kind"] in ("sool", "brewery")
 
 
 def test_sellers_outside_jeju_is_flagged(client):

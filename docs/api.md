@@ -218,17 +218,14 @@
 
 | 주소 | 응답 |
 |---|---|
-| `GET /note/shops/nearby` | `{ start_points[{id, label, lat, lng}], kind_labels{brewery, sool, bottle}, notice, source_note, privacy, total }` — GPS 를 못 쓸 때 고를 출발점 |
-| `POST /note/shops/nearby` | 본문 `{ lat, lng, limit(1~10, 기본 5), label?, drinks?(취향 결과 술 이름, 최대 6개) }` → `{ origin{lat, lng, label}, outside_jeju, sellers[Seller + {distance_km, travel_min, matched[], reasons[]}], total, kind_labels, notice, source_note }` |
+| `GET /note/shops/nearby` | `{ start_points[{id, label, lat, lng}], kind_labels{brewery, sool, bottle}, notice, source_note, privacy, total, picks[{id, name, area, kind}] }` — GPS 를 못 쓸 때 고를 출발점. `total` · `picks` 는 추천 후보(전통주 가게 · 양조장 직판) |
+| `POST /note/shops/nearby` | 본문 `{ lat, lng, limit(1~10, 기본 3), label?, drinks?(취향 결과 술 이름, 최대 6개) }` → `{ origin{lat, lng, label}, outside_jeju, sellers[Seller + {distance_km, travel_min, matched[], reasons[]}], total, kind_labels, notice, source_note }` |
 
 `Seller` = `{ id, name, kind("brewery" 양조장 직판 · "sool" 전통주 가게 · "bottle" 바틀샵 · 와인샵), area, address, phone, lat, lng, jeju_sool, note, drinks[], kakao_url, source{label, url} }`
 
 - 판매처 30곳: 마트 · 술집 · 도매를 빼고 카카오맵 '주류판매' 장소 가운데 후기 · 블로그 · 태그로 술을 파는 것이 확인된 26곳(`shops.sellers.places`) + 직접 살 수 있다고 확인된 양조장 4곳(`shops.sellers.brewery_shops` → `shops.nearby.places` 의 id). `jeju_sool` 은 제주 전통주가 있다고 확인된 곳만 `true`.
-- 줄 세우기: 차로 걸리는 시간(직선 × 1.3 ÷ 시속 40km, 5분 단위 올림 — 양조장 여행과 같은 셈)에서 "더 맞는 가게" 만큼 빼고 짧은 순.
-  - 취향 술(`drinks`)을 빚는 양조장 직판 −20분 (`matched` 에 그 술 이름)
-  - 전통주 가게 · 양조장 직판 −10분
-  - 제주 술도 있다고 확인된 바틀샵 −5분
-  - 그 밖의 바틀샵 0분 (이유에 "제주 전통주는 전화로 확인")
+- **추천 후보 (2026-12-03 좁힘)**: `kind` 가 전통주 가게(`sool`) · 양조장 직판(`brewery`)이고 `jeju_sool: true` 인 곳만 추천합니다. 바틀샵 · 와인샵 · 수제맥주 가게는 제주 술이 있는지 확실하지 않아 자료로만 두고 추천하지 않습니다.
+- 줄 세우기: 차로 걸리는 시간(직선 × 1.3 ÷ 시속 40km, 5분 단위 올림 — 양조장 여행과 같은 셈)이 짧은 순. 취향 술(`drinks`)을 빚는 양조장 직판은 −20분으로 셉니다(`matched` 에 그 술 이름). 이유(`reasons`)는 한 줄.
 - 위치는 **본문으로** 받고 저장하지 않습니다. 화면은 약 100m 단위로 줄여 보냅니다. 제주 중심에서 80km 넘게 떨어지면 `outside_jeju: true`.
 - 지도는 화면이 카카오 지도 SDK 로 그립니다(키는 `web/.env.local` 의 `NEXT_PUBLIC_KAKAO_MAP_KEY`). 카카오가 막히면 구글 지도 길찾기로 대신 보여 줍니다. 로드뷰는 쓰지 않습니다.
 

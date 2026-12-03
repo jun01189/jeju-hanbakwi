@@ -284,7 +284,8 @@ export type NoteNearbyInfo = {
   notice: string;
   source_note: string;
   privacy: string;
-  total: number;
+  total: number; // 추천 후보(전통주 가게 · 양조장 직판) 수
+  picks: { id: string; name: string; area: string; kind: NoteSellerKind }[];
 };
 export type NoteNearbyQuery = { lat: number; lng: number; limit?: number; label?: string; drinks?: string[] };
 export type NoteNearbyResult = {

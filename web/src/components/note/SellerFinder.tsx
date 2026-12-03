@@ -1,13 +1,12 @@
 "use client";
 
 // 술 사기 — '취향으로 찾기' 결과 술을 내 위치(GPS) 근처에서 살 수 있는 곳. 양조장 체험은 '양조장 여행'이 따로 맡습니다.
-// 서버(POST /note/shops/nearby)가 판매처 30곳 가운데 "차로 가까움 + 확실히 살 수 있는 곳"을 골라 줍니다.
+// 서버(POST /note/shops/nearby)가 제주 술을 확실히 파는 전통주 가게 · 양조장 직판 가운데 가까운 세 곳을 골라 줍니다.
 // 위치는 버튼을 눌렀을 때만 묻고, 약 100m 단위로 줄여 본문으로 보냅니다(저장하지 않음).
 import { useMemo, useState } from "react";
 import {
   ExternalLink,
   LocateFixed,
-  MapPin,
   Navigation,
   Phone,
   Store,
@@ -99,63 +98,44 @@ function SellerCard({
   kindLabel: string;
   onSelect: () => void;
 }) {
+  // 카드는 짧게: 이름 · 종류 · 차로 시간 · 한 줄 이유 · 전화/길찾기. 주소는 길찾기에서 보면 돼 뺍니다.
   return (
     <li
-      className={`rounded-card border bg-surface p-4 transition-colors ${active ? "border-primary shadow-sm" : "border-line"}`}
+      className={`rounded-card border bg-surface px-4 py-3 transition-colors ${active ? "border-primary shadow-sm" : "border-line"}`}
     >
       <button
         type="button"
         aria-pressed={active}
         onClick={onSelect}
-        className="flex w-full items-start justify-between gap-3 text-left"
+        className="flex w-full items-center justify-between gap-3 text-left"
       >
-        <span className="min-w-0">
-          <span className="flex flex-wrap items-center gap-2 text-xs text-muted">
-            <span className="font-serif text-sm text-gold">{index + 1}</span>
-            <span
-              className={`rounded-pill px-2 py-0.5 text-[0.625rem] font-semibold ${KIND_TONE[seller.kind]}`}
-            >
-              {kindLabel}
-            </span>
-            {seller.area}
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="font-serif text-sm text-gold">{index + 1}</span>
+          <span className="truncate font-bold">{seller.name}</span>
+          <span
+            className={`shrink-0 rounded-pill px-2 py-0.5 text-[0.625rem] font-semibold ${KIND_TONE[seller.kind]}`}
+          >
+            {kindLabel}
           </span>
-          <span className="mt-0.5 block text-lg font-bold">{seller.name}</span>
         </span>
-        <span className="shrink-0 text-right">
-          <span className="block font-serif text-xl text-primary">
-            차로 약 {formatMinutes(seller.travel_min)}
-          </span>
-          <span className="text-xs text-muted">
-            {formatDistance(seller.distance_km)}
-          </span>
+        <span className="shrink-0 font-serif text-primary">
+          차로 약 {formatMinutes(seller.travel_min)}
         </span>
       </button>
-      <p className="mt-1 break-keep text-sm">{seller.note}</p>
-      <ul className="mt-2 space-y-1 text-sm">
-        {seller.reasons.map((r) => (
-          <li
-            key={r}
-            className={
-              seller.matched.length
-                ? "font-semibold text-primary"
-                : "text-muted"
-            }
-          >
-            · {r}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 flex items-start gap-1 text-xs text-muted">
-        <MapPin size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
-        <span className="break-keep">{seller.address}</span>
+      <p
+        className={`mt-1 truncate text-sm ${seller.matched.length ? "font-semibold text-primary" : "text-muted"}`}
+      >
+        {seller.reasons[0]} · {seller.area} ·{" "}
+        {formatDistance(seller.distance_km)}
       </p>
-      <div className="mt-3 flex flex-wrap gap-2 text-xs">
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
         {seller.phone && (
           <a
             href={`tel:${seller.phone.replace(/[^0-9]/g, "")}`}
-            className="inline-flex items-center gap-1 rounded-pill border border-line px-3 py-1.5 font-semibold hover:border-primary"
+            aria-label={`${seller.name} 전화 ${seller.phone}`}
+            className="inline-flex items-center gap-1 rounded-pill border border-line px-3 py-1 font-semibold hover:border-primary"
           >
-            <Phone size={12} aria-hidden="true" /> {seller.phone}
+            <Phone size={12} aria-hidden="true" /> 전화
           </a>
         )}
         <a
@@ -169,19 +149,19 @@ function SellerCard({
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-pill bg-olive px-3 py-1.5 font-semibold text-white hover:bg-olive-dark"
+          className="inline-flex items-center gap-1 rounded-pill bg-olive px-3 py-1 font-semibold text-white hover:bg-olive-dark"
         >
-          <Navigation size={12} aria-hidden="true" /> 카카오맵 길찾기
+          <Navigation size={12} aria-hidden="true" /> 길찾기
         </a>
         {seller.source.url && (
           <a
             href={seller.source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-1 py-1.5 text-muted underline-offset-2 hover:underline"
+            title={seller.source.label}
+            className="inline-flex items-center gap-1 px-1 py-1 text-muted underline-offset-2 hover:underline"
           >
-            출처: {seller.source.label}{" "}
-            <ExternalLink size={11} aria-hidden="true" />
+            출처 <ExternalLink size={11} aria-hidden="true" />
           </a>
         )}
       </div>
@@ -202,7 +182,7 @@ function SellerResults({
       postNoteNearby({
         lat: origin.lat,
         lng: origin.lng,
-        limit: 5,
+        limit: 3,
         label: origin.label,
         drinks,
       }),
@@ -228,7 +208,7 @@ function SellerResults({
               </p>
             )}
             <div className="grid gap-4">
-              <ol className="order-2 space-y-3">
+              <ol className="order-2 space-y-2">
                 {res.sellers.map((s, i) => (
                   <SellerCard
                     key={s.id}
@@ -293,10 +273,10 @@ export function SellerFinder({
 
         return (
           <section
-            className="space-y-6 xl:flex xl:flex-col xl:gap-6 xl:space-y-0"
+            className="space-y-6"
             aria-label="내 위치 근처에서 살 수 있는 곳"
           >
-            <div className="space-y-4 rounded-card border border-line bg-surface p-5 shadow-sm md:p-7 xl:flex xl:flex-1 xl:flex-col xl:gap-5 xl:space-y-0">
+            <div className="space-y-4 rounded-card border border-line bg-surface p-5 shadow-sm md:p-7">
               <div className="flex flex-col gap-4">
                 <div className="space-y-1">
                   <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
@@ -311,8 +291,9 @@ export function SellerFinder({
                     {topName}, 내 위치 근처에서 살 수 있는 곳
                   </h2>
                   <p className="text-sm text-muted">
-                    제주 판매처 {data.total}곳 가운데 가깝고 확실히 살 수 있는
-                    다섯 곳을 골라 드려요. 체험은 &lsquo;양조장 여행&rsquo;에서
+                    제주 술을 확실히 파는 {data.kind_labels.sool} ·{" "}
+                    {data.kind_labels.brewery} {data.total}곳 가운데 가까운 세
+                    곳을 골라 드려요. 체험은 &lsquo;양조장 여행&rsquo;에서
                     찾아보세요.
                   </p>
                 </div>
@@ -361,29 +342,38 @@ export function SellerFinder({
                   ))}
                 </div>
               </div>
-              <div className="rounded-card bg-sand p-4 text-sm xl:mt-auto">
+              <div className="rounded-card bg-sand p-4 text-sm">
                 <p className="font-semibold">이렇게 골라 드려요</p>
                 <ul className="mt-2 space-y-1.5 text-muted">
                   <li>
+                    제주 술이 있다고 확인된{" "}
                     <span className="font-semibold text-primary">
-                      {data.kind_labels.brewery} · {data.kind_labels.sool}
-                    </span>{" "}
-                    — 제주 술을 확실히 살 수 있어 조금 멀어도 먼저 보여 드려요.
-                    취향 술을 빚는 양조장이면 맨 앞에 와요.
+                      {data.kind_labels.sool} · {data.kind_labels.brewery}
+                    </span>
+                    만 추천해요. 바틀샵 · 맥주 가게는 빼요.
                   </li>
                   <li>
-                    <span className="font-semibold text-ink">
-                      {data.kind_labels.bottle}
-                    </span>{" "}
-                    — 와인 · 위스키 중심이라 제주 술은 전화로 확인해 주세요.
+                    차로 가까운 순서이고, 취향 술을 빚는 양조장이면 맨 앞에
+                    와요.
                   </li>
-                  <li>같은 조건이면 차로 가까운 곳부터 보여 드려요.</li>
+                </ul>
+                {/* 어떤 곳 가운데서 고르는지 미리 보여 줍니다 */}
+                <ul className="mt-3 flex flex-wrap gap-1.5 text-xs">
+                  {data.picks.map((p) => (
+                    <li
+                      key={p.id}
+                      className="rounded-pill border border-line bg-surface px-2.5 py-1"
+                    >
+                      {p.name}{" "}
+                      <span className="text-muted">
+                        {p.area.split(" · ")[0]}
+                      </span>
+                    </li>
+                  ))}
                 </ul>
                 <p className="mt-3 text-xs text-muted">{data.notice}</p>
               </div>
-              <p className="text-[0.6875rem] text-muted">
-                {data.privacy}
-              </p>
+              <p className="text-[0.6875rem] text-muted">{data.privacy}</p>
             </div>
 
             {origin && <SellerResults origin={origin} drinks={drinks} />}

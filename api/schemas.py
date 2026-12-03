@@ -815,14 +815,15 @@ class NoteNearbyInfo(BaseModel):
     notice: str
     source_note: str
     privacy: str
-    total: int
+    total: int  # 추천 후보(전통주 가게 · 양조장 직판) 수
+    picks: list[dict[str, str]]  # 추천 후보 이름 · 지역 · 종류 {id, name, area, kind}
 
 
 class NoteNearbyQuery(BaseModel):
     """내 위치 + 취향 결과 술. 위치는 URL 에 남지 않도록 본문으로 받습니다(접속 기록에 위치가 찍히지 않게)."""
     lat: float = Field(ge=-90, le=90)
     lng: float = Field(ge=-180, le=180)
-    limit: int = Field(default=5, ge=1, le=10)
+    limit: int = Field(default=3, ge=1, le=10)
     label: str | None = Field(default=None, max_length=30)  # 출발점을 골랐을 때 그 이름
     drinks: list[str] = Field(default=[], max_length=6)  # 취향으로 찾기 결과 술 이름
 
