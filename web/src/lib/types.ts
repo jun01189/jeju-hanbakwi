@@ -445,24 +445,25 @@ export type NoteBreweryTripInfo = {
   notice: string;
   total: number;
 };
+/** 어디에서 찾을지: 현재 내 위치 또는 제주를 크게 나눈 지역 */
+export type NoteTripWhere = "gps" | "jeju-city" | "east" | "west" | "south";
 export type NoteBreweryTripChoice = {
-  /** 차로 갈 수 있는 시간: 30분 · 1시간 · 상관없음 */
-  reach: "near" | "hour" | "any";
+  where: NoteTripWhere;
   purpose: NoteActivity | "any";
   drink: NoteDrinkType | "any";
 };
-/** 출발지는 내 위치(lat, lng)나 출발점 id 중 하나 */
+/** 내 위치로 찾으면 위치(lat, lng)나 출발점 id 중 하나, 지역으로 찾으면 위치를 보내지 않습니다 */
 export type NoteBreweryTripAnswer = NoteBreweryTripChoice &
-  ({ lat: number; lng: number } | { start: string });
+  ({ lat: number; lng: number } | { start: string } | Record<never, never>);
 export type NoteTripBrewery = Omit<
   NoteNearbyPlace,
   "distance_km" | "photos"
 > & { drink_types: NoteDrinkType[] };
 export type NoteBreweryTripVisit = {
   place: NoteTripBrewery;
-  /** 출발지에서 어림 도로 거리 · 시간 */
-  travel_km: number;
-  travel_min: number;
+  /** 출발지에서 어림 도로 거리 · 시간. 지역으로 찾으면 손님 위치를 몰라 null */
+  travel_km: number | null;
+  travel_min: number | null;
   /** 머무는 시간 어림(클래스면 2시간) */
   stay_min: number;
   reasons: string[];
@@ -482,6 +483,8 @@ export type NoteTripSpot = {
 };
 export type NoteBreweryTripPlan = {
   title: string;
+  /** region 이면 거리 · 시간을 보여 주지 않고, 지도에 출발점도 찍지 않습니다 */
+  mode: "gps" | "region";
   start: NoteStartPoint;
   /** 가기 좋은 한 곳 */
   pick: NoteBreweryTripVisit;

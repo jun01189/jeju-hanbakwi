@@ -11,7 +11,8 @@ type Place = Point & { id: string; name: string };
 
 type Props = {
   maps: KakaoMaps;
-  origin: Point & { label?: string };
+  /** 출발점. 없으면(양조장 여행을 지역으로 찾을 때) 출발 표시와 점선을 그리지 않습니다 */
+  origin: (Point & { label?: string }) | null;
   places: Place[];
   selectedId: string | undefined;
   onSelect: (id: string) => void;
@@ -43,10 +44,11 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spo
   useEffect(() => {
     if (!boxRef.current) return;
     if (!mapRef.current) {
-      mapRef.current = new maps.Map(boxRef.current, { center: new maps.LatLng(origin.lat, origin.lng), level: 9 });
+      const center = origin ?? places[0];
+      mapRef.current = new maps.Map(boxRef.current, { center: new maps.LatLng(center.lat, center.lng), level: 9 });
     }
     const bounds = new maps.LatLngBounds();
-    [origin, ...places, ...spots].forEach((p) => bounds.extend(new maps.LatLng(p.lat, p.lng)));
+    [...(origin ? [origin] : []), ...places, ...spots].forEach((p) => bounds.extend(new maps.LatLng(p.lat, p.lng)));
     mapRef.current.setBounds(bounds, 48, 48, 48, 48);
   }, [maps, origin, places, spots]);
 
@@ -58,7 +60,7 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spo
     const add = (o: KakaoOverlay) => drawn.push(o);
 
     const selected = places.find((p) => p.id === selectedId);
-    if (selected) {
+    if (selected && origin) {
       add(
         new maps.Polyline({
           map,
@@ -70,14 +72,16 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spo
         }),
       );
     }
-    add(
-      new maps.CustomOverlay({
-        map,
-        position: new maps.LatLng(origin.lat, origin.lng),
-        content: pin(origin.label ?? "나", "rounded-pill border-2 border-white bg-olive px-2.5 py-1 text-xs font-bold text-white shadow-md"),
-        zIndex: 3,
-      }),
-    );
+    if (origin) {
+      add(
+        new maps.CustomOverlay({
+          map,
+          position: new maps.LatLng(origin.lat, origin.lng),
+          content: pin(origin.label ?? "나", "rounded-pill border-2 border-white bg-olive px-2.5 py-1 text-xs font-bold text-white shadow-md"),
+          zIndex: 3,
+        }),
+      );
+    }
     places.forEach((p, i) => {
       const active = p.id === selectedId;
       add(

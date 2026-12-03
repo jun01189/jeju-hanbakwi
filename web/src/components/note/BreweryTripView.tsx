@@ -1,10 +1,11 @@
 "use client";
 
-// ⑤ 양조장 여행 — 세 가지(차로 얼마나 · 무엇을 · 어떤 술)만 고르고 [내 위치에서 양조장 찾기]를 누르면
-// 지금 위치(GPS)에서 가기 좋은 양조장 한 곳과 다른 후보를 서버(POST /note/brewery-trip)가 골라 줍니다.
-// 위치는 버튼을 눌렀을 때만 묻고 약 100m 단위로 줄여 보냅니다(저장 안 함). GPS 를 못 쓰면 그때만 출발점을 고르게 합니다.
+// ⑤ 양조장 여행 — 세 가지(어디에서 · 무엇을 · 어떤 술)만 고르고 버튼을 누르면
+// 가기 좋은 양조장 한 곳과 다른 후보를 서버(POST /note/brewery-trip)가 골라 줍니다.
+// '현재 내 위치 사용'이면 버튼을 눌렀을 때만 위치를 묻고 약 100m 단위로 줄여 보냅니다(저장 안 함) — 거리 · 시간이 함께 나옵니다.
+// GPS 를 못 쓰면 그때만 출발점을 고르게 합니다. 지역을 고르면 위치를 묻지 않고, 거리 · 시간도 보여 주지 않습니다.
 import { useState } from "react";
-import { LocateFixed } from "lucide-react";
+import { LocateFixed, Search } from "lucide-react";
 import { Loadable } from "@/components/sool/Loadable";
 import { chip } from "@/components/ui";
 import { useApi } from "@/hooks/useApi";
@@ -32,22 +33,31 @@ function TripForm({ info }: { info: NoteBreweryTripInfo }) {
   const { state: geo, locate } = useGeolocation();
   const complete = info.questions.every((q) => choice[q.key]);
 
+  const byGps = choice.where === "gps";
+
   const submit = () => {
     setSubmitted(choice as NoteBreweryTripChoice);
     setStartId(null);
-    locate();
+    if (byGps) locate(); // 지역을 고르면 위치를 묻지 않습니다
   };
 
-  // 출발지: 내 위치를 찾았으면 내 위치, 못 찾았으면 손님이 고른 출발점
-  const origin = geo.status === "ok" ? { lat: geo.lat, lng: geo.lng } : startId ? { start: startId } : null;
+  // 출발지: 지역이면 보내지 않음. 내 위치면 찾은 위치, 못 찾았으면 손님이 고른 출발점
+  const submittedGps = submitted?.where === "gps";
+  const origin = !submittedGps
+    ? {}
+    : geo.status === "ok"
+      ? { lat: geo.lat, lng: geo.lng }
+      : startId
+        ? { start: startId }
+        : null;
 
   return (
     <div className="space-y-8">
       <section className="space-y-5 rounded-card border border-line bg-surface p-5 shadow-sm md:p-8">
         <div className="space-y-1">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Brewery Trip</p>
-          <h2 className="text-xl font-bold">내 위치에서 가기 좋은 양조장</h2>
-          <p className="text-sm text-muted">세 가지만 고르면, 지금 있는 곳에서 가기 좋은 양조장 한 곳과 다른 후보를 골라 드려요.</p>
+          <h2 className="text-xl font-bold">가기 좋은 양조장 찾기</h2>
+          <p className="text-sm text-muted">세 가지만 고르면, 내 위치나 고른 지역에서 가기 좋은 양조장 한 곳과 다른 후보를 골라 드려요.</p>
         </div>
         {info.questions.map((q, index) => (
           <fieldset key={q.key} className="space-y-2">
@@ -72,17 +82,17 @@ function TripForm({ info }: { info: NoteBreweryTripInfo }) {
         ))}
         <button
           type="button"
-          disabled={!complete || geo.status === "locating"}
+          disabled={!complete || (byGps && geo.status === "locating")}
           onClick={submit}
           className="inline-flex items-center gap-2 rounded-pill bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <LocateFixed size={16} aria-hidden="true" />
-          {geo.status === "locating" ? "내 위치 찾는 중…" : "내 위치에서 양조장 찾기"}
+          {byGps ? <LocateFixed size={16} aria-hidden="true" /> : <Search size={16} aria-hidden="true" />}
+          {!byGps ? "이 지역에서 양조장 찾기" : geo.status === "locating" ? "내 위치 찾는 중…" : "내 위치에서 양조장 찾기"}
         </button>
         <p className="text-xs text-muted">{info.notice}</p>
       </section>
 
-      {submitted && "message" in geo && !startId && (
+      {submittedGps && "message" in geo && !startId && (
         <section className="space-y-3 rounded-card border border-line bg-surface p-5">
           <p className="text-sm text-primary-dark">{geo.message}</p>
           <div className="flex flex-wrap gap-2">

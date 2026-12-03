@@ -4,19 +4,24 @@
 // 손님은 보통 양조장을 한 곳만 들르므로 여러 곳을 잇는 시간표는 두지 않습니다.
 // 양조장마다 손님에게 필요한 것: 차로 걸리는 시간 · 고른 까닭 · 할 수 있는 것(출처가 있는 것만)
 // · 휴무 · 빚는 술 · 주소 · 전화(방문 전 확인) · 길찾기.
+// 지역으로 찾았으면(mode=region) 손님 위치를 모르므로 거리 · 시간을 빼고, 길찾기도 도착지만 넘깁니다.
 // 양조장 칸에는 사진을 넣지 않습니다(가게 자체의 자유 이용 사진이 없음). 사진은 '가볼 만한 곳' 명소에만 씁니다.
 // 명소 사진은 위키미디어 공용(CC · 퍼블릭 도메인) — 라이선스를 지키려고 찍은 사람 · 라이선스 · 출처를 사진마다 적습니다.
 import { useMemo, useState } from "react";
 import { Car, ExternalLink, MapPin, Navigation, Phone } from "lucide-react";
 import { useKakaoMaps } from "@/hooks/useKakaoMaps";
-import { directionsEmbedUrl, formatMinutes, kakaoDirectionsUrl } from "@/lib/note/pure";
+import { directionsEmbedUrl, formatMinutes, kakaoDirectionsUrl, kakaoToUrl } from "@/lib/note/pure";
 import type { NoteBreweryTripPlan, NoteBreweryTripVisit, NoteTripSpot } from "@/lib/types";
 import { KakaoNearbyMap } from "./KakaoNearbyMap";
 
 function TripMap({ plan, selectedId, onSelect }: { plan: NoteBreweryTripPlan; selectedId: string; onSelect: (id: string) => void }) {
   const kakao = useKakaoMaps();
   const places = useMemo(() => [plan.pick, ...plan.others].map((v) => v.place), [plan]);
-  const origin = useMemo(() => ({ lat: plan.start.lat, lng: plan.start.lng, label: plan.start.label }), [plan]);
+  // 지역으로 찾았으면 출발점이 없으니 지도에 찍지 않습니다(지역 가운데는 손님 위치가 아님)
+  const origin = useMemo(
+    () => (plan.mode === "gps" ? { lat: plan.start.lat, lng: plan.start.lng, label: plan.start.label } : null),
+    [plan],
+  );
   const spots = plan.spots;
   const selected = places.find((p) => p.id === selectedId) ?? places[0];
 
@@ -24,20 +29,30 @@ function TripMap({ plan, selectedId, onSelect }: { plan: NoteBreweryTripPlan; se
     return <KakaoNearbyMap maps={kakao.maps} origin={origin} places={places} selectedId={selectedId} onSelect={onSelect} spots={spots} />;
   }
   if (kakao.status === "loading") return <div className="h-72 w-full animate-pulse bg-sand lg:h-[26rem]" aria-label="지도 불러오는 중" />;
-  return <iframe title={`${selected.name} 가는 길 지도`} src={directionsEmbedUrl(origin, selected)} className="h-72 w-full lg:h-[26rem]" loading="lazy" />;
+  return <iframe title={`${selected.name} 가는 길 지도`} src={directionsEmbedUrl(origin ?? selected, selected)} className="h-72 w-full lg:h-[26rem]" loading="lazy" />;
 }
 
-/** 출발지에서 차로 걸리는 시간 · 거리 + 머무는 시간 */
+/** 내 위치에서 차로 걸리는 거리 · 시간 + 머무는 시간. 지역으로 찾았으면 머무는 시간만 */
 function TravelLine({ visit }: { visit: NoteBreweryTripVisit }) {
+  const stay = `머무는 시간 약 ${formatMinutes(visit.stay_min)}`;
+  if (visit.travel_km === null || visit.travel_min === null) {
+    return <span className="block text-sm text-muted">{stay}</span>;
+  }
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 text-sm text-primary">
       <Car size={14} aria-hidden="true" />
-      <span className="font-semibold">차로 약 {formatMinutes(visit.travel_min)}</span>
-      <span className="text-muted">
-        {visit.travel_km}km · 머무는 시간 약 {formatMinutes(visit.stay_min)}
+      <span className="font-semibold">
+        {visit.travel_km}km · 차로 약 {formatMinutes(visit.travel_min)}
       </span>
+      <span className="text-muted">{stay}</span>
     </span>
   );
+}
+
+/** 길찾기 주소: 내 위치로 찾았으면 출발지 → 양조장, 지역이면 도착지만(출발지는 카카오맵이 정함) */
+function directionsUrl(plan: NoteBreweryTripPlan, to: { name: string; lat: number; lng: number }): string {
+  if (plan.mode !== "gps") return kakaoToUrl(to);
+  return kakaoDirectionsUrl({ name: plan.start.label, lat: plan.start.lat, lng: plan.start.lng }, to);
 }
 
 function Reasons({ reasons }: { reasons: string[] }) {
@@ -98,7 +113,6 @@ type CardProps = { visit: NoteBreweryTripVisit; plan: NoteBreweryTripPlan; activ
 /** 추천 한 곳 — 손님이 가기 전에 알아야 할 것을 모두 보여 줍니다 */
 function PickCard({ visit, plan, active, onSelect }: CardProps) {
   const p = visit.place;
-  const start = { name: plan.start.label, lat: plan.start.lat, lng: plan.start.lng };
   return (
     <article className={`space-y-3 rounded-card border bg-surface p-4 shadow-sm md:p-5 ${active ? "border-primary" : "border-line"}`}>
       <button type="button" onClick={onSelect} aria-pressed={active} className="block w-full space-y-1.5 text-left">
@@ -143,7 +157,7 @@ function PickCard({ visit, plan, active, onSelect }: CardProps) {
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <a
-          href={kakaoDirectionsUrl(start, p)}
+          href={directionsUrl(plan, p)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 rounded-pill bg-olive px-4 py-2 text-sm font-semibold text-white hover:bg-olive-dark"
@@ -169,7 +183,6 @@ function PickCard({ visit, plan, active, onSelect }: CardProps) {
 /** 다른 후보 — 이름 · 거리 · 고른 까닭 · 전화 · 길찾기만 짧게 */
 function OtherCard({ visit, plan, active, onSelect }: CardProps) {
   const p = visit.place;
-  const start = { name: plan.start.label, lat: plan.start.lat, lng: plan.start.lng };
   return (
     <li className={`space-y-2 rounded-card border bg-surface p-4 ${active ? "border-primary" : "border-line"}`}>
       <button type="button" onClick={onSelect} aria-pressed={active} className="block w-full space-y-1 text-left">
@@ -182,7 +195,7 @@ function OtherCard({ visit, plan, active, onSelect }: CardProps) {
       </button>
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <PhoneLink phone={p.phone} />
-        <a href={kakaoDirectionsUrl(start, p)} target="_blank" rel="noopener noreferrer" className="font-semibold text-olive underline-offset-2 hover:underline">
+        <a href={directionsUrl(plan, p)} target="_blank" rel="noopener noreferrer" className="font-semibold text-olive underline-offset-2 hover:underline">
           카카오맵 길찾기
         </a>
       </div>
@@ -230,7 +243,9 @@ export function BreweryTripResult({ plan }: { plan: NoteBreweryTripPlan }) {
                 ))}
               </ul>
             ) : (
-              <p className="rounded-card bg-sand p-3 text-sm text-muted">이 시간 안에는 다른 양조장이 없어요. 시간을 늘리면 후보가 더 나와요.</p>
+              <p className="rounded-card bg-sand p-3 text-sm text-muted">
+                {plan.mode === "gps" ? "다른 양조장이 없어요." : "이 지역에는 다른 양조장이 없어요. 다른 지역도 골라 보세요."}
+              </p>
             )}
           </div>
         </div>
@@ -239,7 +254,9 @@ export function BreweryTripResult({ plan }: { plan: NoteBreweryTripPlan }) {
           <div className="overflow-hidden rounded-card border border-line bg-surface">
             <TripMap plan={plan} selectedId={selectedId} onSelect={setSelectedId} />
           </div>
-          <p className="mt-2 text-xs text-muted">지도의 번호를 누르면 그 양조장까지 점선으로 보여 줘요. 1이 추천, ★은 가볼 만한 곳이에요.</p>
+          <p className="mt-2 text-xs text-muted">
+            {plan.mode === "gps" ? "지도의 번호를 누르면 그 양조장까지 점선으로 보여 줘요. " : ""}1이 추천, ★은 가볼 만한 곳이에요.
+          </p>
         </div>
       </div>
     </section>

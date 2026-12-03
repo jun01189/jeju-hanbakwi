@@ -137,7 +137,7 @@ def trip(answer: NoteTripAnswer, request: Request, repo=Depends(get_optional_rep
 
 @router.get("/brewery-trip", response_model=NoteBreweryTripInfo)
 def brewery_trip_questions():
-    """양조장 여행 문항(시간 · 하고 싶은 것 · 궁금한 술)과 GPS 를 못 쓸 때의 출발점."""
+    """양조장 여행 문항(어디에서 · 하고 싶은 것 · 궁금한 술)과 GPS 를 못 쓸 때의 출발점."""
     return brewery_trip.info()
 
 

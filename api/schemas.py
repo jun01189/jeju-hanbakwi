@@ -980,18 +980,19 @@ class NoteBreweryTripInfo(BaseModel):
 
 
 class NoteBreweryTripAnswer(BaseModel):
-    """출발지는 내 위치(lat, lng — 화면이 약 100m 단위로 줄여 보냄, 저장 안 함) 또는 출발점 id 중 하나."""
+    """어디에서 찾을지: 내 위치(gps) 또는 지역. 내 위치면 lat, lng(화면이 약 100m 단위로 줄여 보냄, 저장 안 함)
+    또는 GPS 를 못 쓸 때 고른 출발점 id 중 하나가 필요합니다. 지역이면 위치를 받지 않습니다."""
+    where: Literal["gps", "jeju-city", "east", "west", "south"]
     lat: float | None = Field(default=None, ge=-90, le=90)
     lng: float | None = Field(default=None, ge=-180, le=180)
     start: str | None = Field(default=None, min_length=1, max_length=30)
-    reach: Literal["near", "hour", "any"]  # 차로 30분 · 1시간 · 상관없음
     purpose: Literal["class", "tour", "any"]  # 술 사 오기는 '내 위치로 찾기'가 맡아 여기서는 묻지 않음
     drink: Literal["takju", "yakju", "spirit", "fruit", "any"]
 
     @model_validator(mode="after")
     def need_origin(self):
         has_gps = self.lat is not None and self.lng is not None
-        if not has_gps and not self.start:
+        if self.where == "gps" and not has_gps and not self.start:
             raise ValueError("내 위치(lat, lng)나 출발점(start) 중 하나가 필요해요")
         return self
 
@@ -1002,8 +1003,8 @@ class NoteTripBrewery(NoteNearbyPlace):
 
 class NoteBreweryTripVisit(BaseModel):
     place: NoteTripBrewery
-    travel_km: float  # 출발지에서 어림 도로 거리
-    travel_min: int
+    travel_km: float | None  # 출발지에서 어림 도로 거리. 지역으로 찾으면 손님 위치를 몰라 null
+    travel_min: int | None
     stay_min: int  # 머무는 시간 어림(클래스면 2시간)
     reasons: list[str]  # 이 양조장을 고른 까닭
 
@@ -1030,6 +1031,7 @@ class NoteTripSpot(BaseModel):
 
 class NoteBreweryTripPlan(BaseModel):
     title: str
+    mode: Literal["gps", "region"]  # region 이면 화면이 거리 · 시간을 보여 주지 않음
     start: NoteStartPoint
     pick: NoteBreweryTripVisit  # 가기 좋은 한 곳
     others: list[NoteBreweryTripVisit]  # 다른 후보(최대 2곳)

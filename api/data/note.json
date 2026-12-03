@@ -2270,21 +2270,29 @@
   "brewery_trip": {
     "questions": [
       {
-        "key": "reach",
-        "question": "차로 얼마나 갈 수 있나요?",
-        "hint": "양조장은 보통 한 곳만 들르니, 가기 좋은 한 곳과 다른 후보 두 곳을 골라 드려요.",
+        "key": "where",
+        "question": "어디에서 찾을까요?",
+        "hint": "내 위치를 쓰면 차로 걸리는 거리 · 시간을 함께 알려 드려요. 지역을 고르면 그 지역 양조장 가운데에서 골라 드려요(거리 · 시간은 빼요).",
         "options": [
           {
-            "value": "near",
-            "label": "30분 안 · 가까운 곳"
+            "value": "gps",
+            "label": "현재 내 위치 사용"
           },
           {
-            "value": "hour",
-            "label": "1시간 안"
+            "value": "jeju-city",
+            "label": "제주시"
           },
           {
-            "value": "any",
-            "label": "멀어도 괜찮아요"
+            "value": "east",
+            "label": "동부 (조천 · 구좌 · 성산 · 표선)"
+          },
+          {
+            "value": "west",
+            "label": "서부 (애월 · 한림 · 한경 · 대정)"
+          },
+          {
+            "value": "south",
+            "label": "서귀포 · 남부 (중문 · 남원)"
           }
         ]
       },
@@ -2333,6 +2341,32 @@
         ]
       }
     ],
+    "regions": {
+      "jeju-city": {
+        "label": "제주시",
+        "area_prefix": "제주시",
+        "lat": 33.4996,
+        "lng": 126.5312
+      },
+      "east": {
+        "label": "동부",
+        "area_prefix": "동부",
+        "lat": 33.47,
+        "lng": 126.8
+      },
+      "west": {
+        "label": "서부",
+        "area_prefix": "서부",
+        "lat": 33.38,
+        "lng": 126.25
+      },
+      "south": {
+        "label": "서귀포 · 남부",
+        "area_prefix": "남부",
+        "lat": 33.26,
+        "lng": 126.5
+      }
+    },
     "activity_labels": {
       "tasting": "시음",
       "class": "술 빚기 · 클래스",
