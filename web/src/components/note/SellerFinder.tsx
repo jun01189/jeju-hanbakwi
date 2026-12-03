@@ -292,12 +292,13 @@ export function SellerFinder({
               : null;
 
         return (
+          // 넓은 화면(xl)에서는 section 을 풀어(contents) 찾기 판은 결과 위 가로 전체에, 결과는 추천 술 오른쪽에 놓습니다
           <section
-            className="space-y-6"
+            className="space-y-6 xl:contents"
             aria-label="내 위치 근처에서 살 수 있는 곳"
           >
-            <div className="space-y-4 rounded-card border border-line bg-surface p-5 shadow-sm md:p-7">
-              <div className="flex flex-col gap-4">
+            <div className="space-y-4 rounded-card border border-line bg-surface p-5 shadow-sm md:p-7 xl:col-span-2 xl:row-start-1">
+              <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
                 <div className="space-y-1">
                   <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
                     Where to Buy
@@ -323,7 +324,7 @@ export function SellerFinder({
                     locate();
                   }}
                   disabled={geo.status === "locating"}
-                  className="inline-flex items-center justify-center gap-2 self-start rounded-pill bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 self-start rounded-pill bg-primary xl:shrink-0 xl:self-center px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark disabled:opacity-60"
                 >
                   <LocateFixed size={16} aria-hidden="true" />
                   {geo.status === "locating"
@@ -364,7 +365,16 @@ export function SellerFinder({
               <p className="text-[0.6875rem] text-muted">{data.privacy}</p>
             </div>
 
-            {origin && <SellerResults origin={origin} drinks={drinks} />}
+            <div className="xl:col-start-2 xl:row-start-2">
+              {origin ? (
+                <SellerResults origin={origin} drinks={drinks} />
+              ) : (
+                <p className="rounded-card border border-dashed border-line p-8 text-center text-sm text-muted">
+                  [내 위치 근처 판매처 찾기]를 누르거나 출발점을 고르면 가까운
+                  판매처와 지도가 여기에 나타나요.
+                </p>
+              )}
+            </div>
           </section>
         );
       }}
