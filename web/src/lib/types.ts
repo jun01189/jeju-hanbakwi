@@ -231,9 +231,11 @@ export type NoteTripInfo = { questions: NoteQuestion[]; notice: string; source: 
 export type NoteTripAnswer = { style: string; companion: string; season: string };
 export type NoteTripResult = { best: NoteCourse; others: NoteCourse[]; tip: string; notice: string };
 
-// 내 위치에서 가까운 제주 양조장 (/note/shops/nearby)
+// 술 사기 — 취향 술을 내 위치 근처에서 살 수 있는 곳 (/note/shops/nearby)
 export type NoteStartPoint = { id: string; label: string; lat: number; lng: number };
-export type NotePrecision = "building" | "road" | "village";
+export type NoteActivity = "tasting" | "class" | "tour" | "shop";
+export type NoteDrinkType = "takju" | "yakju" | "spirit" | "fruit";
+/** 제주 양조장 한 곳 (양조장 여행 · 판매처 양조장 직판이 함께 씀) */
 export type NoteNearbyPlace = {
   id: string;
   name: string;
@@ -242,37 +244,57 @@ export type NoteNearbyPlace = {
   phone: string;
   lat: number;
   lng: number;
-  precision: NotePrecision;
+  precision: "building" | "road" | "village";
   area: string;
   visiting: boolean;
   drinks: string[];
   source_label: string;
   source_url: string;
-  distance_km: number;
-  /** 이곳에서 빚는 술의 제품 사진(drinks 순서) */
-  photos: { name: string; url: string; credit: string; product_url: string }[];
   /** 출처가 있는 방문 정보만. 비어 있으면 화면이 "전화 확인"으로 안내 */
   activities: NoteActivity[];
   closed_days: string[];
   visit_source: { label: string; url: string | null } | null;
 };
-export type NoteActivity = "tasting" | "class" | "tour" | "shop";
-export type NoteDrinkType = "takju" | "yakju" | "spirit" | "fruit";
+export type NoteSellerKind = "brewery" | "sool" | "bottle";
+export type NoteSeller = {
+  id: string;
+  name: string;
+  kind: NoteSellerKind;
+  area: string;
+  address: string;
+  phone: string | null;
+  lat: number;
+  lng: number;
+  /** 제주 전통주가 있다고 확인된 곳만 true */
+  jeju_sool: boolean;
+  note: string;
+  /** 양조장 직판이면 그곳에서 빚는 술 */
+  drinks: string[];
+  kakao_url: string | null;
+  source: { label: string; url: string | null };
+  distance_km: number;
+  travel_min: number;
+  /** 취향 술 가운데 이곳에서 빚는 술 */
+  matched: string[];
+  reasons: string[];
+};
 export type NoteNearbyInfo = {
   start_points: NoteStartPoint[];
-  precision_labels: Record<NotePrecision, string>;
+  kind_labels: Record<NoteSellerKind, string>;
   notice: string;
+  source_note: string;
   privacy: string;
   total: number;
 };
-export type NoteNearbyQuery = { lat: number; lng: number; limit?: number; label?: string };
+export type NoteNearbyQuery = { lat: number; lng: number; limit?: number; label?: string; drinks?: string[] };
 export type NoteNearbyResult = {
   origin: { lat: number; lng: number; label: string | null };
   outside_jeju: boolean;
-  places: NoteNearbyPlace[];
+  sellers: NoteSeller[];
   total: number;
-  precision_labels: Record<NotePrecision, string>;
+  kind_labels: Record<NoteSellerKind, string>;
   notice: string;
+  source_note: string;
 };
 
 // ── 양조장 여행 (내 위치에서 가기 좋은 양조장 한 곳 + 다른 후보) ──

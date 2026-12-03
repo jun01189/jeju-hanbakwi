@@ -19,14 +19,6 @@ export type KakaoMaps = {
   Polyline: new (opts: { path: KakaoLatLng[]; strokeWeight: number; strokeColor: string; strokeOpacity: number; strokeStyle: string; map?: KakaoMapInstance }) => KakaoOverlay;
   ZoomControl: new () => unknown;
   ControlPosition: { RIGHT: unknown };
-  Roadview: new (el: HTMLElement) => {
-    setPanoId(id: number, pos: KakaoLatLng): void;
-    setViewpoint(view: { pan: number; tilt: number; zoom: number }): void;
-    getPosition(): KakaoLatLng;
-    relayout(): void;
-  };
-  event: { addListener(target: unknown, type: string, handler: () => void): void };
-  RoadviewClient: new () => { getNearestPanoId(pos: KakaoLatLng, radius: number, cb: (panoId: number | null) => void): void };
   load(cb: () => void): void;
 };
 

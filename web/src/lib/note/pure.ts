@@ -53,14 +53,6 @@ export function filterShops(shops: NoteShop[], region: string | null, type: stri
 }
 
 // ── ⑤ 양조장 여행 ──
-/** 한 점에서 다른 점을 바라보는 방향(북쪽 0도, 시계 방향). 로드뷰 카메라를 양조장 쪽으로 돌릴 때 씁니다 */
-export function bearingDeg(from: { lat: number; lng: number }, to: { lat: number; lng: number }): number {
-  const rad = Math.PI / 180;
-  const y = Math.sin((to.lng - from.lng) * rad) * Math.cos(to.lat * rad);
-  const x = Math.cos(from.lat * rad) * Math.sin(to.lat * rad) - Math.sin(from.lat * rad) * Math.cos(to.lat * rad) * Math.cos((to.lng - from.lng) * rad);
-  return (Math.atan2(y, x) / rad + 360) % 360;
-}
-
 /** 분 → "1시간 25분" / "40분" */
 export function formatMinutes(minutes: number): string {
   const h = Math.floor(minutes / 60);
@@ -68,7 +60,7 @@ export function formatMinutes(minutes: number): string {
   return h ? (m ? `${h}시간 ${m}분` : `${h}시간`) : `${m}분`;
 }
 
-// ── 내 위치로 찾기 ──
+// ── 내 위치 (판매처 · 양조장 여행 함께 씀) ──
 /** 위치를 소수 셋째 자리(약 100m)로 줄입니다 — 가까운 곳을 고르기엔 충분하고, 정확한 위치는 서버로 보내지 않기 위해 */
 export function roundCoord(value: number): number {
   return Math.round(value * 1000) / 1000;

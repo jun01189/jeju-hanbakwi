@@ -1,7 +1,7 @@
 "use client";
 
-// 카카오 지도: 출발점(나) + 양조장 번호 표시. 번호를 누르면 그 양조장을 고릅니다.
-// 고른 곳까지 점선을 긋습니다(내 위치로 찾기 · 양조장 여행 함께 씀). 양조장 여행은 가볼 만한 명소(★)도 함께 찍습니다.
+// 카카오 지도: 출발점(나) + 번호 표시(판매처 · 양조장). 번호를 누르면 그곳을 고릅니다.
+// 고른 곳까지 점선을 긋습니다(판매처 찾기 · 양조장 여행 함께 씀). 양조장 여행은 가볼 만한 명소(★)도 함께 찍습니다.
 // 지도 SDK 준비는 useKakaoMaps 가, 계산(거리 · 순서)은 서버가 합니다. 이 파일은 그리기만 합니다.
 import { useEffect, useRef } from "react";
 import type { KakaoMapInstance, KakaoMaps, KakaoOverlay } from "@/lib/kakaoMap";

@@ -7,7 +7,6 @@ import {
   kakaoDirectionsUrl,
   roundCoord,
   formatMinutes,
-  bearingDeg,
   filterProducts,
   filterShops,
   hasFullTaste,
@@ -59,15 +58,7 @@ describe("판매처 필터", () => {
   });
 });
 
-describe("로드뷰 · 이동 시간", () => {
-  it("로드뷰 카메라 방향: 북 0 · 동 90 · 남 180 · 서 270", () => {
-    const here = { lat: 33.4, lng: 126.5 };
-    expect(Math.round(bearingDeg(here, { lat: 33.5, lng: 126.5 }))).toBe(0);
-    expect(Math.round(bearingDeg(here, { lat: 33.4, lng: 126.6 }))).toBe(90);
-    expect(Math.round(bearingDeg(here, { lat: 33.3, lng: 126.5 }))).toBe(180);
-    expect(Math.round(bearingDeg(here, { lat: 33.4, lng: 126.4 }))).toBe(270);
-  });
-
+describe("이동 시간", () => {
   it("분을 시간 · 분으로", () => {
     expect(formatMinutes(40)).toBe("40분");
     expect(formatMinutes(60)).toBe("1시간");

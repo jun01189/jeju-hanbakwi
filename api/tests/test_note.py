@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from services import note
+from services import sellers as sellers_service
 
 WEB_DRINKS = Path(__file__).resolve().parents[2] / "web" / "public" / "drinks"
 
@@ -273,11 +274,8 @@ def test_result_drink_carries_its_own_photo(client):
     assert result["drink_photo_note"]
 
 
-# ---------- 어디서 사나요: 내 위치에서 가까운 양조장 ----------
-def test_nearby_places_have_source_phone_and_coords_in_jeju(client):
-    info = client.get("/note/shops/nearby").json()
-    assert info["total"] == 10 and len(info["start_points"]) >= 4
-    assert "저장하지 않습니다" in info["privacy"]
+# ---------- 제주 양조장 자료 (양조장 여행 · 판매처 양조장 직판이 함께 씀) ----------
+def test_nearby_places_have_source_phone_and_coords_in_jeju():
     for place in note.nearby_data()["places"]:
         assert 33.1 < place["lat"] < 33.6 and 126.1 < place["lng"] < 127.0, place["id"]  # 제주 안
         # 출처는 대부분 더술닷컴, 판매 장소를 바로잡은 곳은 그 주소가 적힌 쪽(예: 곶밭마켓 → 와그)
@@ -293,46 +291,72 @@ def test_nearby_drinks_are_names_from_the_taste_list():
             assert drink in names, (place["id"], drink)
 
 
-def test_nearby_places_carry_matching_drink_photos(client):
-    """양조장 옆 사진은 그곳에서 빚는 술의 사진만 — 이름이 같은 술의 사진만 붙고, 순서도 drinks 그대로."""
-    body = client.post("/note/shops/nearby", json={"lat": 33.38, "lng": 126.55, "limit": 12}).json()
-    for place in body["places"]:
-        assert place["photos"], place["id"]
-        assert [p["name"] for p in place["photos"]] == [d for d in place["drinks"] if d in {p["name"] for p in place["photos"]}]
-        for photo in place["photos"]:
-            assert photo["name"] in place["drinks"]
-            assert photo["url"].startswith("/drinks/") and photo["credit"]
+# ---------- 술 사기: 취향 술을 내 위치 근처에서 살 수 있는 곳 (services/sellers.py) ----------
+def nearby(client, **body):
+    return client.post("/note/shops/nearby", json=body).json()
 
 
-def test_nearby_sorts_by_distance_from_me(client):
-    # 제주공항 근처 → 제주시 안쪽 양조장(백록주가)이 먼저
-    body = client.post("/note/shops/nearby", json={"lat": 33.5104, "lng": 126.4914, "limit": 3}).json()
-    names = [p["name"] for p in body["places"]]
-    assert names[0] == "백록주가" and len(names) == 3
-    distances = [p["distance_km"] for p in body["places"]]
-    assert distances == sorted(distances)
-    assert body["outside_jeju"] is False
+def test_sellers_are_thirty_shops_without_marts_or_bars(client):
+    """판매처는 가게 26곳 + 직접 살 수 있는 양조장 4곳. 마트 · 술집은 넣지 않습니다."""
+    info = client.get("/note/shops/nearby").json()
+    assert info["total"] == 30 and len(info["start_points"]) >= 4
+    assert "저장하지 않습니다" in info["privacy"] and info["notice"] and info["source_note"]
+    sellers = sellers_service.all_sellers()
+    assert len({s["id"] for s in sellers}) == 30
+    for s in sellers:
+        assert 33.1 < s["lat"] < 33.6 and 126.1 < s["lng"] < 127.0, s["id"]  # 제주 안
+        assert s["kind"] in ("brewery", "sool", "bottle") and s["source"]["url"].startswith("https://")
+        assert not any(word in s["name"] for word in ("마트", "편의점", "GS25", "CU ")), s["name"]
 
 
-def test_nearby_east_side_picks_east_breweries(client):
-    # 성산항 근처 → 구좌 · 표선의 동부 양조장이 먼저
-    body = client.post("/note/shops/nearby", json={"lat": 33.474, "lng": 126.933, "limit": 2}).json()
-    assert {p["name"] for p in body["places"]} <= {"술도가 제주바당", "제주고소리술익는집", "술다끄는집"}
+def test_sellers_cover_every_region():
+    """지역별로 골고루 — 제주시 · 동부 · 서부 · 남부에 모두 판매처가 있어야 합니다."""
+    areas = {s["area"].split(" · ")[0] for s in sellers_service.all_sellers()}
+    assert {"제주시", "동부", "서부", "남부"} <= areas
 
 
-def test_nearby_gott_batt_is_its_market_not_the_office(client):
-    """제주곶밭은 술을 파는 곶밭마켓(중문)으로 — 판매하지 않는 제주대학로 사무실 주소로 안내하면 안 됩니다."""
-    body = client.post("/note/shops/nearby", json={"lat": 33.2510, "lng": 126.4120, "limit": 1}).json()  # 중문관광단지
-    first = body["places"][0]
-    assert first["id"] == "gott-batt"
-    assert "일주서로 1262" in first["address"] and "제주대학로" not in first["address"]
+def test_sellers_near_me_come_with_travel_and_reasons(client):
+    body = nearby(client, lat=33.5104, lng=126.4914, limit=5)  # 제주공항 근처
+    assert len(body["sellers"]) == 5 and body["total"] == 30 and body["outside_jeju"] is False
+    for s in body["sellers"]:
+        assert s["travel_min"] >= 5 and s["distance_km"] > 0 and s["reasons"]
+    assert body["sellers"][0]["area"].startswith("제주시")
 
 
-def test_nearby_outside_jeju_is_flagged(client):
-    body = client.post("/note/shops/nearby", json={"lat": 37.5665, "lng": 126.978, "label": "서울"}).json()
+def test_taste_drink_brewery_comes_first_when_close_enough(client):
+    """취향 결과에 '맑은바당'이 있으면, 성산 근처에서는 그 술을 빚는 술도가 제주바당이 맨 앞."""
+    body = nearby(client, lat=33.458, lng=126.942, drinks=["맑은바당", "니모메"])
+    first = body["sellers"][0]
+    assert first["id"] == "jeju-badang" and first["matched"] == ["맑은바당"]
+    assert first["reasons"][0].startswith("취향 술 맑은바당을 빚는 곳")  # 받침 있으면 '을'
+
+
+def test_object_particle_follows_last_letter():
+    assert sellers_service.object_particle("맑은바당") == "을"
+    assert sellers_service.object_particle("니모메") == "를"
+
+
+def test_sool_shop_beats_slightly_closer_bottle_shop(client):
+    """동문시장 앞: 전통주 가게(제주수울 · 돌코롬마켓)가 바로 옆 와인 가게보다 먼저."""
+    body = nearby(client, lat=33.5126, lng=126.5287, limit=3)
+    kinds = [s["kind"] for s in body["sellers"]]
+    assert kinds[0] in ("sool", "brewery")
+
+
+def test_bottle_shop_without_jeju_sool_says_call_first(client):
+    body = nearby(client, lat=33.25, lng=126.42, limit=10)  # 중문
+    bottle = next(s for s in body["sellers"] if s["kind"] == "bottle" and not s["jeju_sool"])
+    assert "전화로 확인" in bottle["reasons"][0]
+
+
+def test_sellers_outside_jeju_is_flagged(client):
+    body = nearby(client, lat=37.5665, lng=126.978, label="서울")
     assert body["outside_jeju"] is True and body["origin"]["label"] == "서울"
 
 
-def test_nearby_rejects_bad_coordinates(client):
+def test_sellers_reject_bad_input(client):
     assert client.post("/note/shops/nearby", json={"lat": 120, "lng": 126.5}).status_code == 422
     assert client.post("/note/shops/nearby", json={"lat": 33.5, "lng": 126.5, "limit": 0}).status_code == 422
+    assert client.post("/note/shops/nearby", json={"lat": 33.5, "lng": 126.5, "drinks": ["a"] * 7}).status_code == 422
+
+

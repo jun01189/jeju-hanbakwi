@@ -16,9 +16,9 @@ const PANEL = "relative overflow-hidden rounded-card";
 const FULL_BLEED = "relative ml-[calc(50%-50cqw)] w-[100cqw]";
 
 const FLOWS = [
-  { no: "01", title: "알다", body: "어렵게 느껴지던 전통주를 좋아하는 계절과 맛, 제주 이야기로 시작합니다.", menus: [0, 1] },
-  { no: "02", title: "찾다", body: "내 위치에서 가까운 제주 양조장과 그곳의 술을 찾아봅니다.", menus: [2] },
-  { no: "03", title: "경험하다", body: "양조장 이야기를 읽고, 내 위치에서 가기 좋은 양조장을 찾아갑니다.", menus: [3, 4] },
+  { no: "01", title: "알다", body: "어렵게 느껴지던 전통주를 맛과 제주 이야기, 양조장의 역사로 알아 갑니다.", menus: [1, 2] },
+  { no: "02", title: "찾다", body: "내 취향에 맞는 술을 찾고, 내 위치 근처에서 그 술을 살 수 있는 곳까지 찾아봅니다.", menus: [0] },
+  { no: "03", title: "경험하다", body: "내 위치에서 가기 좋은 양조장에서 견학 · 클래스를 경험합니다.", menus: [3] },
 ];
 
 const SEASON_ACCENT: Record<string, { dot: string; label: string }> = {
@@ -28,9 +28,8 @@ const SEASON_ACCENT: Record<string, { dot: string; label: string }> = {
 };
 
 const MENU_NOTES = [
-  "맛 구조와 도수로 고르는 나의 제주 술 한 가지",
+  "맛 구조와 도수로 고르는 나의 제주 술 · 내 위치 근처 판매처",
   "꽃술 3종과 푸드페어링 4종의 테이스팅 노트",
-  "내 위치(GPS)에서 가까운 제주 양조장 추천 · 길찾기",
   "탐라와 아락, 고려에서 이어진 증류주의 길",
   "내 위치에서 가기 좋은 양조장 찾기",
 ];

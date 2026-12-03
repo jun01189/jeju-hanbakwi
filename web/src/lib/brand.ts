@@ -8,11 +8,10 @@ export const BRAND = {
   author: "이상용",
 };
 
-/** 기획안 6-1 사이트 구조의 다섯 메뉴 */
+/** 사이트 메뉴. '내 위치로 찾기'는 없애고, 술 사기(판매처)는 '취향으로 찾기' 결과 아래로 옮김 */
 export const NOTE_MENU = [
   { href: "/taste", label: "취향으로 찾기", short: "① 취향", adultOnly: true },
   { href: "/products", label: "맛 프로필", short: "② 맛", adultOnly: true },
-  { href: "/where", label: "내 위치로 찾기", short: "③ 내 위치", adultOnly: true },
-  { href: "/brewery", label: "양조장 이야기", short: "④ 양조장", adultOnly: false },
-  { href: "/trip", label: "양조장 여행", short: "⑤ 여행", adultOnly: true },
+  { href: "/brewery", label: "양조장 이야기", short: "③ 양조장", adultOnly: false },
+  { href: "/trip", label: "양조장 여행", short: "④ 여행", adultOnly: true },
 ] as const;

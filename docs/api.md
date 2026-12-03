@@ -212,18 +212,25 @@
 
 `Course` = `{ id, title, ip, poem, jeju_word{word, meaning}, products, duration, stops[{ name, note, spot: Spot | null }] }`. 정류장은 **DB 에 있는 관광지만** `spot` 으로 이어 붙이고, 없는 곳(양조장 등)은 이름만 둡니다.
 
-### 어디서 사나요 — 내 위치에서 가까운 제주 양조장 (2026-12-02 추가)
+### 어디서 사나요 — 취향 술을 내 위치 근처에서 살 수 있는 곳 (2026-12-03 바뀜)
+
+'내 위치로 찾기'(가까운 양조장) 메뉴를 없애고, **술 사기(판매처)** 와 **양조장 체험(양조장 여행)** 을 나눴습니다. 이 주소는 술 사기만 맡습니다. 웹은 '취향으로 찾기' 결과 아래에서 부릅니다.
 
 | 주소 | 응답 |
 |---|---|
-| `GET /note/shops/nearby` | `{ start_points[{id, label, lat, lng}], precision_labels{building, road, village}, notice, privacy, total }` — GPS 를 못 쓸 때 고를 출발점 |
-| `POST /note/shops/nearby` | 본문 `{ lat, lng, limit(1~12, 기본 5), label? }` → `{ origin{lat, lng, label}, outside_jeju, places[{id, name, address, address_note, phone, lat, lng, precision, area, visiting, drinks[], source_label, source_url, distance_km, photos[{name, url, credit, product_url}]}], total, precision_labels, notice }` |
+| `GET /note/shops/nearby` | `{ start_points[{id, label, lat, lng}], kind_labels{brewery, sool, bottle}, notice, source_note, privacy, total }` — GPS 를 못 쓸 때 고를 출발점 |
+| `POST /note/shops/nearby` | 본문 `{ lat, lng, limit(1~10, 기본 5), label?, drinks?(취향 결과 술 이름, 최대 6개) }` → `{ origin{lat, lng, label}, outside_jeju, sellers[Seller + {distance_km, travel_min, matched[], reasons[]}], total, kind_labels, notice, source_note }` |
 
-- 위치는 **본문으로** 받습니다(URL · 접속 기록에 남지 않게). 서버는 저장하지 않습니다. 화면은 약 100m 단위(소수 셋째 자리)로 줄여 보냅니다.
-- 자료는 `api/data/note.json` 의 `shops.nearby` — 더술닷컴 제품 정보 · '찾아가는 양조장'에 적힌 제주 양조장 12곳의 주소 · 연락처. 좌표는 그 주소를 OpenStreetMap(Nominatim)에서 찾은 값이며 `precision` 으로 정확도(건물 · 도로 · 마을)를 밝힙니다.
-- `distance_km` 는 직선거리. 제주 중심에서 80km 넘게 떨어지면 `outside_jeju: true`.
-- `photos` 는 그 양조장이 빚는 술(`drinks`)의 제품 사진. 취향 찾기 33종에 이름 · 도수를 맞춰 둔 사진만 다시 씁니다(웹 `public/drinks` 복사본).
-- 지도는 화면이 카카오 지도 SDK 로 그립니다(키는 `web/.env.local` 의 `NEXT_PUBLIC_KAKAO_MAP_KEY`). 카카오가 막히면 구글 지도 길찾기로 대신 보여 줍니다.
+`Seller` = `{ id, name, kind("brewery" 양조장 직판 · "sool" 전통주 가게 · "bottle" 바틀샵 · 와인샵), area, address, phone, lat, lng, jeju_sool, note, drinks[], kakao_url, source{label, url} }`
+
+- 판매처 30곳: 마트 · 술집 · 도매를 빼고 카카오맵 '주류판매' 장소 가운데 후기 · 블로그 · 태그로 술을 파는 것이 확인된 26곳(`shops.sellers.places`) + 직접 살 수 있다고 확인된 양조장 4곳(`shops.sellers.brewery_shops` → `shops.nearby.places` 의 id). `jeju_sool` 은 제주 전통주가 있다고 확인된 곳만 `true`.
+- 줄 세우기: 차로 걸리는 시간(직선 × 1.3 ÷ 시속 40km, 5분 단위 올림 — 양조장 여행과 같은 셈)에서 "더 맞는 가게" 만큼 빼고 짧은 순.
+  - 취향 술(`drinks`)을 빚는 양조장 직판 −20분 (`matched` 에 그 술 이름)
+  - 전통주 가게 · 양조장 직판 −10분
+  - 제주 술도 있다고 확인된 바틀샵 −5분
+  - 그 밖의 바틀샵 0분 (이유에 "제주 전통주는 전화로 확인")
+- 위치는 **본문으로** 받고 저장하지 않습니다. 화면은 약 100m 단위로 줄여 보냅니다. 제주 중심에서 80km 넘게 떨어지면 `outside_jeju: true`.
+- 지도는 화면이 카카오 지도 SDK 로 그립니다(키는 `web/.env.local` 의 `NEXT_PUBLIC_KAKAO_MAP_KEY`). 카카오가 막히면 구글 지도 길찾기로 대신 보여 줍니다. 로드뷰는 쓰지 않습니다.
 
 ## 양조장 여행 — 내 위치에서 가기 좋은 양조장 한 곳 (`/note/brewery-trip`)
 

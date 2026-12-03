@@ -11,11 +11,25 @@ import { useApi } from "@/hooks/useApi";
 import { useNoteProducts, useNoteTaste } from "@/hooks/useNote";
 import { postNoteTaste } from "@/lib/api";
 import { filterProducts, type ProductFilter } from "@/lib/note/pure";
-import type { NoteAxisKey, NoteDrink, NoteTasteAnswer, NoteTasteInfo } from "@/lib/types";
+import type {
+  NoteAxisKey,
+  NoteDrink,
+  NoteTasteAnswer,
+  NoteTasteInfo,
+} from "@/lib/types";
 import { ProductCard } from "./ProductCard";
+import { SellerFinder } from "./SellerFinder";
 
-const START: NoteTasteAnswer = { sweet: 2, sour: 2, body: 3, intensity: 3, abv: 2, aroma: "상관없음" };
-const abvText = (abv: number | null) => (abv === null ? "도수 미확인" : `${abv}%`);
+const START: NoteTasteAnswer = {
+  sweet: 2,
+  sour: 2,
+  body: 3,
+  intensity: 3,
+  abv: 2,
+  aroma: "상관없음",
+};
+const abvText = (abv: number | null) =>
+  abv === null ? "도수 미확인" : `${abv}%`;
 const FIT_TONE: Record<string, string> = {
   "도수 딱 맞음": "text-secondary",
   "도수 가까움": "text-secondary/80",
@@ -78,9 +92,15 @@ function DrinkPhoto({
 }) {
   if (!drink.photo) {
     return (
-      <div className={`flex flex-col items-center justify-center gap-1 bg-sand p-3 text-center ${className}`}>
+      <div
+        className={`flex flex-col items-center justify-center gap-1 bg-sand p-3 text-center ${className}`}
+      >
         <span className="text-xs font-semibold text-muted">사진 없음</span>
-        {showMissing && drink.photo_missing && <span className="text-[0.6875rem] text-muted">{drink.photo_missing}</span>}
+        {showMissing && drink.photo_missing && (
+          <span className="text-[0.6875rem] text-muted">
+            {drink.photo_missing}
+          </span>
+        )}
       </div>
     );
   }
@@ -99,82 +119,145 @@ function DrinkPhoto({
 /** 더술닷컴 제품 정보의 사실(제조사 · 종류 · 원재료 · 도수)만 이어 붙인 한 줄 소개. 지어낸 맛 표현은 넣지 않습니다 */
 function introduce(drink: NoteDrink): string {
   const f = drink.facts;
-  if (!f) return "이 술은 더술닷컴에서 같은 이름의 제품을 찾지 못해 제품 정보와 사진을 넣지 않았습니다. 양조장에 확인해 주세요.";
-  const main = f.ingredients?.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 3).join(" · ");
+  if (!f)
+    return "이 술은 더술닷컴에서 같은 이름의 제품을 찾지 못해 제품 정보와 사진을 넣지 않았습니다. 양조장에 확인해 주세요.";
+  const main = f.ingredients
+    ?.split(",")
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .slice(0, 3)
+    .join(" · ");
   const maker = drink.maker ? `${drink.maker}에서 ` : "";
   const what = f.kind ? `${f.kind.split(",")[0].trim()}` : "술";
-  return main ? `${maker}${main} 등으로 빚은 ${abvText(drink.abv)}의 ${what}입니다.` : `${maker}빚은 ${abvText(drink.abv)}의 ${what}입니다.`;
+  return main
+    ? `${maker}${main} 등으로 빚은 ${abvText(drink.abv)}의 ${what}입니다.`
+    : `${maker}빚은 ${abvText(drink.abv)}의 ${what}입니다.`;
 }
 
 function DrinkCredit({ drink }: { drink: NoteDrink }) {
   if (!drink.photo) return null;
   return (
-    <a href={drink.photo.product_url} target="_blank" rel="noopener noreferrer" className="text-[0.6875rem] text-secondary underline-offset-2 hover:underline">
-      사진 · 정보: {drink.photo.credit} — 더술닷컴에서 &lsquo;{drink.photo.listed_name}&rsquo; 보기
+    <a
+      href={drink.photo.product_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-[0.6875rem] text-secondary underline-offset-2 hover:underline"
+    >
+      사진 · 정보: {drink.photo.credit} — 더술닷컴에서 &lsquo;
+      {drink.photo.listed_name}&rsquo; 보기
     </a>
   );
 }
 
 /** [확인]을 누른 순간의 맛 구조로 가장 잘 맞는 술 딱 한 개를 사진과 함께 보여 줍니다 */
-function TasteResult({ answer, info }: { answer: NoteTasteAnswer; info: NoteTasteInfo }) {
-  const state = useApi(`note:taste:${JSON.stringify(answer)}`, () => postNoteTaste(answer));
+function TasteResult({
+  answer,
+  info,
+}: {
+  answer: NoteTasteAnswer;
+  info: NoteTasteInfo;
+}) {
+  const state = useApi(`note:taste:${JSON.stringify(answer)}`, () =>
+    postNoteTaste(answer),
+  );
 
   return (
     <Loadable {...state}>
       {(res) => {
         const drink = res.drinks[0]; // 규칙대로 고른 1순위 — 가장 맞는 분류 안에서 도수가 가장 가까운 술
         return (
-          <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative border-b border-line md:border-b-0 md:border-r">
-              <DrinkPhoto drink={drink} showMissing eager className="aspect-[4/5] w-full p-6 md:aspect-auto md:h-full md:min-h-[440px]" />
-              <span className="absolute left-4 top-4 rounded-pill bg-primary px-3 py-1 text-[0.6875rem] font-semibold text-white">{res.category.name}</span>
-            </div>
-
-            <div className="flex flex-col gap-5 p-6 md:p-8">
-              <div className="space-y-2">
-                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-gold">My Jeju Sool · 맛 구조 일치 {res.category_match}%</p>
-                <h2 className="text-3xl font-bold md:text-4xl">{drink.name}</h2>
-                {drink.maker && <p className="text-sm text-muted">{drink.maker}</p>}
-                <p className="break-keep text-sm leading-relaxed">{introduce(drink)}</p>
-                <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-serif text-2xl text-primary">{abvText(drink.abv)}</span>
-                  <span className={`text-sm ${FIT_TONE[drink.abv_fit] ?? "text-muted"}`}>{drink.abv_fit}</span>
-                </p>
-                <p className="text-sm text-muted">{res.category.like}</p>
+          <div className="space-y-8">
+            <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr]">
+              <div className="relative border-b border-line md:border-b-0 md:border-r">
+                <DrinkPhoto
+                  drink={drink}
+                  showMissing
+                  eager
+                  className="aspect-[4/5] w-full p-6 md:aspect-auto md:h-full md:min-h-[440px]"
+                />
+                <span className="absolute left-4 top-4 rounded-pill bg-primary px-3 py-1 text-[0.6875rem] font-semibold text-white">
+                  {res.category.name}
+                </span>
               </div>
 
-              {drink.facts && (
-                <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1.5 rounded-card bg-sand p-4 text-sm">
-                  <dt className="text-muted">종류</dt>
-                  <dd>{drink.facts.kind ?? "확인 필요"}</dd>
-                  <dt className="text-muted">원재료</dt>
-                  <dd className="break-keep">{drink.facts.ingredients ?? "확인 필요"}</dd>
-                  <dt className="text-muted">용량 · 도수</dt>
-                  <dd>
-                    {drink.facts.volume ?? "확인 필요"} · {abvText(drink.abv)}
-                  </dd>
-                </dl>
-              )}
+              <div className="flex flex-col gap-5 p-6 md:p-8">
+                <div className="space-y-2">
+                  <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-gold">
+                    My Jeju Sool · 맛 구조 일치 {res.category_match}%
+                  </p>
+                  <h2 className="text-3xl font-bold md:text-4xl">
+                    {drink.name}
+                  </h2>
+                  {drink.maker && (
+                    <p className="text-sm text-muted">{drink.maker}</p>
+                  )}
+                  <p className="break-keep text-sm leading-relaxed">
+                    {introduce(drink)}
+                  </p>
+                  <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="font-serif text-2xl text-primary">
+                      {abvText(drink.abv)}
+                    </span>
+                    <span
+                      className={`text-sm ${FIT_TONE[drink.abv_fit] ?? "text-muted"}`}
+                    >
+                      {drink.abv_fit}
+                    </span>
+                  </p>
+                  <p className="text-sm text-muted">{res.category.like}</p>
+                </div>
 
-              <dl className="divide-y divide-line border-y border-line text-sm">
-                {info.axes.map((axis) => (
-                  <div key={axis.key} className="flex items-center justify-between gap-3 py-2">
-                    <dt className="text-muted">{axis.label}</dt>
-                    <dd className="font-serif">
-                      <span className="text-primary">{answer[axis.key as NoteAxisKey]}</span>
-                      <span className="text-muted"> / {res.category.profile[axis.key as NoteAxisKey]}</span>
+                {drink.facts && (
+                  <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1.5 rounded-card bg-sand p-4 text-sm">
+                    <dt className="text-muted">종류</dt>
+                    <dd>{drink.facts.kind ?? "확인 필요"}</dd>
+                    <dt className="text-muted">원재료</dt>
+                    <dd className="break-keep">
+                      {drink.facts.ingredients ?? "확인 필요"}
                     </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="-mt-3 text-[0.6875rem] text-muted">내가 고른 값 / 이 술이 속한 분류의 맛 구조 (0~5)</p>
+                    <dt className="text-muted">용량 · 도수</dt>
+                    <dd>
+                      {drink.facts.volume ?? "확인 필요"} · {abvText(drink.abv)}
+                    </dd>
+                  </dl>
+                )}
 
-              <div className="mt-auto space-y-1">
-                <DrinkCredit drink={drink} />
-                <p className="text-[0.625rem] text-muted">{res.drink_photo_note}</p>
+                <dl className="divide-y divide-line border-y border-line text-sm">
+                  {info.axes.map((axis) => (
+                    <div
+                      key={axis.key}
+                      className="flex items-center justify-between gap-3 py-2"
+                    >
+                      <dt className="text-muted">{axis.label}</dt>
+                      <dd className="font-serif">
+                        <span className="text-primary">
+                          {answer[axis.key as NoteAxisKey]}
+                        </span>
+                        <span className="text-muted">
+                          {" "}
+                          / {res.category.profile[axis.key as NoteAxisKey]}
+                        </span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="-mt-3 text-[0.6875rem] text-muted">
+                  내가 고른 값 / 이 술이 속한 분류의 맛 구조 (0~5)
+                </p>
+
+                <div className="mt-auto space-y-1">
+                  <DrinkCredit drink={drink} />
+                  <p className="text-[0.625rem] text-muted">
+                    {res.drink_photo_note}
+                  </p>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+            <SellerFinder
+              drinks={res.drinks.map((d) => d.name)}
+              topName={drink.name}
+            />
+          </div>
         );
       }}
     </Loadable>
@@ -189,14 +272,21 @@ export function TasteView() {
   const [filter, setFilter] = useState<ProductFilter>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  const set = (key: keyof NoteTasteAnswer, value: number | string) => setAnswer((prev) => ({ ...prev, [key]: value }));
-  const changed = checked !== null && JSON.stringify(checked) !== JSON.stringify(answer);
+  const set = (key: keyof NoteTasteAnswer, value: number | string) =>
+    setAnswer((prev) => ({ ...prev, [key]: value }));
+  const changed =
+    checked !== null && JSON.stringify(checked) !== JSON.stringify(answer);
 
   const check = () => {
     setChecked(answer);
     // 휴대폰처럼 결과가 아래에 놓이는 화면에서는 결과 위치로 부드럽게 내려갑니다
     if (window.matchMedia("(max-width: 1023px)").matches) {
-      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      requestAnimationFrame(() =>
+        resultRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        }),
+      );
     }
   };
 
@@ -237,7 +327,10 @@ export function TasteView() {
                     min={1}
                     max={5}
                     value={answer.abv}
-                    shown={data.abv_levels.find((l) => l.level === answer.abv)?.label ?? ""}
+                    shown={
+                      data.abv_levels.find((l) => l.level === answer.abv)
+                        ?.label ?? ""
+                    }
                     onChange={(v) => set("abv", v)}
                   />
                 </div>
@@ -252,7 +345,9 @@ export function TasteView() {
                         aria-pressed={answer.aroma === type}
                         onClick={() => set("aroma", type)}
                         className={`rounded-pill border px-3 py-1 text-xs transition-colors ${
-                          answer.aroma === type ? "border-primary bg-primary text-white" : "border-line text-muted hover:border-primary hover:text-ink"
+                          answer.aroma === type
+                            ? "border-primary bg-primary text-white"
+                            : "border-line text-muted hover:border-primary hover:text-ink"
                         }`}
                       >
                         {type}
@@ -268,26 +363,50 @@ export function TasteView() {
                 >
                   <Sparkles size={16} aria-hidden="true" /> 나의 맛 구조 확인
                 </button>
-                {changed && <p className="text-center text-xs text-primary">값이 바뀌었어요. 다시 확인해 보세요.</p>}
+                {changed && (
+                  <p className="text-center text-xs text-primary">
+                    값이 바뀌었어요. 다시 확인해 보세요.
+                  </p>
+                )}
               </aside>
 
               <div ref={resultRef} aria-live="polite" className="scroll-mt-28">
                 {checked ? (
-                  <TasteResult key={JSON.stringify(checked)} answer={checked} info={data} />
+                  <TasteResult
+                    key={JSON.stringify(checked)}
+                    answer={checked}
+                    info={data}
+                  />
                 ) : (
                   <div className="relative overflow-hidden rounded-card border border-line bg-basalt">
-                    <div className="grid grid-cols-3 gap-px opacity-80" aria-hidden="true">
+                    <div
+                      className="grid grid-cols-3 gap-px opacity-80"
+                      aria-hidden="true"
+                    >
                       {data.categories
-                        .flatMap((c) => c.drinks.filter((d) => d.photo).slice(0, 1))
+                        .flatMap((c) =>
+                          c.drinks.filter((d) => d.photo).slice(0, 1),
+                        )
                         .slice(0, 6)
                         .map((d) => (
-                          <DrinkPhoto key={d.id} drink={d} className="aspect-square w-full p-3" />
+                          <DrinkPhoto
+                            key={d.id}
+                            drink={d}
+                            className="aspect-square w-full p-3"
+                          />
                         ))}
                     </div>
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-basalt/60 p-8 text-center text-white">
-                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-gold">Jeju Sool · 33</p>
-                      <p className="font-serif text-2xl font-bold">나에게 맞는 제주 술은?</p>
-                      <p className="text-sm text-white/80">왼쪽에서 맛 구조를 고르고 [나의 맛 구조 확인]을 눌러 보세요.</p>
+                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-gold">
+                        Jeju Sool · 33
+                      </p>
+                      <p className="font-serif text-2xl font-bold">
+                        나에게 맞는 제주 술은?
+                      </p>
+                      <p className="text-sm text-white/80">
+                        왼쪽에서 맛 구조를 고르고 [나의 맛 구조 확인]을 눌러
+                        보세요.
+                      </p>
                     </div>
                   </div>
                 )}
@@ -297,14 +416,19 @@ export function TasteView() {
             {/* ── 취향 분류 8가지 — 가로로 넘겨 보기 ── */}
             <section className="space-y-5">
               <div className="flex items-end justify-between border-b border-ink pb-3">
-                <h2 className="text-2xl font-bold">취향 분류 8가지 · 제주 술 33종</h2>
+                <h2 className="text-2xl font-bold">
+                  취향 분류 8가지 · 제주 술 33종
+                </h2>
                 <p className="hidden items-center gap-1 text-xs text-muted md:flex">
                   옆으로 넘겨 보기 <ArrowRight size={14} aria-hidden="true" />
                 </p>
               </div>
               <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2">
                 {data.categories.map((category, i) => (
-                  <article key={category.id} className="w-72 shrink-0 snap-start overflow-hidden rounded-card border border-line bg-surface">
+                  <article
+                    key={category.id}
+                    className="w-72 shrink-0 snap-start overflow-hidden rounded-card border border-line bg-surface"
+                  >
                     <div className="relative grid h-36 grid-cols-3 gap-px bg-line">
                       {category.drinks.slice(0, 3).map((d) => (
                         <DrinkPhoto key={d.id} drink={d} className="h-36 p-2" />
@@ -315,27 +439,46 @@ export function TasteView() {
                     </div>
                     <div className="space-y-3 p-4">
                       <div>
-                        <h3 className="font-serif font-bold leading-snug">{category.name}</h3>
-                        <p className="mt-1 text-xs text-muted">{category.like}</p>
+                        <h3 className="font-serif font-bold leading-snug">
+                          {category.name}
+                        </h3>
+                        <p className="mt-1 text-xs text-muted">
+                          {category.like}
+                        </p>
                       </div>
                       <ul className="divide-y divide-line text-sm">
                         {category.drinks.map((drink) => (
-                          <li key={drink.id} className="flex justify-between gap-2 py-1.5">
+                          <li
+                            key={drink.id}
+                            className="flex justify-between gap-2 py-1.5"
+                          >
                             <span className="truncate">{drink.name}</span>
-                            <span className={`shrink-0 text-xs ${drink.abv === null ? "text-primary-dark" : "text-muted"}`}>{abvText(drink.abv)}</span>
+                            <span
+                              className={`shrink-0 text-xs ${drink.abv === null ? "text-primary-dark" : "text-muted"}`}
+                            >
+                              {abvText(drink.abv)}
+                            </span>
                           </li>
                         ))}
                       </ul>
                       {category.profile ? (
                         <button
                           type="button"
-                          onClick={() => setAnswer((prev) => ({ ...prev, ...category.profile!, aroma: category.aroma ?? "상관없음" }))}
+                          onClick={() =>
+                            setAnswer((prev) => ({
+                              ...prev,
+                              ...category.profile!,
+                              aroma: category.aroma ?? "상관없음",
+                            }))
+                          }
                           className="w-full rounded-pill border border-line py-1.5 text-xs font-semibold hover:border-primary hover:text-primary"
                         >
                           이 맛 구조로 맞추기
                         </button>
                       ) : (
-                        <p className="text-center text-xs text-primary-dark">맛 정보 확인 중 · 추천 제외</p>
+                        <p className="text-center text-xs text-primary-dark">
+                          맛 정보 확인 중 · 추천 제외
+                        </p>
                       )}
                     </div>
                   </article>
@@ -350,14 +493,25 @@ export function TasteView() {
             <section className="space-y-4">
               <h2 className="text-2xl font-bold">탐라아라길 제품 둘러보기</h2>
               <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
-                <button type="button" onClick={() => setFilter(null)} className={chip(filter === null)}>
+                <button
+                  type="button"
+                  onClick={() => setFilter(null)}
+                  className={chip(filter === null)}
+                >
                   전체
                 </button>
                 {data.filters.flatMap((group) =>
                   group.values.map((value) => {
-                    const active = filter?.axis === group.axis && filter.value === value;
+                    const active =
+                      filter?.axis === group.axis && filter.value === value;
                     return (
-                      <button key={`${group.axis}-${value}`} type="button" aria-pressed={active} onClick={() => setFilter({ axis: group.axis, value })} className={chip(active)}>
+                      <button
+                        key={`${group.axis}-${value}`}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setFilter({ axis: group.axis, value })}
+                        className={chip(active)}
+                      >
                         {value}
                       </button>
                     );
@@ -368,7 +522,9 @@ export function TasteView() {
                 {(list) => {
                   const shown = filterProducts(list, filter);
                   return shown.length === 0 ? (
-                    <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">이 태그의 제품이 없어요.</p>
+                    <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
+                      이 태그의 제품이 없어요.
+                    </p>
                   ) : (
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                       {shown.map((p) => (

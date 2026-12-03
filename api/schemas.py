@@ -809,33 +809,46 @@ class NoteNearbyPlace(BaseModel):
 
 
 class NoteNearbyInfo(BaseModel):
-    """GPS 를 쓰지 못할 때 고를 수 있는 출발점과 안내 문구."""
+    """판매처 찾기 — GPS 를 쓰지 못할 때 고를 수 있는 출발점과 안내 문구."""
     start_points: list[NoteStartPoint]
-    precision_labels: dict[str, str]
+    kind_labels: dict[str, str]
     notice: str
+    source_note: str
     privacy: str
     total: int
 
 
 class NoteNearbyQuery(BaseModel):
-    """내 위치. URL 에 남지 않도록 본문으로 받습니다(접속 기록에 위치가 찍히지 않게)."""
+    """내 위치 + 취향 결과 술. 위치는 URL 에 남지 않도록 본문으로 받습니다(접속 기록에 위치가 찍히지 않게)."""
     lat: float = Field(ge=-90, le=90)
     lng: float = Field(ge=-180, le=180)
-    limit: int = Field(default=5, ge=1, le=12)
+    limit: int = Field(default=5, ge=1, le=10)
     label: str | None = Field(default=None, max_length=30)  # 출발점을 골랐을 때 그 이름
+    drinks: list[str] = Field(default=[], max_length=6)  # 취향으로 찾기 결과 술 이름
 
 
-class NoteNearbyDrinkPhoto(BaseModel):
-    """양조장이 빚는 술의 제품 사진 (취향 찾기 33종에 맞춰 둔 사진을 다시 씀)."""
+class NoteSeller(BaseModel):
+    """술을 살 수 있는 곳. 마트 · 술집은 넣지 않습니다. 재고는 전화로 확인."""
+    id: str
     name: str
-    url: str
-    credit: str
-    product_url: str
+    kind: Literal["brewery", "sool", "bottle"]  # 양조장 직판 · 전통주 가게 · 바틀샵(와인샵)
+    area: str
+    address: str
+    phone: str | None = None
+    lat: float
+    lng: float
+    jeju_sool: bool  # 제주 전통주가 있다고 확인된 곳만 true
+    note: str
+    drinks: list[str] = []  # 양조장 직판이면 그곳에서 빚는 술
+    kakao_url: str | None = None
+    source: NoteSource
 
 
-class NoteNearbyPlaceWithDistance(NoteNearbyPlace):
+class NoteSellerWithTravel(NoteSeller):
     distance_km: float
-    photos: list[NoteNearbyDrinkPhoto]  # drinks 순서대로. 사진이 없는 술은 빠짐
+    travel_min: int
+    matched: list[str]  # 취향 술 가운데 이곳에서 빚는 술
+    reasons: list[str]
 
 
 class NoteNearbyOrigin(BaseModel):
@@ -847,10 +860,11 @@ class NoteNearbyOrigin(BaseModel):
 class NoteNearbyResult(BaseModel):
     origin: NoteNearbyOrigin
     outside_jeju: bool  # 제주에서 멀리 있으면 true — 화면이 안내 문구를 보여 줌
-    places: list[NoteNearbyPlaceWithDistance]
+    sellers: list[NoteSellerWithTravel]
     total: int
-    precision_labels: dict[str, str]
+    kind_labels: dict[str, str]
     notice: str
+    source_note: str
 
 
 class NoteShops(BaseModel):

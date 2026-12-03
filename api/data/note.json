@@ -580,6 +580,491 @@
       },
       "notice": "양조장에서 직접 사고 · 둘러볼 수 있는지는 곳마다 다릅니다. 가기 전에 꼭 전화로 확인해 주세요. 거리는 직선거리이며, 위치는 더술닷컴 주소를 카카오 주소 검색으로 찾은 좌표입니다.",
       "privacy": "내 위치는 가까운 곳을 계산하는 데만 쓰고 저장하지 않습니다(약 100m 단위로 줄여 보냄)."
+    },
+    "sellers": {
+      "kind_labels": {
+        "brewery": "양조장 직판",
+        "sool": "전통주 가게",
+        "bottle": "바틀샵 · 와인샵"
+      },
+      "brewery_shops": [
+        "jeju-saemju",
+        "gosori",
+        "jeju-badang",
+        "gott-batt"
+      ],
+      "notice": "재고 · 영업시간은 가게마다 다르고 자주 바뀌어요. 가기 전에 꼭 전화로 확인해 주세요. 운전하는 분은 시음하지 않습니다.",
+      "source_note": "가게 목록은 마트 · 술집을 빼고, 카카오맵에서 '주류판매'로 등록되고 후기 · 블로그 · 태그로 술을 파는 것이 확인된 곳만 골랐어요(2026-12-03 기준). 양조장 직판은 '양조장 여행'과 같은 자료예요.",
+      "places": [
+        {
+          "id": "jeju-suul",
+          "name": "제주수울",
+          "kind": "sool",
+          "area": "제주시 · 시내",
+          "address": "제주특별자치도 제주시 서문로 72-1",
+          "phone": "0507-1419-3023",
+          "lat": 33.51204,
+          "lng": 126.51866,
+          "jeju_sool": true,
+          "note": "제주 전통주 전문점 — 고소리술 · 오메기술 등을 시음하고 고를 수 있어요",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/79871969",
+          "source": {
+            "label": "한국관광 정보 (ktriptips)",
+            "url": "https://www.ktriptips.com/kor/shopping/2953017"
+          }
+        },
+        {
+          "id": "dolkorom",
+          "name": "돌코롬마켓",
+          "kind": "sool",
+          "area": "제주시 · 동문시장",
+          "address": "제주특별자치도 제주시 동문로4길 14",
+          "phone": "010-9865-7100",
+          "lat": 33.51233,
+          "lng": 126.52765,
+          "jeju_sool": true,
+          "note": "동문시장 근처 제주 전통주 · 수제맥주 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1542034170",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1542034170"
+          }
+        },
+        {
+          "id": "mandeok",
+          "name": "만덕양조",
+          "kind": "brewery",
+          "area": "제주시 · 시내",
+          "address": "제주특별자치도 제주시 연무정동길 22-1",
+          "phone": "0502-5553-2294",
+          "lat": 33.51544,
+          "lng": 126.53527,
+          "jeju_sool": true,
+          "note": "제주 막걸리 '만덕7'을 빚어 파는 곳",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/215842927",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/215842927"
+          }
+        },
+        {
+          "id": "jusang-be",
+          "name": "주류상회Be 제주점",
+          "kind": "bottle",
+          "area": "제주시 · 시내",
+          "address": "제주특별자치도 제주시 연삼로 498",
+          "phone": "010-8991-4754",
+          "lat": 33.50002,
+          "lng": 126.54297,
+          "jeju_sool": true,
+          "note": "와인 · 위스키와 제주 술을 함께 파는 바틀샵",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1755726403",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1755726403"
+          }
+        },
+        {
+          "id": "winechanggo-dongmun",
+          "name": "와인창고 동문시장점",
+          "kind": "bottle",
+          "area": "제주시 · 동문시장",
+          "address": "제주특별자치도 제주시 동문로4길 3",
+          "phone": "010-4828-3782",
+          "lat": 33.51262,
+          "lng": 126.5287,
+          "jeju_sool": false,
+          "note": "동문시장 앞 와인 · 위스키 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/742419996",
+          "source": {
+            "label": "한국관광 정보 (ktriptips)",
+            "url": "https://www.ktriptips.com/eng/shopping/4031930"
+          }
+        },
+        {
+          "id": "winechanggo-main",
+          "name": "와인창고 본점",
+          "kind": "bottle",
+          "area": "제주시 · 시내",
+          "address": "제주특별자치도 제주시 연북로 424",
+          "phone": "064-900-3782",
+          "lat": 33.47981,
+          "lng": 126.52657,
+          "jeju_sool": false,
+          "note": "창고형 주류 가게 — 와인 · 위스키 · 사케",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1314747459",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1314747459"
+          }
+        },
+        {
+          "id": "bangbang",
+          "name": "뱅뱅 와인마켓",
+          "kind": "bottle",
+          "area": "제주시 · 공항 근처",
+          "address": "제주특별자치도 제주시 사평2길 9",
+          "phone": null,
+          "lat": 33.49214,
+          "lng": 126.51041,
+          "jeju_sool": false,
+          "note": "공항 근처 창고형 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1749347627",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1749347627"
+          }
+        },
+        {
+          "id": "dionystore",
+          "name": "디오니스토어 제주점",
+          "kind": "bottle",
+          "area": "제주시 · 공항 근처",
+          "address": "제주특별자치도 제주시 도령로 129",
+          "phone": "064-747-5243",
+          "lat": 33.49299,
+          "lng": 126.49078,
+          "jeju_sool": false,
+          "note": "공항 근처 와인 전문점",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/867904690",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/867904690"
+          }
+        },
+        {
+          "id": "nangman",
+          "name": "낭만와인샵",
+          "kind": "bottle",
+          "area": "제주시 · 시내",
+          "address": "제주특별자치도 제주시 남성로 158-11",
+          "phone": null,
+          "lat": 33.50878,
+          "lng": 126.52212,
+          "jeju_sool": false,
+          "note": "선물용 와인을 골라 주는 작은 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/714426875",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/714426875"
+          }
+        },
+        {
+          "id": "dongne",
+          "name": "제주와인샵동네",
+          "kind": "bottle",
+          "area": "제주시 · 노형",
+          "address": "제주특별자치도 제주시 과원북4길 73",
+          "phone": "010-7485-2150",
+          "lat": 33.48116,
+          "lng": 126.48924,
+          "jeju_sool": false,
+          "note": "노형동 동네 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/783911427",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/783911427"
+          }
+        },
+        {
+          "id": "winegotgan-jocheon",
+          "name": "와인곳간 제주조천리점",
+          "kind": "bottle",
+          "area": "동부 · 조천",
+          "address": "제주특별자치도 제주시 조천읍 신북로 255",
+          "phone": "064-782-7026",
+          "lat": 33.53803,
+          "lng": 126.63923,
+          "jeju_sool": false,
+          "note": "조천 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/955846079",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/955846079"
+          }
+        },
+        {
+          "id": "winechanggo-hamdeok",
+          "name": "와인창고 함덕점",
+          "kind": "bottle",
+          "area": "동부 · 함덕",
+          "address": "제주특별자치도 제주시 조천읍 신북로 491-9",
+          "phone": "010-2609-4464",
+          "lat": 33.54382,
+          "lng": 126.6631,
+          "jeju_sool": false,
+          "note": "함덕해수욕장 근처 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/679400245",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/679400245"
+          }
+        },
+        {
+          "id": "doughboy",
+          "name": "도우보이 바틀샵",
+          "kind": "bottle",
+          "area": "동부 · 구좌",
+          "address": "제주특별자치도 제주시 구좌읍 비자림로 2136",
+          "phone": "010-3404-2136",
+          "lat": 33.49071,
+          "lng": 126.7991,
+          "jeju_sool": false,
+          "note": "비자림 가는 길 내추럴 와인 바틀샵",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/500340198",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/500340198"
+          }
+        },
+        {
+          "id": "ff-surflab",
+          "name": "더블에프서프랩",
+          "kind": "bottle",
+          "area": "동부 · 김녕",
+          "address": "제주특별자치도 제주시 구좌읍 김녕로1길 25",
+          "phone": "010-2896-9020",
+          "lat": 33.5559,
+          "lng": 126.74762,
+          "jeju_sool": false,
+          "note": "서핑 가게를 겸한 내추럴 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1100355633",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1100355633"
+          }
+        },
+        {
+          "id": "jongdal-blanc",
+          "name": "종달블랑",
+          "kind": "bottle",
+          "area": "동부 · 종달리",
+          "address": "제주특별자치도 제주시 구좌읍 종달논길 60",
+          "phone": "010-4272-0988",
+          "lat": 33.49185,
+          "lng": 126.89927,
+          "jeju_sool": false,
+          "note": "성산일출봉 가까운 종달리 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1635554116",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1635554116"
+          }
+        },
+        {
+          "id": "pickpick",
+          "name": "픽픽",
+          "kind": "bottle",
+          "area": "동부 · 표선",
+          "address": "제주특별자치도 서귀포시 표선면 표선동서로264번길 15-3",
+          "phone": null,
+          "lat": 33.32749,
+          "lng": 126.83555,
+          "jeju_sool": false,
+          "note": "표선 와인 가게 (브런치 카페 겸)",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1384280670",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1384280670"
+          }
+        },
+        {
+          "id": "boire",
+          "name": "부아르와인상점",
+          "kind": "bottle",
+          "area": "서부 · 애월",
+          "address": "제주특별자치도 제주시 애월읍 일주서로 5939",
+          "phone": "064-799-1342",
+          "lat": 33.44464,
+          "lng": 126.30049,
+          "jeju_sool": false,
+          "note": "애월 해안 길 와인 가게 (책방 겸)",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1698796139",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1698796139"
+          }
+        },
+        {
+          "id": "piccola",
+          "name": "삐꼴라상점",
+          "kind": "bottle",
+          "area": "서부 · 애월",
+          "address": "제주특별자치도 제주시 애월읍 하소로 769-58",
+          "phone": "0502-5550-3053",
+          "lat": 33.4193,
+          "lng": 126.40161,
+          "jeju_sool": false,
+          "note": "숲속 내추럴 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1214458855",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1214458855"
+          }
+        },
+        {
+          "id": "giyoung",
+          "name": "협재 기영상회",
+          "kind": "bottle",
+          "area": "서부 · 협재",
+          "address": "제주특별자치도 제주시 한림읍 한림로 345",
+          "phone": "064-796-4715",
+          "lat": 33.39444,
+          "lng": 126.24093,
+          "jeju_sool": false,
+          "note": "협재 수제맥주 바틀샵",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/15710059",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/15710059"
+          }
+        },
+        {
+          "id": "wine-outlet-sagye",
+          "name": "와인아울렛",
+          "kind": "bottle",
+          "area": "남부 · 사계",
+          "address": "제주특별자치도 서귀포시 안덕면 사계로114번길 130",
+          "phone": null,
+          "lat": 33.24946,
+          "lng": 126.30873,
+          "jeju_sool": false,
+          "note": "산방산 근처 호텔 안 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1411804615",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1411804615"
+          }
+        },
+        {
+          "id": "wine-outlet-shinhwa",
+          "name": "제주와인아울렛 신화월드점",
+          "kind": "bottle",
+          "area": "남부 · 안덕",
+          "address": "제주특별자치도 서귀포시 안덕면 신화역사로 411",
+          "phone": "010-8740-3796",
+          "lat": 33.30999,
+          "lng": 126.33146,
+          "jeju_sool": false,
+          "note": "신화월드 근처 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1186341101",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1186341101"
+          }
+        },
+        {
+          "id": "winehouse-jungmun",
+          "name": "와인하우스",
+          "kind": "bottle",
+          "area": "남부 · 중문",
+          "address": "제주특별자치도 서귀포시 천제연로 166",
+          "phone": "064-739-9870",
+          "lat": 33.25189,
+          "lng": 126.42239,
+          "jeju_sool": false,
+          "note": "중문 와인 전문점",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/743004817",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/743004817"
+          }
+        },
+        {
+          "id": "banana",
+          "name": "와인가게 바나나",
+          "kind": "bottle",
+          "area": "남부 · 중문",
+          "address": "제주특별자치도 서귀포시 일주서로 875",
+          "phone": "0507-1337-2540",
+          "lat": 33.25803,
+          "lng": 126.41713,
+          "jeju_sool": false,
+          "note": "선물 가게를 겸한 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/849414719",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/849414719"
+          }
+        },
+        {
+          "id": "bonbon",
+          "name": "봉봉전통주",
+          "kind": "sool",
+          "area": "남부 · 서귀포 시내",
+          "address": "제주특별자치도 서귀포시 이중섭로 29-1",
+          "phone": "064-767-2408",
+          "lat": 33.24534,
+          "lng": 126.56435,
+          "jeju_sool": false,
+          "note": "서귀포 시내 전통주 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1900185316",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1900185316"
+          }
+        },
+        {
+          "id": "vin-ordinaire",
+          "name": "뱅오흐디네흐",
+          "kind": "bottle",
+          "area": "남부 · 서귀포 시내",
+          "address": "제주특별자치도 서귀포시 동문로 52",
+          "phone": "064-732-8111",
+          "lat": 33.2497,
+          "lng": 126.56588,
+          "jeju_sool": false,
+          "note": "올레시장 근처 와인 가게",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/460947810",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/460947810"
+          }
+        },
+        {
+          "id": "wine-jeombang",
+          "name": "와인점방 서귀포점",
+          "kind": "bottle",
+          "area": "남부 · 서귀포 시내",
+          "address": "제주특별자치도 서귀포시 중앙로 199",
+          "phone": "064-733-1029",
+          "lat": 33.26258,
+          "lng": 126.5585,
+          "jeju_sool": false,
+          "note": "서귀포 와인 아울렛",
+          "drinks": [],
+          "kakao_url": "https://place.map.kakao.com/1606703810",
+          "source": {
+            "label": "카카오맵 장소 정보 (2026-12-03 확인)",
+            "url": "https://place.map.kakao.com/1606703810"
+          }
+        }
+      ]
     }
   },
   "brewery": {
