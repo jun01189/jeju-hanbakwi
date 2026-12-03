@@ -1050,12 +1050,18 @@ class NoteGuideInfo(BaseModel):
     privacy: str
 
 
+class NoteGuideTurn(BaseModel):
+    role: Literal["user", "bot"]
+    text: str = Field(min_length=1, max_length=400)
+
+
 class NoteGuideQuery(BaseModel):
     message: str = Field(min_length=1, max_length=200)
     drink: str | None = Field(default=None, max_length=40)  # 지금 보던 술 이름
     lat: float | None = Field(default=None, ge=-90, le=90)
     lng: float | None = Field(default=None, ge=-180, le=180)
     label: str | None = Field(default=None, max_length=30)
+    history: list[NoteGuideTurn] = Field(default_factory=list, max_length=6)  # 앞 대화(AI 가 "거기"를 알아듣게)
 
 
 class NoteGuideBrewery(BaseModel):
@@ -1077,6 +1083,7 @@ class NoteGuideBrewery(BaseModel):
 
 
 class NoteGuideReply(BaseModel):
+    mode: Literal["ai", "rule"]  # AI(Gemini)가 답했는지, 규칙 방식인지
     reply: str
     drink: str | None
     maker: str | None

@@ -1,0 +1,182 @@
+"""술길 안내 챗봇의 AI(Gemini) 답. 서버에 키가 없거나 AI 가 실패하면 규칙 방식(services/guide.py)으로 답합니다.
+
+AI 에게는 질문과 노트 자료만 줍니다. AI 는 장소를 id 로만 고르고, 서버가 그 id 를 자료에서 찾아 카드를 다시 만듭니다.
+그래서 AI 가 없는 가게를 지어내도 화면 카드에는 나오지 않습니다. (AGENTS.md: AI 가 지어낸 장소는 버린다)
+위치 좌표는 AI 에게 보내지 않습니다. 위치를 알면 장소마다 "차로 약 N분"만 적어 줍니다.
+"""
+
+import json
+import logging
+import time
+
+from config import settings
+from services import guide, note, sellers
+from services.brewery_trip import travel
+from services.plan_ai import add_tokens, extract_json
+
+log = logging.getLogger("guide_ai")
+
+AI_TIMEOUT_MS = 15_000  # 대화창이라 오래 기다리게 하지 않습니다. 넘으면 규칙 방식으로
+RETRY_WAIT_S = 1  # Gemini 가 잠깐 붐빌 때(503) 한 번만 다시 묻기 전에 기다리는 시간
+MAX_OUTPUT_TOKENS = 800  # 답이 길어지지 않게 (요금도 줄임)
+INTENTS = ("buy", "visit", "where")
+
+# AI 의 역할과 규칙. 답 모양(JSON)은 서버가 검사하므로 여기와 build_reply 를 함께 고칩니다.
+SYSTEM_PROMPT = """너는 '제주 술 이야기 노트'의 술길 안내 도우미다. 제주 전통주 양조장 · 살 수 있는 곳 · 체험을 안내한다.
+규칙:
+- 아래 [노트 자료]에 있는 양조장 · 판매처 · 술만 말한다. 자료에 없는 가게 · 술 · 영업시간 · 가격 · 재고를 지어내지 않는다.
+- 판매처는 [노트 자료]의 sellers(제주 술을 판다고 확인된 전통주 가게 · 양조장 직판)에서만 고른다. 마트 · 편의점 · 바틀샵은 추천하지 않는다.
+- 가게에 특정 술이 있는지, 체험 예약이 되는지는 자료에 없다. 그런 것은 "전화로 확인해 주세요"라고 말한다.
+- 위치(출발점)를 모르는데 가까운 곳을 물으면 동네 이름을 알려 달라고 한다. travel_min 이 있으면 "차로 약 N분"으로 말할 수 있다.
+- 술을 권하거나 많이 마시게 하는 말은 하지 않는다. 시음을 말할 때는 운전하는 사람은 시음하지 않는다고 덧붙인다.
+- 제주 전통주 · 양조장과 관계없는 질문에는 이 대화창이 돕는 일을 짧게 알려 준다.
+- 한국어 존댓말, reply 는 2~4문장.
+- 설명 없이 JSON 하나만 출력한다:
+{"reply": "답", "drink": "자료에 있는 술 이름 또는 null",
+ "intent": "buy | visit | where | null", "brewery_ids": ["양조장 id"], "seller_ids": ["판매처 id"],
+ "suggestions": ["사용자가 이어서 물을 만한 짧은 질문 두세 개"]}
+- brewery_ids 와 seller_ids 는 각각 3개 이하, 답에서 말한 곳만 넣는다."""
+
+
+def guide_ask_gemini(system: str, prompt: str) -> tuple[str, dict]:
+    """Gemini 에게 한 번 묻습니다. 돌려주는 값은 (AI 의 글, 사용량). 테스트에서는 가짜로 바꿉니다(deps.get_guide_asker)."""
+    from google import genai
+    from google.genai import errors, types
+
+    client = genai.Client(api_key=settings.gemini_api_key, http_options=types.HttpOptions(timeout=AI_TIMEOUT_MS))
+    config = types.GenerateContentConfig(
+        system_instruction=system,
+        temperature=0.3,
+        max_output_tokens=MAX_OUTPUT_TOKENS,
+        response_mime_type="application/json",  # JSON 으로만 답하게
+        thinking_config=types.ThinkingConfig(thinking_level="low"),
+    )
+    try:
+        response = client.models.generate_content(model=settings.gemini_guide_model, contents=prompt, config=config)
+    except errors.ServerError as error:
+        if error.code != 503:  # 503(잠깐 붐빔)만 한 번 더. 504(느림)는 기다리게 하지 않고 규칙 방식으로
+            raise
+        time.sleep(RETRY_WAIT_S)
+        response = client.models.generate_content(model=settings.gemini_guide_model, contents=prompt, config=config)
+    used = {"ai_calls": 0, "tokens_in": 0, "tokens_out": 0, "tokens_total": 0}
+    add_tokens(used, response.usage_metadata)
+    return response.text or "", used
+
+
+def brewery_facts(place: dict, origin: dict | None) -> dict:
+    labels = note.load_data()["brewery_trip"]["activity_labels"]
+    facts = {
+        "id": place["id"],
+        "name": place["name"],
+        "area": place["area"],
+        "drinks": place["drinks"],
+        "activities": [labels[a] for a in place["activities"] if a in labels],
+        "visiting_program": place["visiting"],  # 찾아가는 양조장
+        "can_buy_here": guide.can_buy_at(place),
+        "closed_days": place["closed_days"],
+    }
+    if origin:
+        facts["travel_min"] = travel(origin, place)[1]
+    return facts
+
+
+def seller_facts(seller: dict, origin: dict | None) -> dict:
+    kinds = sellers.sellers_data()["kind_labels"]
+    facts = {"id": seller["id"], "name": seller["name"], "kind": kinds[seller["kind"]], "area": seller["area"],
+             "drinks_known": seller["drinks"]}
+    if origin:
+        facts["travel_min"] = travel(origin, seller)[1]
+    return facts
+
+
+def note_context(origin: dict | None) -> dict:
+    """AI 에게 주는 노트 자료. 좌표는 빼고, 위치를 알면 차로 걸리는 시간만 넣습니다."""
+    return {
+        "origin": (origin.get("label") or "사용자 위치(GPS)") if origin else None,
+        "drinks": [{"name": name, "maker": maker or None} for name, maker in guide.drink_makers().items()],
+        "breweries": [brewery_facts(p, origin) for p in guide.breweries()],
+        "sellers": [seller_facts(s, origin) for s in sellers.recommendable()],
+    }
+
+
+def build_prompt(message: str, drink: str | None, origin: dict | None, history: list[dict]) -> str:
+    lines = ["[노트 자료]", json.dumps(note_context(origin), ensure_ascii=False)]
+    if drink:
+        lines.append(f"[지금 보던 술] {drink}")
+    if history:
+        lines.append("[앞 대화]")
+        lines += [f"{'사용자' if h['role'] == 'user' else '도우미'}: {h['text']}" for h in history]
+    lines.append(f"[질문] {message}")
+    return "\n".join(lines)
+
+
+def find_origin(message: str, history: list[dict], lat: float | None, lng: float | None, label: str | None) -> dict | None:
+    """출발점은 사용자가 말한 동네 → 앞 질문의 동네(최근 것부터) → GPS 순.
+    AI 가 고른 동네는 쓰지 않습니다. 양조장이 있는 동네를 출발점으로 착각할 수 있어서입니다."""
+    for text in [message] + [h["text"] for h in reversed(history) if h["role"] == "user"]:
+        origin = guide.find_area(text)
+        if origin:
+            return origin
+    if lat is not None and lng is not None:
+        return {"lat": lat, "lng": lng, "label": label}
+    return None
+
+
+def seller_card(seller: dict, origin: dict, drink: str | None) -> dict:
+    km, minutes = travel(origin, seller)
+    matched = [drink] if drink and drink in seller["drinks"] else []
+    return {**seller, "distance_km": km, "travel_min": minutes, "matched": matched,
+            "reasons": sellers.reasons(seller, matched)}
+
+
+def build_reply(ai: dict, origin: dict | None) -> dict:
+    """AI 답을 검사해 화면에 줄 모양으로. 자료에 없는 id · 술 · 동네는 버립니다."""
+    data = guide.guide_data()
+    drink = ai.get("drink") if ai.get("drink") in guide.drink_makers() else None
+    intent = ai.get("intent") if ai.get("intent") in INTENTS else None
+
+    places = {p["id"]: p for p in guide.breweries()}
+    shops = {s["id"]: s for s in sellers.recommendable()}
+    brewery_ids = list(dict.fromkeys(i for i in ai.get("brewery_ids") or [] if i in places))[: guide.LIMIT]
+    seller_ids = list(dict.fromkeys(i for i in ai.get("seller_ids") or [] if i in shops))[: guide.LIMIT]
+
+    cards = [guide.brewery_card(places[i], origin) for i in brewery_ids]
+    shop_cards = [seller_card(shops[i], origin, drink) for i in seller_ids] if origin else []
+    if intent == "buy" and origin and not shop_cards:
+        # 살 곳을 물었는데 AI 가 고르지 않았으면, '어디서 사나요'와 같은 셈으로 채웁니다
+        shop_cards = sellers.recommend(origin["lat"], origin["lng"], [drink] if drink else [], guide.LIMIT,
+                                       origin.get("label"))["sellers"]
+
+    reply = str(ai.get("reply") or "").strip()
+    if not reply:
+        raise ValueError("AI 답에 reply 가 없습니다.")
+    suggestions = [str(s)[:60] for s in ai.get("suggestions") or [] if str(s).strip()][:3]
+    return {
+        "mode": "ai",
+        "reply": reply[:600],
+        "drink": drink,
+        "maker": (guide.drink_makers().get(drink) or None) if drink else None,
+        "intent": intent,
+        "origin": origin,
+        "breweries": cards,
+        "sellers": shop_cards,
+        "suggestions": suggestions,
+        "notice": data["notice"],
+    }
+
+
+def answer(message: str, drink: str | None, lat: float | None, lng: float | None, label: str | None,
+           history: list[dict], ask=guide_ask_gemini) -> dict:
+    """AI 로 답하고, 키가 없거나 실패하면 규칙 방식으로 답합니다."""
+    rule = lambda: {"mode": "rule", **guide.answer(message, drink, lat, lng, label)}  # noqa: E731
+    if not settings.gemini_api_key:
+        return rule()
+    known_drink = drink if drink in guide.drink_makers() else None
+    origin = find_origin(message, history, lat, lng, label)
+    try:
+        text, used = ask(SYSTEM_PROMPT, build_prompt(message, known_drink, origin, history))
+        log.info("술길 안내 AI 사용량: %s", used)  # 질문 글은 적지 않습니다
+        return build_reply(extract_json(text), origin)
+    except Exception as error:
+        log.warning("술길 안내 AI 실패, 규칙 방식으로 답합니다: %s", type(error).__name__)
+        return rule()

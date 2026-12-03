@@ -111,6 +111,12 @@ function BotReply({
       <p className="rounded-card rounded-tl-none bg-sand px-3 py-2 text-sm leading-relaxed">
         {reply.reply}
       </p>
+      {/* AI 답인지 알려 줍니다. 카드는 어느 쪽이든 서버가 노트 자료로 다시 만든 것 */}
+      <p className="text-[0.625rem] text-muted">
+        {reply.mode === "ai"
+          ? "AI(Gemini)가 노트 자료로 답했어요 · 틀릴 수 있어요"
+          : "자료 검색으로 답했어요"}
+      </p>
       {reply.breweries.length > 0 && (
         <div>
           <p className="mb-1 text-xs font-semibold text-muted">양조장</p>
@@ -262,7 +268,7 @@ function GuidePanel({ onClose }: { onClose: () => void }) {
         {messages.map((m) => (
           <MessageItem key={m.id} m={m} onAsk={ask} />
         ))}
-        {sending && <p className="text-sm text-muted">찾는 중…</p>}
+        {sending && <p className="text-sm text-muted">답을 만드는 중…</p>}
         <div ref={bottom} />
       </div>
 

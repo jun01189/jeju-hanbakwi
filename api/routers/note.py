@@ -4,7 +4,7 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from deps import get_optional_repo
+from deps import get_guide_asker, get_optional_repo
 from schemas import (
     NoteBreweryTripAnswer,
     NoteBreweryTripInfo,
@@ -28,7 +28,7 @@ from schemas import (
     NoteTripInfo,
     NoteTripResult,
 )
-from services import brewery_trip, guide, note, sellers
+from services import brewery_trip, guide, guide_ai, note, sellers
 from services.photos import with_photo_addresses
 
 log = logging.getLogger("note")
@@ -92,9 +92,10 @@ def guide_info():
 
 
 @router.post("/guide", response_model=NoteGuideReply)
-def guide_answer(query: NoteGuideQuery):
-    """노트 자료만으로 양조장 · 구매처 · 체험을 답합니다. 질문 글과 위치는 저장하지 않습니다."""
-    return guide.answer(query.message, query.drink, query.lat, query.lng, query.label)
+def guide_answer(query: NoteGuideQuery, ask=Depends(get_guide_asker)):
+    """AI(키가 없으면 규칙)가 노트 자료로 양조장 · 구매처 · 체험을 답합니다. 질문 글과 위치는 저장하지 않습니다."""
+    history = [turn.model_dump() for turn in query.history]
+    return guide_ai.answer(query.message, query.drink, query.lat, query.lng, query.label, history, ask=ask)
 
 
 @router.get("/brewery", response_model=NoteBrewery)

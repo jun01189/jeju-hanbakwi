@@ -3,13 +3,17 @@ import type { NoteProductSummary, NoteShop, NoteTasteAxis } from "@/lib/types";
 
 /** 기업 확인 전인 값을 화면에 보여 줄 글자 */
 export const PENDING = "[기업 확인 중]";
-export const orPending = (value: string | null | undefined) => (value ? value : PENDING);
+export const orPending = (value: string | null | undefined) =>
+  value ? value : PENDING;
 
 // ── ① 필터형 목록 ──
 export type ProductFilter = { axis: string; value: string } | null;
 
 /** 꽃 / 음식(푸드페어링) / 상황 / 이야기 태그로 제품을 거릅니다. 필터가 없으면 전부 */
-export function filterProducts(products: NoteProductSummary[], filter: ProductFilter): NoteProductSummary[] {
+export function filterProducts(
+  products: NoteProductSummary[],
+  filter: ProductFilter,
+): NoteProductSummary[] {
   if (!filter) return products;
   return products.filter((p) => {
     switch (filter.axis) {
@@ -37,19 +41,35 @@ export const TASTE_AXES: { key: NoteTasteAxis; label: string }[] = [
 ];
 
 /** 축 i 방향(위에서 시계 방향)으로 반지름 r 인 점. 0~5 값을 r 로 바꿔 넣으면 다각형 꼭짓점이 됩니다 */
-export function radarPoint(index: number, count: number, r: number, center: number): [number, number] {
+export function radarPoint(
+  index: number,
+  count: number,
+  r: number,
+  center: number,
+): [number, number] {
   const angle = -Math.PI / 2 + (index * 2 * Math.PI) / count;
-  return [Math.round((center + r * Math.cos(angle)) * 10) / 10, Math.round((center + r * Math.sin(angle)) * 10) / 10];
+  return [
+    Math.round((center + r * Math.cos(angle)) * 10) / 10,
+    Math.round((center + r * Math.sin(angle)) * 10) / 10,
+  ];
 }
 
 /** 다섯 값이 모두 있어야 다각형을 그립니다(일부만 있으면 모양이 틀리게 보이므로 그리지 않음) */
-export function hasFullTaste(taste: Record<NoteTasteAxis, number | null>): boolean {
+export function hasFullTaste(
+  taste: Record<NoteTasteAxis, number | null>,
+): boolean {
   return TASTE_AXES.every(({ key }) => typeof taste[key] === "number");
 }
 
 // ── ③ 판매처 필터 ──
-export function filterShops(shops: NoteShop[], region: string | null, type: string | null): NoteShop[] {
-  return shops.filter((s) => (!region || s.region === region) && (!type || s.type === type));
+export function filterShops(
+  shops: NoteShop[],
+  region: string | null,
+  type: string | null,
+): NoteShop[] {
+  return shops.filter(
+    (s) => (!region || s.region === region) && (!type || s.type === type),
+  );
 }
 
 // ── ⑤ 양조장 여행 ──
@@ -72,12 +92,18 @@ export function formatDistance(km: number): string {
 }
 
 /** 출발점 → 양조장 길찾기를 보여 주는 화면 안 지도(iframe) 주소 */
-export function directionsEmbedUrl(from: { lat: number; lng: number }, to: { lat: number; lng: number }): string {
+export function directionsEmbedUrl(
+  from: { lat: number; lng: number },
+  to: { lat: number; lng: number },
+): string {
   return `https://maps.google.com/maps?saddr=${from.lat},${from.lng}&daddr=${to.lat},${to.lng}&output=embed`;
 }
 
 /** 새 창에서 여는 길찾기(구글 지도) 주소 */
-export function directionsLinkUrl(from: { lat: number; lng: number }, to: { lat: number; lng: number }): string {
+export function directionsLinkUrl(
+  from: { lat: number; lng: number },
+  to: { lat: number; lng: number },
+): string {
   return `https://www.google.com/maps/dir/?api=1&origin=${from.lat},${from.lng}&destination=${to.lat},${to.lng}`;
 }
 
@@ -86,11 +112,34 @@ export function kakaoDirectionsUrl(
   from: { name: string; lat: number; lng: number },
   to: { name: string; lat: number; lng: number },
 ): string {
-  const point = (p: { name: string; lat: number; lng: number }) => `${encodeURIComponent(p.name)},${p.lat},${p.lng}`;
+  const point = (p: { name: string; lat: number; lng: number }) =>
+    `${encodeURIComponent(p.name)},${p.lat},${p.lng}`;
   return `https://map.kakao.com/link/from/${point(from)}/to/${point(to)}`;
 }
 
 /** 출발점을 모를 때의 길찾기(카카오맵) — 도착지만 정하면 카카오맵이 내 위치에서 출발하게 합니다 */
-export function kakaoToUrl(to: { name: string; lat: number; lng: number }): string {
+export function kakaoToUrl(to: {
+  name: string;
+  lat: number;
+  lng: number;
+}): string {
   return `https://map.kakao.com/link/to/${encodeURIComponent(to.name)},${to.lat},${to.lng}`;
+}
+
+/** 챗봇에 함께 보낼 앞 대화 — 질문과 답 글만, 최근 6개(서버 한도), 글은 400자까지 */
+export function toGuideHistory(
+  messages: (
+    | { role: "user"; text: string }
+    | { role: "bot"; reply: { reply: string } }
+    | { role: "error"; text: string }
+  )[],
+): { role: "user" | "bot"; text: string }[] {
+  const turns: { role: "user" | "bot"; text: string }[] = [];
+  for (const m of messages) {
+    if (m.role === "user") turns.push({ role: "user", text: m.text });
+    else if (m.role === "bot") turns.push({ role: "bot", text: m.reply.reply });
+  }
+  return turns
+    .slice(-6)
+    .map((turn) => ({ ...turn, text: turn.text.slice(0, 400) }));
 }

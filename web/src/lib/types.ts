@@ -69,7 +69,12 @@ export type SoolPlace = {
 export type TasteKey = "sweet" | "sour" | "aroma" | "body";
 export type Taste = Record<TasteKey, number>;
 
-export type SoolQuestion = { key: TasteKey; question: string; low: string; high: string };
+export type SoolQuestion = {
+  key: TasteKey;
+  question: string;
+  low: string;
+  high: string;
+};
 
 export type SoolFinderResult = {
   id: string;
@@ -83,7 +88,13 @@ export type SoolFinderResult = {
 
 // ── 제주 술 이야기 노트 (/note) ── docs/api.md 의 "제주 술 이야기 노트" 와 같게 맞춥니다
 
-export type NoteNotice = { learning: string; health: string; source: string; brand_use: string; adult: string };
+export type NoteNotice = {
+  learning: string;
+  health: string;
+  source: string;
+  brand_use: string;
+  adult: string;
+};
 export type NoteHome = {
   notice: NoteNotice;
   hero: { title: string; poem: string[]; poem_note: string };
@@ -94,7 +105,12 @@ export type NoteProductSummary = {
   id: string;
   series: "꽃술" | "푸드페어링";
   name: string;
-  tags: { flower: string | null; season: string | null; situation: string[]; story: string };
+  tags: {
+    flower: string | null;
+    season: string | null;
+    situation: string[];
+    story: string;
+  };
   poem: string;
   headline: string;
 };
@@ -111,17 +127,35 @@ export type NoteProductDetail = NoteProductSummary & {
   taste: Record<NoteTasteAxis, number | null>;
   notes: { first: string | null; palate: string | null; finish: string | null };
   pairing: string | null;
-  serving: { temperature: string | null; glass: string | null; storage: string | null };
+  serving: {
+    temperature: string | null;
+    glass: string | null;
+    storage: string | null;
+  };
   checked_at: string | null;
 };
 
-export type NoteQuestion = { key: string; question: string; options: { value: string; label: string }[] };
+export type NoteQuestion = {
+  key: string;
+  question: string;
+  options: { value: string; label: string }[];
+};
 
 // 와인처럼 고르는 취향 찾기 (GET/POST /note/taste)
 export type NoteAxisKey = "sweet" | "sour" | "body" | "intensity";
 export type NoteFinderProfile = Record<NoteAxisKey, number>;
-export type NoteDrinkPhoto = { url: string; product_id: string; product_url: string; listed_name: string; credit: string };
-export type NoteDrinkFacts = { kind: string | null; ingredients: string | null; volume: string | null };
+export type NoteDrinkPhoto = {
+  url: string;
+  product_id: string;
+  product_url: string;
+  listed_name: string;
+  credit: string;
+};
+export type NoteDrinkFacts = {
+  kind: string | null;
+  ingredients: string | null;
+  volume: string | null;
+};
 export type NoteDrink = {
   no: number;
   id: string;
@@ -132,7 +166,12 @@ export type NoteDrink = {
   photo_missing: string | null;
   facts: NoteDrinkFacts | null; // 더술닷컴 제품 정보의 종류 · 원재료 · 용량
 };
-export type NoteCategoryPhoto = { url: string; alt: string; credit: string; source: string };
+export type NoteCategoryPhoto = {
+  url: string;
+  alt: string;
+  credit: string;
+  source: string;
+};
 export type NoteTasteCategory = {
   id: string;
   name: string;
@@ -153,7 +192,10 @@ export type NoteTasteInfo = {
   drink_photo_note: string;
   filters: { axis: string; label: string; values: string[] }[];
 };
-export type NoteTasteAnswer = NoteFinderProfile & { abv: number; aroma: string };
+export type NoteTasteAnswer = NoteFinderProfile & {
+  abv: number;
+  aroma: string;
+};
 export type NoteDrinkMatch = NoteDrink & {
   category_id: string;
   category_name: string;
@@ -162,7 +204,10 @@ export type NoteDrinkMatch = NoteDrink & {
   abv_fit: string; // "도수 딱 맞음" · "도수 가까움" · "도수 차이 있음" · "도수 미확인"
 };
 export type NoteTasteResult = {
-  category: Omit<NoteTasteCategory, "drinks"> & { profile: NoteFinderProfile; aroma: string };
+  category: Omit<NoteTasteCategory, "drinks"> & {
+    profile: NoteFinderProfile;
+    aroma: string;
+  };
   category_match: number;
   ranking: { id: string; name: string; match: number }[];
   drinks: NoteDrinkMatch[];
@@ -191,7 +236,12 @@ export type NoteShops = {
   online_notice: string;
   regions: string[];
   types: string[];
-  gift: { title: string; body: string; items: string[] | null; price: string | null };
+  gift: {
+    title: string;
+    body: string;
+    items: string[] | null;
+    price: string | null;
+  };
   reference_note: string;
   reference: NoteShop[];
 };
@@ -227,12 +277,30 @@ export type NoteCourse = {
   duration: string;
   stops: { name: string; note: string; spot: NoteSpot | null }[];
 };
-export type NoteTripInfo = { questions: NoteQuestion[]; notice: string; source: NoteSource };
-export type NoteTripAnswer = { style: string; companion: string; season: string };
-export type NoteTripResult = { best: NoteCourse; others: NoteCourse[]; tip: string; notice: string };
+export type NoteTripInfo = {
+  questions: NoteQuestion[];
+  notice: string;
+  source: NoteSource;
+};
+export type NoteTripAnswer = {
+  style: string;
+  companion: string;
+  season: string;
+};
+export type NoteTripResult = {
+  best: NoteCourse;
+  others: NoteCourse[];
+  tip: string;
+  notice: string;
+};
 
 // 술 사기 — 취향 술을 내 위치 근처에서 살 수 있는 곳 (/note/shops/nearby)
-export type NoteStartPoint = { id: string; label: string; lat: number; lng: number };
+export type NoteStartPoint = {
+  id: string;
+  label: string;
+  lat: number;
+  lng: number;
+};
 export type NoteActivity = "tasting" | "class" | "tour" | "shop";
 export type NoteDrinkType = "takju" | "yakju" | "spirit" | "fruit";
 /** 제주 양조장 한 곳 (양조장 여행 · 판매처 양조장 직판이 함께 씀) */
@@ -287,7 +355,13 @@ export type NoteNearbyInfo = {
   total: number; // 추천 후보(전통주 가게 · 양조장 직판) 수
   picks: { id: string; name: string; area: string; kind: NoteSellerKind }[];
 };
-export type NoteNearbyQuery = { lat: number; lng: number; limit?: number; label?: string; drinks?: string[] };
+export type NoteNearbyQuery = {
+  lat: number;
+  lng: number;
+  limit?: number;
+  label?: string;
+  drinks?: string[];
+};
 export type NoteNearbyResult = {
   origin: { lat: number; lng: number; label: string | null };
   outside_jeju: boolean;
@@ -299,8 +373,21 @@ export type NoteNearbyResult = {
 };
 
 // ── 술길 안내 챗봇 (docs/api.md '술길 안내 챗봇') ──
-export type NoteGuideInfo = { greeting: string; examples: string[]; notice: string; privacy: string };
-export type NoteGuideQuery = { message: string; drink?: string; lat?: number; lng?: number; label?: string };
+export type NoteGuideInfo = {
+  greeting: string;
+  examples: string[];
+  notice: string;
+  privacy: string;
+};
+export type NoteGuideTurn = { role: "user" | "bot"; text: string };
+export type NoteGuideQuery = {
+  message: string;
+  drink?: string;
+  lat?: number;
+  lng?: number;
+  label?: string;
+  history?: NoteGuideTurn[];
+};
 export type NoteGuideBrewery = {
   id: string;
   name: string;
@@ -319,6 +406,7 @@ export type NoteGuideBrewery = {
   source: { label: string; url: string | null };
 };
 export type NoteGuideReply = {
+  mode: "ai" | "rule"; // AI(Gemini)가 답했는지, 규칙 방식인지
   reply: string;
   drink: string | null;
   maker: string | null;
@@ -331,7 +419,12 @@ export type NoteGuideReply = {
 };
 
 // ── 양조장 여행 (내 위치에서 가기 좋은 양조장 한 곳 + 다른 후보) ──
-export type NoteBreweryTripQuestion = { key: keyof NoteBreweryTripChoice; question: string; hint: string | null; options: { value: string; label: string }[] };
+export type NoteBreweryTripQuestion = {
+  key: keyof NoteBreweryTripChoice;
+  question: string;
+  hint: string | null;
+  options: { value: string; label: string }[];
+};
 export type NoteBreweryTripInfo = {
   questions: NoteBreweryTripQuestion[];
   /** GPS 를 못 쓸 때 고를 출발점 */
@@ -348,8 +441,12 @@ export type NoteBreweryTripChoice = {
   drink: NoteDrinkType | "any";
 };
 /** 출발지는 내 위치(lat, lng)나 출발점 id 중 하나 */
-export type NoteBreweryTripAnswer = NoteBreweryTripChoice & ({ lat: number; lng: number } | { start: string });
-export type NoteTripBrewery = Omit<NoteNearbyPlace, "distance_km" | "photos"> & { drink_types: NoteDrinkType[] };
+export type NoteBreweryTripAnswer = NoteBreweryTripChoice &
+  ({ lat: number; lng: number } | { start: string });
+export type NoteTripBrewery = Omit<
+  NoteNearbyPlace,
+  "distance_km" | "photos"
+> & { drink_types: NoteDrinkType[] };
 export type NoteBreweryTripVisit = {
   place: NoteTripBrewery;
   /** 출발지에서 어림 도로 거리 · 시간 */

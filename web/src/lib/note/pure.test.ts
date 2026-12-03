@@ -6,6 +6,7 @@ import {
   formatDistance,
   kakaoDirectionsUrl,
   kakaoToUrl,
+  toGuideHistory,
   roundCoord,
   formatMinutes,
   filterProducts,
@@ -93,5 +94,23 @@ describe("내 위치로 찾기", () => {
     expect(kakaoToUrl({ name: "제주샘주", lat: 33.44, lng: 126.33 })).toBe(
       "https://map.kakao.com/link/to/%EC%A0%9C%EC%A3%BC%EC%83%98%EC%A3%BC,33.44,126.33",
     );
+  });
+});
+
+describe("toGuideHistory", () => {
+  it("오류 말풍선은 빼고 최근 6개만, 글은 400자까지 보낸다", () => {
+    const messages = [
+      ...Array.from({ length: 4 }, (_, i) => ({ role: "user" as const, text: `질문${i}` })),
+      { role: "error" as const, text: "서버 오류" },
+      { role: "bot" as const, reply: { reply: "가".repeat(500) } },
+      { role: "user" as const, text: "거기 체험돼?" },
+      { role: "bot" as const, reply: { reply: "네" } },
+    ];
+    const history = toGuideHistory(messages);
+    expect(history).toHaveLength(6);
+    expect(history[0]).toEqual({ role: "user", text: "질문1" });
+    expect(history.some((h) => h.text === "서버 오류")).toBe(false);
+    expect(history[3].text).toHaveLength(400);
+    expect(history[5]).toEqual({ role: "bot", text: "네" });
   });
 });

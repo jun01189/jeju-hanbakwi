@@ -81,3 +81,100 @@ def test_guide_rejects_bad_input(client):
     assert client.post("/note/guide", json={"message": ""}).status_code == 422
     assert client.post("/note/guide", json={"message": "가" * 201}).status_code == 422
     assert client.post("/note/guide", json={"message": "a", "lat": 120, "lng": 126}).status_code == 422
+
+
+# ---------- AI(Gemini) 답 — 가짜 AI 로 검사 ----------
+import json  # noqa: E402
+
+import pytest  # noqa: E402
+
+import main  # noqa: E402
+from config import settings  # noqa: E402
+from deps import get_guide_asker  # noqa: E402
+
+
+class FakeGuideAi:
+    """정해 둔 답을 돌려주고, 받은 글을 기억하는 가짜 AI."""
+
+    def __init__(self, answer: dict | str | Exception):
+        self.answer = answer
+        self.prompts: list[str] = []
+
+    def __call__(self, system: str, prompt: str):
+        self.prompts.append(prompt)
+        if isinstance(self.answer, Exception):
+            raise self.answer
+        text = self.answer if isinstance(self.answer, str) else json.dumps(self.answer, ensure_ascii=False)
+        return text, {"ai_calls": 1, "tokens_in": 10, "tokens_out": 5, "tokens_total": 15}
+
+
+@pytest.fixture
+def fake_ai(monkeypatch):
+    monkeypatch.setattr(settings, "gemini_api_key", "server-key")
+
+    def use(answer):
+        fake = FakeGuideAi(answer)
+        main.app.dependency_overrides[get_guide_asker] = lambda: fake
+        return fake
+
+    yield use
+    main.app.dependency_overrides.pop(get_guide_asker, None)
+
+
+def test_rule_mode_without_key(client):
+    assert ask(client, message="니모메 어디야?")["mode"] == "rule"
+
+
+def test_ai_answer_keeps_only_places_in_the_note(client, fake_ai):
+    """AI 가 지어낸 가게(id)와 술 이름은 버리고, 자료에 있는 곳만 카드로 만듭니다."""
+    fake_ai({
+        "reply": "서귀포에서는 제주곶밭 곶밭마켓이 가까워요.",
+        "drink": "없는술", "intent": "buy",
+        "brewery_ids": ["jeju-badang", "made-up-brewery"],
+        "seller_ids": ["gott-batt", "fake-mart", "winechanggo-main"],  # 와인창고는 추천 후보가 아님
+        "suggestions": ["거기 체험도 돼?"],
+    })
+    body = ask(client, message="서귀포 쪽에서 선물용으로 살 만한 곳")
+    assert body["mode"] == "ai" and body["drink"] is None
+    assert [b["id"] for b in body["breweries"]] == ["jeju-badang"]
+    assert [s["id"] for s in body["sellers"]] == ["gott-batt"]
+    assert body["sellers"][0]["travel_min"] > 0 and body["origin"]["label"].startswith("서귀포")
+    assert body["suggestions"] == ["거기 체험도 돼?"]
+
+
+def test_ai_prompt_has_note_data_and_history_but_no_coordinates(client, fake_ai):
+    fake = fake_ai({"reply": "네", "intent": None, "brewery_ids": [], "seller_ids": []})
+    ask(client, message="거기 체험돼?", drink="맑은바당", lat=33.4567, lng=126.9123,
+        history=[{"role": "user", "text": "맑은바당 어디서 만들어?"}, {"role": "bot", "text": "술도가 제주바당이에요."}])
+    prompt = fake.prompts[0]
+    assert "jeju-badang" in prompt and "travel_min" in prompt and "[지금 보던 술] 맑은바당" in prompt
+    assert "사용자: 맑은바당 어디서 만들어?" in prompt
+    assert "33.4567" not in prompt and "126.9123" not in prompt  # 좌표는 AI 에게 보내지 않음
+
+
+def test_ai_origin_comes_from_user_words_not_ai(client, fake_ai):
+    """출발점은 사용자가 앞에서 말한 동네. AI 가 붙인 동네(양조장이 있는 곳)는 쓰지 않습니다."""
+    fake_ai({"reply": "수요일에 쉬어요.", "area": "구좌 · 월정리", "intent": "where", "brewery_ids": ["jeju-badang"]})
+    body = ask(client, message="거기 무슨 요일에 쉬어?")
+    assert body["origin"] is None and body["breweries"][0]["travel_min"] is None
+    body = ask(client, message="거기 가는 데 얼마나 걸려?",
+               history=[{"role": "user", "text": "애월에 묵는데 맑은바당 양조장 가고 싶어"}])
+    assert body["origin"]["label"] == "애월" and body["breweries"][0]["travel_min"] > 0
+
+
+def test_ai_buy_without_picked_shops_fills_nearest(client, fake_ai):
+    fake_ai({"reply": "가까운 곳을 보여 드릴게요.", "intent": "buy", "brewery_ids": [], "seller_ids": []})
+    body = ask(client, message="제주시 근처 전통주 파는 곳")
+    assert body["mode"] == "ai" and len(body["sellers"]) == 3
+
+
+@pytest.mark.parametrize("bad", [RuntimeError("AI 꺼짐"), "JSON 아님", {"reply": "", "intent": "buy"}])
+def test_ai_failure_falls_back_to_rules(client, fake_ai, bad):
+    fake_ai(bad)
+    body = ask(client, message="니모메 만드는 양조장 어디야?")
+    assert body["mode"] == "rule" and body["breweries"][0]["name"] == "제주샘주"
+
+
+def test_history_is_limited(client):
+    turns = [{"role": "user", "text": "a"}] * 7
+    assert client.post("/note/guide", json={"message": "a", "history": turns}).status_code == 422

@@ -1,8 +1,15 @@
 "use client";
 
 // 술길 안내 챗봇의 상태. 대화는 지금 열린 탭에만 두고 어디에도 저장하지 않습니다.
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { getNoteGuide, postNoteGuide } from "@/lib/api";
+import { toGuideHistory } from "@/lib/note/pure";
 import type { NoteGuideReply } from "@/lib/types";
 import { useApi } from "./useApi";
 
@@ -43,6 +50,11 @@ export function useGuideChat() {
   const [messages, setMessages] = useState<GuideMessage[]>([]);
   const [sending, setSending] = useState(false);
   const nextId = useRef(0);
+  // send 안에서 지금까지의 대화를 읽으려고 함께 들고 있습니다(앞 대화를 AI 에게 보내 "거기"를 알아듣게)
+  const latest = useRef<GuideMessage[]>([]);
+  useEffect(() => {
+    latest.current = messages;
+  }, [messages]);
 
   const send = useCallback(
     async (
@@ -51,6 +63,7 @@ export function useGuideChat() {
     ) => {
       const message = text.trim().slice(0, 200); // 서버 한도와 같게
       if (!message) return;
+      const history = toGuideHistory(latest.current);
       const add = (item: NewMessage) =>
         setMessages((list) => [...list, { ...item, id: nextId.current++ }]);
       add({ role: "user", text: message });
@@ -61,6 +74,7 @@ export function useGuideChat() {
           drink: extra.drink ?? undefined,
           lat: extra.lat,
           lng: extra.lng,
+          history,
         });
         add({ role: "bot", reply });
       } catch (error) {
