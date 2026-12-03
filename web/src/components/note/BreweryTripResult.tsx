@@ -4,7 +4,7 @@
 // 손님은 보통 양조장을 한 곳만 들르므로 여러 곳을 잇는 시간표는 두지 않습니다.
 // 양조장마다 손님에게 필요한 것: 차로 걸리는 시간 · 고른 까닭 · 할 수 있는 것(출처가 있는 것만)
 // · 휴무 · 빚는 술 · 주소 · 전화(방문 전 확인) · 길찾기.
-// 양조장 가게 사진은 자유 이용(공공누리 · CC) 사진이 없어 넣지 않고, 가장 가까운 명소 사진을 "근처 명소"라고 밝혀 대표 사진으로 씁니다.
+// 양조장 칸에는 사진을 넣지 않습니다(가게 자체의 자유 이용 사진이 없음). 사진은 '가볼 만한 곳' 명소에만 씁니다.
 // 명소 사진은 위키미디어 공용(CC · 퍼블릭 도메인) — 라이선스를 지키려고 찍은 사람 · 라이선스 · 출처를 사진마다 적습니다.
 import { useMemo, useState } from "react";
 import { Car, ExternalLink, MapPin, Navigation, Phone } from "lucide-react";
@@ -70,21 +70,6 @@ function PhotoCredit({ photo }: { photo: NoteTripSpot["photo"] }) {
   );
 }
 
-/** 추천 카드 맨 위 대표 사진 — 양조장이 아니라 가장 가까운 명소임을 사진 위에 밝힙니다 */
-function HeroPhoto({ spot }: { spot: NoteTripSpot }) {
-  return (
-    <figure className="space-y-1">
-      <div className="relative overflow-hidden rounded-lg">
-        <img src={spot.photo.url} alt={`${spot.name} 풍경`} className="h-48 w-full object-cover md:h-60" />
-        <figcaption className="absolute bottom-2 left-2 rounded-pill bg-black/60 px-3 py-1 text-xs font-semibold text-white">
-          근처 명소 · {spot.name} · 양조장에서 차로 약 {formatMinutes(spot.travel_min)}
-        </figcaption>
-      </div>
-      <PhotoCredit photo={spot.photo} />
-    </figure>
-  );
-}
-
 /** 양조장에 들른 뒤 가볼 만한 곳 — 사진 · 한 줄 소개 · 양조장에서 걸리는 시간 · 길찾기 */
 function SpotCard({ spot, from }: { spot: NoteTripSpot; from: { name: string; lat: number; lng: number } }) {
   return (
@@ -116,7 +101,6 @@ function PickCard({ visit, plan, active, onSelect }: CardProps) {
   const start = { name: plan.start.label, lat: plan.start.lat, lng: plan.start.lng };
   return (
     <article className={`space-y-3 rounded-card border bg-surface p-4 shadow-sm md:p-5 ${active ? "border-primary" : "border-line"}`}>
-      {plan.spots[0] && <HeroPhoto spot={plan.spots[0]} />}
       <button type="button" onClick={onSelect} aria-pressed={active} className="block w-full space-y-1.5 text-left">
         <span className="flex flex-wrap items-center gap-2 text-sm">
           <span className="rounded-pill bg-primary px-2.5 py-0.5 font-semibold text-white">추천</span>

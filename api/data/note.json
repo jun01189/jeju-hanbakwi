@@ -1808,10 +1808,6 @@
         "question": "양조장에서 무엇을 하고 싶나요?",
         "options": [
           {
-            "value": "shop",
-            "label": "술 사 오기"
-          },
-          {
             "value": "class",
             "label": "술 빚기 · 클래스 체험"
           },

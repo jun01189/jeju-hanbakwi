@@ -15,6 +15,7 @@ def test_three_questions_ask_reach_not_how_many(client):
     body = client.get("/note/brewery-trip").json()
     assert [q["key"] for q in body["questions"]] == ["reach", "purpose", "drink"]
     assert [o["value"] for o in body["questions"][0]["options"]] == ["near", "hour", "any"]
+    assert [o["value"] for o in body["questions"][1]["options"]] == ["class", "tour", "any"]
     assert body["start_points"] == note.nearby_data()["start_points"]
     assert body["total"] == len(note.nearby_data()["places"])
 
@@ -105,6 +106,7 @@ def test_only_visit_check_notice_by_default(client):
 def test_unknown_start_is_404_and_bad_answer_is_422(client):
     assert post(client, start="nowhere").status_code == 404
     assert post(client, reach="week").status_code == 422
+    assert post(client, purpose="shop").status_code == 422  # 술 사 오기는 '내 위치로 찾기'로 옮김
     assert client.post("/note/brewery-trip", json={"start": "airport", "length": "day", "purpose": "any", "drink": "any"}).status_code == 422
 
 

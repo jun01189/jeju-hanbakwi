@@ -232,11 +232,11 @@
 
 | 주소 | 설명 |
 |---|---|
-| `GET /note/brewery-trip` | `{ questions[{key, question, hint?, options[{value, label}]}], start_points[{id,label,lat,lng}], activity_labels, drink_type_labels, notice, total }` — 문항은 세 가지: `reach`(near 30분 / hour 1시간 / any 상관없음, 차로 갈 수 있는 시간) · `purpose`(shop/class/tour/any) · `drink`(takju/yakju/spirit/fruit/any). `start_points` 는 GPS 를 못 쓸 때 고를 출발점 |
+| `GET /note/brewery-trip` | `{ questions[{key, question, hint?, options[{value, label}]}], start_points[{id,label,lat,lng}], activity_labels, drink_type_labels, notice, total }` — 문항은 세 가지: `reach`(near 30분 / hour 1시간 / any 상관없음, 차로 갈 수 있는 시간) · `purpose`(class/tour/any — 술 사 오기는 '내 위치로 찾기'와 겹쳐 뺌) · `drink`(takju/yakju/spirit/fruit/any). `start_points` 는 GPS 를 못 쓸 때 고를 출발점 |
 | `POST /note/brewery-trip` | 본문 `{ lat?, lng?, start?, reach, purpose, drink }` — 내 위치(lat, lng, 약 100m 단위로 줄여 보냄 · 저장 안 함)나 출발점 id 중 하나. 제주 밖 위치면 제주국제공항에서 출발 → `{ title, start{id("gps" 또는 출발점 id),label,lat,lng}, pick{place{…양조장, activities[], closed_days[], visit_source?, drink_types[]}, travel_km, travel_min, stay_min, reasons[]}, others[pick 과 같은 모양, 최대 2곳], spots[{id, name, area, intro, lat, lng, photo{url, credit, license, source_url}, travel_km, travel_min}], spot_note, notices[], activity_labels, drink_type_labels, unknown_visit }`. 둘 다 없으면 422, 모르는 출발점 404 |
 
 - `spots` 는 추천 양조장에서 가까운 명소 3곳(가까운 순)입니다. 명소 30곳은 `brewery_trip.spots` 에 있습니다 — 제주특별자치도 '관내 관광지 이미지데이터'(공공데이터포털, 제주시만 있음)의 관광지 목록과 서귀포 대표 명소에서 골랐고, 위치는 카카오 지도 장소 검색, 사진은 위키미디어 공용 CC · 퍼블릭 도메인 사진(`web/public/spots/*.jpg`)입니다. 이 데이터의 사진 주소(api.brandcontents.or.kr)는 도메인이 사라져 쓰지 못했습니다.
-- 양조장 가게 사진은 자유 이용 사진이 없어 넣지 않고, 화면은 가장 가까운 명소 사진을 "근처 명소"라고 밝혀 대표 사진으로 씁니다. 사진마다 찍은 사람 · 라이선스 · 출처 링크를 함께 보여 줍니다.
+- 양조장 칸에는 사진을 넣지 않습니다(가게 자체의 자유 이용 사진이 없음). 사진은 "들른 뒤 가볼 만한 곳"의 명소에만, 찍은 사람 · 라이선스 · 출처 링크와 함께 보여 줍니다.
 - 양조장은 `shops.nearby.places`(운영 확인된 10곳) 한 목록만 씁니다. 체험 · 휴무 같은 방문 정보는 출처가 있는 곳만 적고(`visit_source`), 모르면 비워 둬 화면이 "전화 확인"으로 안내합니다.
 - 규칙: 출발지(내 위치 → 출발점 → 제주 밖이면 공항) → 차로 고른 시간 안의 양조장만(없으면 전체에서 고르고 안내) → 맞는 정도(하고 싶은 것 +3 · 궁금한 술 +2)가 큰 곳, 같으면 가까운 곳이 추천, 그다음 두 곳이 후보. 이동 시간은 직선거리 × 1.3 ÷ 시속 40km(5분 단위 올림), 머무는 시간은 60분(클래스 120분).
 - `nearby` 응답의 양조장에도 `activities`, `closed_days`, `visit_source` 가 더해졌습니다.

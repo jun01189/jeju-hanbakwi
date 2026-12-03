@@ -970,7 +970,7 @@ class NoteBreweryTripAnswer(BaseModel):
     lng: float | None = Field(default=None, ge=-180, le=180)
     start: str | None = Field(default=None, min_length=1, max_length=30)
     reach: Literal["near", "hour", "any"]  # 차로 30분 · 1시간 · 상관없음
-    purpose: Literal["shop", "class", "tour", "any"]
+    purpose: Literal["class", "tour", "any"]  # 술 사 오기는 '내 위치로 찾기'가 맡아 여기서는 묻지 않음
     drink: Literal["takju", "yakju", "spirit", "fruit", "any"]
 
     @model_validator(mode="after")
