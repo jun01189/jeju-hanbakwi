@@ -57,13 +57,14 @@ function SellerMap({
         places={sellers}
         selectedId={selected.id}
         onSelect={onSelect}
+        className="h-72 w-full"
       />
     );
   }
   if (kakao.status === "loading")
     return (
       <div
-        className="h-72 w-full animate-pulse bg-sand lg:h-[26rem]"
+        className="h-72 w-full animate-pulse bg-sand"
         aria-label="지도 불러오는 중"
       />
     );
@@ -73,7 +74,7 @@ function SellerMap({
         key={`${selected.id}-${origin.lat}-${origin.lng}`}
         title={`${origin.label ?? "내 위치"}에서 ${selected.name}까지 길`}
         src={directionsEmbedUrl(origin, selected)}
-        className="h-72 w-full lg:h-[26rem]"
+        className="h-72 w-full"
         loading="lazy"
       />
       <p className="border-t border-line px-4 py-2 text-xs text-muted">

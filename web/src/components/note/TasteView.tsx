@@ -56,9 +56,9 @@ function TasteSlider({
   const fill = `${((value - min) / (max - min)) * 100}%`;
   return (
     <label className="block">
-      <span className="flex items-baseline justify-between text-sm">
-        <span className="font-semibold">{label}</span>
-        <span className="font-serif text-primary">{shown}</span>
+      <span className="flex items-baseline justify-between gap-2 text-sm">
+        <span className="whitespace-nowrap font-semibold">{label}</span>
+        <span className="whitespace-nowrap font-serif text-xs text-primary sm:text-sm xl:text-xs">{shown}</span>
       </span>
       <input
         type="range"
@@ -166,8 +166,8 @@ function TasteResult({
       {(res) => {
         const drink = res.drinks[0]; // 규칙대로 고른 1순위 — 가장 맞는 분류 안에서 도수가 가장 가까운 술
         return (
-          // 넓은 화면(xl)에서는 추천 술 | 판매처를 나란히 둡니다. 판매처는 지도 · 목록을 담아 조금 더 넓게(9:11)
-          <div className="space-y-8 xl:grid xl:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] xl:items-start xl:gap-6 xl:space-y-0">
+          // 넓은 화면(xl)에서는 추천 술 | 판매처를 나란히 둡니다. 판매처는 지도 · 목록을 담아 더 넓게(5:7)
+          <div className="space-y-8 xl:grid xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:items-start xl:gap-6 xl:space-y-0">
             <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr] xl:block">
               <div className="relative border-b border-line md:border-b-0 md:border-r xl:border-b xl:border-r-0">
                 <DrinkPhoto
@@ -297,7 +297,7 @@ export function TasteView() {
         {(data) => (
           <>
             {/* ── 나의 맛 구조 (왼쪽, 따라 내려옴) + 결과 (오른쪽) ── */}
-            <section className="grid items-start gap-6 lg:grid-cols-[360px_1fr]">
+            <section className="grid items-start gap-6 lg:grid-cols-[360px_1fr] xl:grid-cols-[304px_1fr]">
               <aside className="space-y-5 rounded-card border border-line bg-surface p-6 shadow-sm lg:sticky lg:top-28">
                 <div className="flex items-center justify-between">
                   <h2 className="text-xl font-bold">나의 맛 구조</h2>

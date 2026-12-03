@@ -17,6 +17,8 @@ type Props = {
   onSelect: (id: string) => void;
   /** 함께 보여 줄 명소(고를 수는 없음). 없으면 양조장만 */
   spots?: Place[];
+  /** 지도 상자 크기. 판매처처럼 좁은 칸에서는 낮게 */
+  className?: string;
 };
 
 /** 지도 위 표시(말풍선 모양 단추). 카카오 기본 핀 대신 사이트 색과 번호를 쓰려고 직접 만듭니다. */
@@ -33,7 +35,7 @@ function pin(text: string, className: string, onClick?: () => void): HTMLElement
 
 const NO_SPOTS: Place[] = [];
 
-export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spots = NO_SPOTS }: Props) {
+export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spots = NO_SPOTS, className = "h-72 w-full lg:h-[26rem]" }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<KakaoMapInstance | null>(null);
 
@@ -104,5 +106,5 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spo
     return () => drawn.forEach((o) => o.setMap(null));
   }, [maps, origin, places, selectedId, onSelect, spots]);
 
-  return <div ref={boxRef} className="h-72 w-full lg:h-[26rem]" role="application" aria-label="가까운 양조장 지도" />;
+  return <div ref={boxRef} className={className} role="application" aria-label="가까운 양조장 지도" />;
 }
