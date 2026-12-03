@@ -182,6 +182,23 @@ def brewery_sentence(drink: str, maker: str, cards: list[dict]) -> str:
     return " ".join(parts)
 
 
+def gps_origin(lat: float, lng: float, label: str | None) -> dict:
+    """GPS 출발점. 제주 밖이면 양조장 여행과 같이 제주국제공항에서 출발합니다.
+    육지 좌표 그대로 재면 '차로 355분' 같은 엉뚱한 답이 나오고, AI 는 위치를 모른다고 답하기도 해서입니다."""
+    start, outside = brewery_trip.resolve_start({"lat": lat, "lng": lng})
+    if outside:
+        return {"lat": start["lat"], "lng": start["lng"], "label": start["label"], "outside": True}
+    return {"lat": lat, "lng": lng, "label": label}
+
+
+def notice_for(origin: dict | None) -> str:
+    """기본 안내 + 제주 밖이라 공항에서 잰 경우 그 사실."""
+    notice = guide_data()["notice"]
+    if origin and origin.get("outside"):
+        notice = f"{brewery_trip.trip_data()['outside_notice']} {notice}"
+    return notice
+
+
 def answer(message: str, drink: str | None = None, lat: float | None = None, lng: float | None = None,
            label: str | None = None) -> dict:
     data = guide_data()
@@ -189,7 +206,7 @@ def answer(message: str, drink: str | None = None, lat: float | None = None, lng
     drink_name = asked_drink or (drink if drink in drink_makers() else None)
     origin = find_area(message)
     if not origin and lat is not None and lng is not None:
-        origin = {"lat": lat, "lng": lng, "label": label}
+        origin = gps_origin(lat, lng, label)
     intent = find_intent(message) or ("buy" if origin else "where" if drink_name else None)
     maker = drink_makers().get(drink_name, "") if drink_name else None
 
@@ -267,5 +284,5 @@ def answer(message: str, drink: str | None = None, lat: float | None = None, lng
         "sellers": shops,
         "spots": spots,
         "suggestions": list(dict.fromkeys(suggestions))[:3],
-        "notice": data["notice"],
+        "notice": notice_for(origin),
     }

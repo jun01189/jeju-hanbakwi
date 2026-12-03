@@ -29,7 +29,8 @@ SYSTEM_PROMPT = """너는 '제주 술 이야기 노트'의 술길 안내 도우�
   "○○ 파는 곳 근처 관광지"는 그 술을 살 수 있는 곳(can_buy_here 인 양조장, 없으면 빚는 양조장)을 기준으로 고른다.
 - 판매처는 [노트 자료]의 sellers(제주 술을 판다고 확인된 전통주 가게 · 양조장 직판)에서만 고른다. 마트 · 편의점 · 바틀샵은 추천하지 않는다.
 - 가게에 특정 술이 있는지, 체험 예약이 되는지는 자료에 없다. 그런 것은 "전화로 확인해 주세요"라고 말한다.
-- 위치(출발점)를 모르는데 가까운 곳을 물으면 동네 이름을 알려 달라고 한다. travel_min 이 있으면 "차로 약 N분"으로 말할 수 있다.
+- [노트 자료]의 origin 이 있으면 출발점을 아는 것이다. 위치를 모른다고 말하지 말고 travel_min 이 짧은 곳부터 안내한다.
+  origin 이 null 일 때만, 가까운 곳을 물으면 동네 이름을 알려 달라고 한다. travel_min 이 있으면 "차로 약 N분"으로 말할 수 있다.
 - 술을 권하거나 많이 마시게 하는 말은 하지 않는다. 시음을 말할 때는 운전하는 사람은 시음하지 않는다고 덧붙인다.
 - 제주 전통주 · 양조장과 관계없는 질문에는 이 대화창이 돕는 일을 짧게 알려 준다.
 - 한국어 존댓말, reply 는 2~4문장.
@@ -93,10 +94,19 @@ def seller_facts(seller: dict, origin: dict | None) -> dict:
     return facts
 
 
+def origin_text(origin: dict | None) -> str | None:
+    """AI 에게 알려 줄 출발점. 위치를 알면 '모른다'고 답하지 않게 분명히 적습니다."""
+    if not origin:
+        return None
+    if origin.get("outside"):
+        return f"{origin['label']} (사용자가 제주 밖에 있어 공항에서 출발하는 것으로 계산함)"
+    return origin.get("label") or "사용자의 현재 위치(GPS, 위치를 알고 있음)"
+
+
 def note_context(origin: dict | None) -> dict:
     """AI 에게 주는 노트 자료. 좌표는 빼고, 위치를 알면 차로 걸리는 시간만 넣습니다."""
     return {
-        "origin": (origin.get("label") or "사용자 위치(GPS)") if origin else None,
+        "origin": origin_text(origin),
         "drinks": [{"name": name, "maker": maker or None} for name, maker in guide.drink_makers().items()],
         "breweries": [brewery_facts(p, origin) for p in guide.breweries()],
         "sellers": [seller_facts(s, origin) for s in sellers.recommendable()],
@@ -124,7 +134,7 @@ def find_origin(message: str, history: list[dict], lat: float | None, lng: float
         if origin:
             return origin
     if lat is not None and lng is not None:
-        return {"lat": lat, "lng": lng, "label": label}
+        return guide.gps_origin(lat, lng, label)
     return None
 
 
@@ -137,7 +147,6 @@ def seller_card(seller: dict, origin: dict, drink: str | None) -> dict:
 
 def build_reply(ai: dict, origin: dict | None) -> dict:
     """AI 답을 검사해 화면에 줄 모양으로. 자료에 없는 id · 술 · 동네는 버립니다."""
-    data = guide.guide_data()
     drink = ai.get("drink") if ai.get("drink") in guide.drink_makers() else None
     intent = ai.get("intent") if ai.get("intent") in INTENTS else None
 
@@ -182,7 +191,7 @@ def build_reply(ai: dict, origin: dict | None) -> dict:
         "sellers": shop_cards,
         "spots": spots,
         "suggestions": suggestions,
-        "notice": data["notice"],
+        "notice": guide.notice_for(origin),
     }
 
 

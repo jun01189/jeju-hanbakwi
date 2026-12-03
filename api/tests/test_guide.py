@@ -230,3 +230,21 @@ def test_ai_spot_time_is_from_nearest_place_in_answer(client, fake_ai):
              "spot_ids": [seongeup]})
     spot = ask(client, message="오메기술 파는 곳 근처 관광지")["spots"][0]
     assert spot["from_name"] == "제주고소리술익는집" and spot["travel_min"] <= 15
+
+
+def test_gps_outside_jeju_starts_from_airport(client):
+    """육지(광주)에서 위치를 켜면 양조장 여행처럼 제주국제공항에서 잽니다('차로 355분' 같은 답 대신)."""
+    body = ask(client, message="여기서 가까운 양조장 알려줘", lat=35.16, lng=126.85)
+    assert body["origin"]["label"] == "제주국제공항"
+    assert all(b["travel_min"] < 120 for b in body["breweries"])
+    assert "제주 밖" in body["notice"]
+
+
+def test_ai_knows_gps_origin_and_outside_jeju(client, fake_ai):
+    """위치를 알면 AI 에게 '알고 있다'고 분명히 알려 줍니다. 제주 밖이면 공항에서 출발한다고 알려 줍니다."""
+    fake = fake_ai({"reply": "백록주가가 가까워요.", "intent": "visit", "brewery_ids": []})
+    body = ask(client, message="가장 가까운 양조장", lat=33.4996, lng=126.5312)
+    assert "위치를 알고 있음" in fake.prompts[0] and "제주 밖" not in body["notice"]
+    body = ask(client, message="가장 가까운 양조장", lat=35.16, lng=126.85)
+    assert "제주국제공항" in fake.prompts[1] and "35.16" not in fake.prompts[1]
+    assert body["origin"]["label"] == "제주국제공항" and "제주 밖" in body["notice"]
