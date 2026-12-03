@@ -166,9 +166,9 @@ function TasteResult({
       {(res) => {
         const drink = res.drinks[0]; // 규칙대로 고른 1순위 — 가장 맞는 분류 안에서 도수가 가장 가까운 술
         return (
-          // 넓은 화면(xl): 판매처 찾기 판은 위에 가로 전체로, 그 아래 추천 술 | 판매처 결과를 나란히(5:7)
+          // 넓은 화면(xl)에서는 추천 술 | 판매처를 나란히 둡니다. 판매처는 지도 · 목록을 담아 더 넓게(5:7)
           <div className="space-y-8 xl:grid xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:items-start xl:gap-6 xl:space-y-0">
-            <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr] xl:col-start-1 xl:row-start-2 xl:block">
+            <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr] xl:block">
               <div className="relative border-b border-line md:border-b-0 md:border-r xl:border-b xl:border-r-0">
                 <DrinkPhoto
                   drink={drink}
