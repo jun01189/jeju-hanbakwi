@@ -293,10 +293,10 @@ export function SellerFinder({
 
         return (
           <section
-            className="space-y-6"
+            className="space-y-6 xl:flex xl:flex-col xl:gap-6 xl:space-y-0"
             aria-label="내 위치 근처에서 살 수 있는 곳"
           >
-            <div className="space-y-4 rounded-card border border-line bg-surface p-5 shadow-sm md:p-7">
+            <div className="space-y-4 rounded-card border border-line bg-surface p-5 shadow-sm md:p-7 xl:flex xl:flex-1 xl:flex-col xl:gap-5 xl:space-y-0">
               <div className="flex flex-col gap-4">
                 <div className="space-y-1">
                   <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
@@ -361,7 +361,29 @@ export function SellerFinder({
                   ))}
                 </div>
               </div>
-              <p className="text-[0.6875rem] text-muted">{data.privacy}</p>
+              <div className="rounded-card bg-sand p-4 text-sm xl:mt-auto">
+                <p className="font-semibold">이렇게 골라 드려요</p>
+                <ul className="mt-2 space-y-1.5 text-muted">
+                  <li>
+                    <span className="font-semibold text-primary">
+                      {data.kind_labels.brewery} · {data.kind_labels.sool}
+                    </span>{" "}
+                    — 제주 술을 확실히 살 수 있어 조금 멀어도 먼저 보여 드려요.
+                    취향 술을 빚는 양조장이면 맨 앞에 와요.
+                  </li>
+                  <li>
+                    <span className="font-semibold text-ink">
+                      {data.kind_labels.bottle}
+                    </span>{" "}
+                    — 와인 · 위스키 중심이라 제주 술은 전화로 확인해 주세요.
+                  </li>
+                  <li>같은 조건이면 차로 가까운 곳부터 보여 드려요.</li>
+                </ul>
+                <p className="mt-3 text-xs text-muted">{data.notice}</p>
+              </div>
+              <p className="text-[0.6875rem] text-muted">
+                {data.privacy}
+              </p>
             </div>
 
             {origin && <SellerResults origin={origin} drinks={drinks} />}

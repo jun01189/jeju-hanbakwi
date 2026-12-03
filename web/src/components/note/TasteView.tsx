@@ -167,21 +167,21 @@ function TasteResult({
         const drink = res.drinks[0]; // 규칙대로 고른 1순위 — 가장 맞는 분류 안에서 도수가 가장 가까운 술
         return (
           // 넓은 화면(xl)에서는 추천 술 | 판매처를 나란히 둡니다. 판매처는 지도 · 목록을 담아 더 넓게(5:7)
-          <div className="space-y-8 xl:grid xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:items-start xl:gap-6 xl:space-y-0">
-            <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr] xl:block">
+          <div className="space-y-8 xl:grid xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:items-stretch xl:gap-6 xl:space-y-0">
+            <article className="overflow-hidden rounded-card border border-line bg-surface shadow-sm md:grid md:grid-cols-[0.9fr_1.1fr] xl:block xl:self-start">
               <div className="relative border-b border-line md:border-b-0 md:border-r xl:border-b xl:border-r-0">
                 <DrinkPhoto
                   drink={drink}
                   showMissing
                   eager
-                  className="aspect-[4/5] w-full p-6 md:aspect-auto md:h-full md:min-h-[440px] xl:aspect-[4/3] xl:h-auto xl:min-h-0"
+                  className="aspect-[4/5] w-full p-6 md:aspect-auto md:h-full md:min-h-[440px] xl:aspect-auto xl:h-52 xl:min-h-0 xl:p-4"
                 />
                 <span className="absolute left-4 top-4 rounded-pill bg-primary px-3 py-1 text-[0.6875rem] font-semibold text-white">
                   {res.category.name}
                 </span>
               </div>
 
-              <div className="flex flex-col gap-5 p-6 md:p-8 xl:p-6">
+              <div className="flex flex-col gap-5 p-6 md:p-8 xl:gap-4 xl:p-5">
                 <div className="space-y-2">
                   <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-gold">
                     My Jeju Sool · 맛 구조 일치 {res.category_match}%
@@ -227,7 +227,7 @@ function TasteResult({
                   {info.axes.map((axis) => (
                     <div
                       key={axis.key}
-                      className="flex items-center justify-between gap-3 py-2"
+                      className="flex items-center justify-between gap-3 py-2 xl:py-1.5"
                     >
                       <dt className="text-muted">{axis.label}</dt>
                       <dd className="font-serif">
