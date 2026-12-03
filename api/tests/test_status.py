@@ -26,14 +26,24 @@ def test_status_never_shows_secret_values(client, monkeypatch):
 
 def test_status_survives_a_broken_database(client):
     import main
-    from repo import get_repo
+    from deps import get_optional_repo
 
     class BrokenRepo:
         def list_spots(self, **kwargs):
             raise RuntimeError("connection refused")
 
-    main.app.dependency_overrides[get_repo] = lambda: BrokenRepo()
+    main.app.dependency_overrides[get_optional_repo] = lambda: BrokenRepo()
     response = client.get("/status")
     assert response.status_code == 200  # 고장 났을 때 보려고 만든 주소라, 스스로는 죽지 않아야 합니다
     assert response.json()["database"] == "error"
     assert response.json()["spots"] is None
+
+
+def test_status_says_error_when_database_settings_are_empty(client):
+    """DB 주소 · 키가 비어 있으면 500 이 아니라 database: error 로 알려 줍니다(화면 아래 표시가 '서버 연결 안 됨'으로 오해하지 않게)."""
+    import main
+    from deps import get_optional_repo
+
+    main.app.dependency_overrides.pop(get_optional_repo)  # 진짜 함수: conftest 가 Supabase 설정을 비워 둠 → None
+    response = client.get("/status")
+    assert response.status_code == 200 and response.json()["database"] == "error"

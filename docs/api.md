@@ -80,7 +80,7 @@
 { "database": "ok", "spots": 68, "ai": "ai", "login": "on", "photos": 55 }
 ```
 
-- `database`: `ok` 또는 `error`(DB 주소·키가 틀렸거나 테이블이 없음). `error` 면 `spots` 는 `null`.
+- `database`: `ok` 또는 `error`(DB 주소·키가 비었거나 틀렸거나 테이블이 없음). `error` 면 `spots` 는 `null`. DB 설정이 비어 있어도 500 이 아니라 200 + `error` 로 답합니다.
 - `spots`: 관광지 수. `0` 이면 데이터를 아직 넣지 않은 것.
 - `ai`: `ai`(AI 키가 있어 AI 로 일정을 짬) 또는 `rule`(키가 없어 규칙으로만 짬).
 - `login`: `on` 또는 `off`(Supabase 설정이 비어 있음).

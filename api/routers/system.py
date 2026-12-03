@@ -11,7 +11,7 @@ import logging
 from fastapi import APIRouter, Depends
 
 from config import settings
-from repo import get_repo
+from deps import get_optional_repo
 from schemas import Status
 from services.photos import count_photos
 
@@ -25,8 +25,11 @@ def health():
 
 
 @router.get("/status", response_model=Status)
-def status(repo=Depends(get_repo)):
+def status(repo=Depends(get_optional_repo)):
+    # DB 설정이 비어 있으면 repo 는 None — 연결을 만들다 500 이 나지 않고 'error' 로 알려 줍니다
     try:
+        if repo is None:
+            raise RuntimeError("DB 설정(SUPABASE_URL · SUPABASE_SERVICE_ROLE_KEY)이 비어 있음")
         _, spots = repo.list_spots(size=1)
         database = "ok"
     except Exception as error:  # 고장 났을 때 보려고 만든 주소라, 스스로는 죽지 않아야 합니다
