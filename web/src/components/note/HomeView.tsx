@@ -54,12 +54,13 @@ export function HomeView() {
 
   return (
     <div className="space-y-14 md:space-y-20">
+      {/* 1920px 보다 더 넓으면(4xl) 폭 제한을 풀어 사진은 왼쪽 끝부터 길게, 소개 글은 오른쪽 끝까지 — 양옆 빈 곳 없이 꽉 차게 */}
       {/* 1600px 넘는 넓은 화면에서는 사진을 왼쪽, 소개 글 · 알기 찾기 경험하기를 오른쪽에 나란히(폭 1600px, 가운데). 그보다 좁으면 지금처럼 위아래로 */}
-      <div className="space-y-14 md:space-y-20 3xl:relative 3xl:mt-14 3xl:ml-[calc(50%-800px)] 3xl:grid 3xl:w-[1600px] 3xl:grid-cols-[minmax(0,1fr)_480px] 3xl:items-stretch 3xl:gap-12 3xl:space-y-0">
+      <div className="space-y-14 md:space-y-20 3xl:relative 3xl:mt-14 3xl:ml-[calc(50%-800px)] 3xl:grid 3xl:w-[1600px] 3xl:grid-cols-[minmax(0,1fr)_480px] 3xl:items-stretch 3xl:gap-12 3xl:space-y-0 4xl:ml-[calc(50%-50cqw)] 4xl:w-[100cqw] 4xl:grid-cols-[minmax(0,1fr)_600px] 4xl:gap-16 4xl:pr-16">
       {/* ── 메인 비주얼 — 참고 이미지처럼 창 너비 전체, 맨 위 메뉴 줄 뒤까지. 태블릿 이상은 사진 본래 비율(1672:941)로 좌우가 잘리지 않게 ── */}
       {/* 사진 원본 폭이 1672px 이라, 그보다 넓은 화면(1600px~)에서는 늘어나 흐려지지 않게 폭을 1600px 로 묶고 가운데 둡니다(모서리는 둥글게).
           세로는 화면 높이의 72% 까지만 — 넓은 화면에서 첫 화면이 너무 길어지지 않게 */}
-      <section className={`${FULL_BLEED} -mt-8 flex h-[min(86svh,760px)] min-h-[560px] items-center overflow-hidden bg-[#efe6db] md:aspect-[1672/941] md:h-auto md:max-h-[72svh] md:min-h-[480px] 3xl:ml-0 3xl:mt-0 3xl:aspect-auto 3xl:h-auto 3xl:max-h-none 3xl:w-full 3xl:rounded-card`}>
+      <section className={`${FULL_BLEED} -mt-8 flex h-[min(86svh,760px)] min-h-[560px] items-center overflow-hidden bg-[#efe6db] md:aspect-[1672/941] md:h-auto md:max-h-[72svh] md:min-h-[480px] 3xl:ml-0 3xl:mt-0 3xl:aspect-auto 3xl:h-auto 3xl:max-h-none 3xl:w-full 3xl:rounded-card 4xl:rounded-l-none`}>
         <img
           src="/hero/jeju-brewery.webp"
           alt="한라산과 제주 바다가 보이는 현무암 해안 위에 놓인 술병과 맑은 술 한 잔, 귤"
