@@ -49,11 +49,13 @@
 |---|---|
 | 웹 (Vercel) | <https://jeju-sool-note-web-three.vercel.app> |
 | 서버 (Vercel, 주소 목록) | <https://jeju-sool-note-api-eight.vercel.app/docs> |
-| 소개 영상 | [portfolio/](portfolio/) ⏳ 녹화 준비 중 |
+| 소개 영상 (화면 녹화) | [portfolio/jeju_sool_intro.mp4](portfolio/jeju_sool_intro.mp4) |
 | 포트폴리오 PDF (12쪽) | [portfolio/제주술이야기노트_발표.pdf](portfolio/제주술이야기노트_발표.pdf) |
 | 포트폴리오 PPT (12장) | [portfolio/제주술이야기노트_발표.pptx](portfolio/제주술이야기노트_발표.pptx) |
-| QR 코드 (웹으로 가기) | ⏳ 만드는 중 |
+| QR 코드 (웹으로 가기) | [portfolio/qr_web.png](portfolio/qr_web.png) |
 | GitHub 저장소 | <https://github.com/jun01189/jeju-hanbakwi> (브랜치 `my-jeju`) |
+
+<img src="portfolio/qr_web.png" alt="웹으로 가는 QR 코드" width="180">
 
 ## 4. 구조 그림
 
