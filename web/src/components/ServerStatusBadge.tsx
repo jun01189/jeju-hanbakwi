@@ -13,7 +13,8 @@ export function ServerStatusBadge() {
       ? ["bg-red-500", "서버에 연결되지 않음"]
       : data.database === "ok"
         ? ["bg-secondary", `서버 연결됨 · 관광지 ${data.spots ?? 0}곳`]
-        : ["bg-primary", "서버는 켜졌지만 DB 연결 오류"];
+        // 제주 술 노트는 DB 없이 서버의 자료 파일(api/data/note.json)만 씁니다. 그래서 DB 가 없어도 오류가 아니라 정상입니다
+        : ["bg-secondary", "서버 연결됨"];
 
   return (
     <p className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface px-3 py-1 text-xs text-ink" title={API_URL}>
