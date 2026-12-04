@@ -10,16 +10,19 @@ import type { NoteBrewery } from "@/lib/types";
 
 /** 영상 칸. 영상 주소가 아직 없으면 같은 크기(16:9)의 빈 칸을 두어, 나중에 주소만 넣으면 자리가 그대로 채워집니다 */
 function VideoSlot({ video }: { video: NoteBrewery["video"] }) {
-  // 웹에 함께 둔 영상 파일(web/public/videos/…mp4)은 브라우저 영상 재생기로 바로 틉니다
+  // 웹에 함께 둔 영상 파일(web/public/videos/…mp4)은 재생 단추 없이 저절로 돌아가는 배경 영상처럼 보여 줍니다.
+  // 브라우저는 소리 없는 영상만 저절로 틀어 주므로 muted, 휴대폰에서 전체 화면으로 튀지 않게 playsInline, 짧은 영상이라 loop
   if (video.url?.endsWith(".mp4")) {
     return (
       <video
         src={video.url}
         title={video.title}
         aria-label={video.title}
-        controls
+        autoPlay
+        muted
+        loop
         playsInline
-        preload="metadata"
+        preload="auto"
         className="aspect-video w-full rounded-card border border-line bg-black"
       />
     );
