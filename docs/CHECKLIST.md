@@ -792,3 +792,10 @@ odcloud 인증키는 `api/.env` 의 `ODCLOUD_API_KEY` 에만 둠(이름만 `.env
 | 만든 사람을 '임명준'으로 (`web/src/lib/brand.ts`, `app/lib/brand.dart`) — 첫 화면 'OUR NOTE' 아래 표기 | ✅ 웹 lint · tsc · test 22 · build, 앱 flutter analyze, 로컬 첫 화면 |
 | 실제 사이트 | ✅ 배포 뒤 첫 화면 확인 |
 | 앱 화면 | ⏳ 앱은 배포하지 않아 휴대폰에서 확인하지 못함 |
+
+## ㊱ 나만의 README · portfolio/ 폴더 (2026-12-04)
+| 고친 것 | 확인 |
+|---|---|
+| `README.md` 를 「제주 술 이야기 노트」로 새로 씀 — 목차(소개 · 화면 · 주소 · 구조 그림 · 내가 바꾼 것 · 배운 점 · 출처)와 내 말로 푼 용어 사전 | ✅ 그림 · 문서 링크 파일이 모두 있는지 확인 |
+| `portfolio/` 에 발표 PPT(12장) · PDF(PowerPoint 로 내보냄) · 화면 그림 6장 | ✅ PDF 12쪽 내보내기 확인 |
+| QR 코드 · 소개 영상 | ⏳ 만들 도구(qrcode, ffmpeg-static) 설치 허락을 기다리는 중 |
