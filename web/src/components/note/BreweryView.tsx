@@ -10,6 +10,20 @@ import type { NoteBrewery } from "@/lib/types";
 
 /** 영상 칸. 영상 주소가 아직 없으면 같은 크기(16:9)의 빈 칸을 두어, 나중에 주소만 넣으면 자리가 그대로 채워집니다 */
 function VideoSlot({ video }: { video: NoteBrewery["video"] }) {
+  // 웹에 함께 둔 영상 파일(web/public/videos/…mp4)은 브라우저 영상 재생기로 바로 틉니다
+  if (video.url?.endsWith(".mp4")) {
+    return (
+      <video
+        src={video.url}
+        title={video.title}
+        aria-label={video.title}
+        controls
+        playsInline
+        preload="metadata"
+        className="aspect-video w-full rounded-card border border-line bg-black"
+      />
+    );
+  }
   if (video.url) {
     return (
       <iframe

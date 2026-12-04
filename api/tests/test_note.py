@@ -185,8 +185,11 @@ def test_brewery_is_short_story_process_and_empty_video(client):
     assert [t["era"] for t in body["timeline"]] == ["고려", "전통", "현재"]
     assert [s["step"] for s in body["process"]] == ["원료", "발효", "증류", "숙성", "병입"]
     assert body["about"]
-    # 영상은 나중에 넣을 빈 칸
-    assert body["video"]["url"] is None and body["video"]["title"]
+    # 영상: 웹에 둔 파일(web/public/…)이면 그 파일이 실제로 있어야 함 (없으면 화면은 빈 칸)
+    url = body["video"]["url"]
+    assert body["video"]["title"]
+    if url and url.startswith("/"):
+        assert (Path(__file__).parents[2] / "web" / "public" / url.lstrip("/")).is_file()
     # 간략하게: 방문 정보 · 기업 정보 · 기획 제안 체험은 없음, 확인 안 된 설립 항목도 없음
     for gone in ("visit", "company", "company_source", "experiences", "fixed_notices"):
         assert gone not in body
