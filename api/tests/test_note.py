@@ -179,7 +179,10 @@ def test_shops_official_is_empty_until_company_confirms(client):
 # ---------- ④ 양조장 ----------
 def test_brewery_is_short_story_process_and_empty_video(client):
     body = client.get("/note/brewery").json()
-    assert [w["word"] for w in body["name_story"]] == ["탐라", "아락"]
+    assert [w["word"] for w in body["name_story"]] == ["오메기", "고소리"]
+    # 한 기업이 아니라 제주 증류주 역사 · 제주 양조장 전체의 이야기
+    assert "탐라아라길" not in str(body)
+    assert [t["era"] for t in body["timeline"]] == ["고려", "전통", "현재"]
     assert [s["step"] for s in body["process"]] == ["원료", "발효", "증류", "숙성", "병입"]
     assert body["about"]
     # 영상은 나중에 넣을 빈 칸

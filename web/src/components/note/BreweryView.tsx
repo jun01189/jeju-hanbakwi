@@ -1,7 +1,7 @@
 "use client";
 
 // ④ 양조장 이야기 — 자료는 서버(GET /note/brewery).
-// 이름과 역사 · 영상 → 술이 만들어지는 과정, 두 덩어리로만 간략하게 보여 줍니다.
+// 한 기업이 아니라 제주 증류주의 역사 · 제주 양조장 전체의 이야기. 제주 술 낱말과 역사 · 영상 → 술이 만들어지는 과정, 두 덩어리로만 간략하게.
 // (방문 정보 · 기업 정보 · 기획 제안 체험은 확인된 내용이 없거나 사이트 취지와 멀어 뺐습니다)
 import { PlayCircle } from "lucide-react";
 import { Loadable } from "@/components/sool/Loadable";

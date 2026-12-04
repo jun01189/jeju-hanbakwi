@@ -903,7 +903,8 @@ class NoteVideo(BaseModel):
 
 
 class NoteBrewery(BaseModel):
-    """양조장 이야기 — 사이트 취지(제주 이야기로 읽는 전통주)에 맞는 이름 · 역사 · 과정만 간략하게.
+    """양조장 이야기 — 한 기업이 아니라 제주 증류주의 역사와 그 길을 잇는 제주 양조장 전체의 이야기.
+    name_story 는 제주 술 낱말(오메기 · 고소리)과 뜻. 사이트 취지(제주 이야기로 읽는 전통주)에 맞게 간략하게.
     (기업 정보 · 방문 정보 · 기획 제안 체험은 확인된 내용이 없거나 취지와 멀어 뺐습니다)"""
     name_story: list[NoteWordMeaning]
     about: str
