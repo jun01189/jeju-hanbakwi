@@ -76,7 +76,7 @@ export function HomeView() {
               Jeju<span className="hidden sm:inline"> · {BRAND.tagline}</span>
             </p>
             <h1 className="break-keep text-3xl font-bold leading-[1.15] sm:text-4xl md:text-5xl xl:text-6xl">{data?.hero.title ?? BRAND.name}</h1>
-            <div className="space-y-1 break-keep font-serif text-base leading-relaxed text-ink/80 sm:text-lg md:font-medium md:text-ink md:[text-shadow:0_0_6px_rgba(255,255,255,0.9),0_0_1px_rgba(255,255,255,1)]">
+            <div className="space-y-1 break-keep font-serif text-base leading-relaxed text-olive-dark/90 sm:text-lg md:font-semibold md:text-olive-dark md:[text-shadow:0_0_4px_rgba(255,255,255,0.8),0_0_1px_rgba(255,255,255,1)]">
               {(data?.hero.poem ?? []).map((line) => (
                 <p key={line}>{line}</p>
               ))}
