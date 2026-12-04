@@ -248,22 +248,12 @@ export type NoteShops = {
 
 export type NoteBrewery = {
   name_story: { word: string; meaning: string }[];
+  about: string;
   timeline: { era: string; title: string; body: string }[];
-  company: { label: string; value: string }[];
-  company_source: string;
+  /** url 이 null 이면 아직 영상이 없어 빈 칸('준비 중')으로 보여 줍니다 */
+  video: { url: string | null; title: string; note: string };
   process: { step: string; body: string }[];
   process_note: string;
-  visit: {
-    open: string | null;
-    hours: string | null;
-    reservation: string | null;
-    programs: string | null;
-    map_query: string;
-    transit: string;
-    transit_url: string;
-  };
-  experiences: { title: string; body: string }[];
-  fixed_notices: string[];
 };
 
 export type NoteSpot = Spot & { lat: number | null; lng: number | null };

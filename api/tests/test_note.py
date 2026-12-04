@@ -177,12 +177,17 @@ def test_shops_official_is_empty_until_company_confirms(client):
 
 
 # ---------- ④ 양조장 ----------
-def test_brewery_has_story_process_and_fixed_notices(client):
+def test_brewery_is_short_story_process_and_empty_video(client):
     body = client.get("/note/brewery").json()
     assert [w["word"] for w in body["name_story"]] == ["탐라", "아락"]
     assert [s["step"] for s in body["process"]] == ["원료", "발효", "증류", "숙성", "병입"]
-    assert body["visit"]["hours"] is None
-    assert any("성인" in n for n in body["fixed_notices"]) and any("대중교통" in n for n in body["fixed_notices"])
+    assert body["about"]
+    # 영상은 나중에 넣을 빈 칸
+    assert body["video"]["url"] is None and body["video"]["title"]
+    # 간략하게: 방문 정보 · 기업 정보 · 기획 제안 체험은 없음, 확인 안 된 설립 항목도 없음
+    for gone in ("visit", "company", "company_source", "experiences", "fixed_notices"):
+        assert gone not in body
+    assert all("기업 확인" not in t["body"] for t in body["timeline"])
 
 
 # ---------- ⑤ 여행 추천 ----------

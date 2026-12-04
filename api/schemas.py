@@ -890,41 +890,27 @@ class NoteTimeline(BaseModel):
     body: str
 
 
-class NoteLabelValue(BaseModel):
-    label: str
-    value: str
-
-
 class NoteStep(BaseModel):
     step: str
     body: str
 
 
-class NoteVisit(BaseModel):
-    open: str | None = None
-    hours: str | None = None
-    reservation: str | None = None
-    programs: str | None = None
-    map_query: str
-    transit: str
-    transit_url: str
-
-
-class NoteTitleBody(BaseModel):
+class NoteVideo(BaseModel):
+    """양조장 이야기 영상. 영상이 아직 없으면 url 은 null — 화면은 빈 영상 칸을 보여 줍니다."""
+    url: str | None = None
     title: str
-    body: str
+    note: str
 
 
 class NoteBrewery(BaseModel):
+    """양조장 이야기 — 사이트 취지(제주 이야기로 읽는 전통주)에 맞는 이름 · 역사 · 과정만 간략하게.
+    (기업 정보 · 방문 정보 · 기획 제안 체험은 확인된 내용이 없거나 취지와 멀어 뺐습니다)"""
     name_story: list[NoteWordMeaning]
+    about: str
     timeline: list[NoteTimeline]
-    company: list[NoteLabelValue]
-    company_source: str
+    video: NoteVideo
     process: list[NoteStep]
     process_note: str
-    visit: NoteVisit
-    experiences: list[NoteTitleBody]
-    fixed_notices: list[str]
 
 
 class NoteTripInfo(BaseModel):
