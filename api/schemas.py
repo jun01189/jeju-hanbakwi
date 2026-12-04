@@ -551,17 +551,20 @@ class NoteHero(BaseModel):
     poem_note: str
 
 
-class NoteFlower(BaseModel):
+class NoteSoolKind(BaseModel):
+    """첫 화면 '제주 술의 세 갈래' 한 칸 — 만드는 방법에 따라 나뉘는 술(탁주 · 약주 · 증류주).
+    examples 는 제주 술 도감(wine_finder)에 실제로 있는 술 이름만."""
     id: str
     name: str
-    season: str
+    label: str  # 작은 영문 꼬리표
     story: str
+    examples: list[str]
 
 
 class NoteHome(BaseModel):
     notice: NoteNotice
     hero: NoteHero
-    flowers: list[NoteFlower]
+    sool_kinds: list[NoteSoolKind]
 
 
 class NoteProductTags(BaseModel):

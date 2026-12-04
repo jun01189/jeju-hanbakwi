@@ -399,3 +399,13 @@ def test_sellers_reject_bad_input(client):
     assert client.post("/note/shops/nearby", json={"lat": 33.5, "lng": 126.5, "drinks": ["a"] * 7}).status_code == 422
 
 
+
+
+# ---------- 첫 화면: 제주 술의 세 갈래 ----------
+def test_home_has_three_sool_kinds_with_dex_examples(client):
+    body = client.get("/note").json()
+    assert [k["name"] for k in body["sool_kinds"]] == ["탁주", "약주", "증류주"]
+    assert "flowers" not in body
+    dex = {d["name"] for c in client.get("/note/taste").json()["categories"] for d in c["drinks"]}
+    # 예시 술은 지어내지 않고 도감에 있는 것만
+    assert all(k["examples"] and set(k["examples"]) <= dex for k in body["sool_kinds"])

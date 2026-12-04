@@ -199,7 +199,7 @@
 
 | 주소 | 응답 |
 |---|---|
-| `GET /note` | `{ notice{learning, health, source, brand_use, adult}, hero{title, poem[], poem_note}, flowers[{id, name, season, story}] }` |
+| `GET /note` | `{ notice{learning, health, source, brand_use, adult}, hero{title, poem[], poem_note}, sool_kinds[{id, name, label, story, examples[]}] }` — `sool_kinds` 는 첫 화면 '제주 술의 세 갈래'(탁주 · 약주 · 증류주, 예전 꽃 달력 자리). `examples` 는 도감에 있는 술 이름만 |
 | `GET /note/products` | `[{ id, series("꽃술"·"푸드페어링"), name, tags{flower, season, situation[], story}, poem, headline }]` 7종 |
 | `GET /note/products/{id}` | 위 + `story, kind, abv, ingredients, origin, volume, taste{sweet, sour, aroma, body, finish}, notes{first, palate, finish}, pairing, serving{temperature, glass, storage}, checked_at` (확인 전 `null`). 없으면 404 |
 | `GET /note/taste` | 와인처럼 고르는 취향 찾기: `{ rule[], axes[{key, label, low, high}], abv_levels[{level, label, target}], aroma_types[], categories[{id, name, like, profile{sweet, sour, body, intensity} \| null, aroma, drinks[{no, id, name, abv}]}], note, filters[] }` — 취향 분류 8가지 · 술 33종. `abv` 미확인은 `null`, 기타 분류는 `profile: null` |

@@ -21,10 +21,11 @@ const FLOWS = [
   { no: "03", title: "경험하다", body: "내 위치에서 가기 좋은 양조장에서 견학 · 클래스를 경험합니다.", menus: [3] },
 ];
 
-const SEASON_ACCENT: Record<string, { dot: string; label: string }> = {
-  겨울: { dot: "bg-[#c2414b]", label: "Winter" },
-  봄: { dot: "bg-[#d9b23a]", label: "Spring" },
-  가을: { dot: "bg-[#cfcac0]", label: "Autumn" },
+// 예전 꽃 달력의 세 점 색을 그대로 — 뽀얀 탁주 · 맑은 금빛 약주 · 붉은 동백빛 증류주
+const KIND_DOT: Record<string, string> = {
+  takju: "bg-[#cfcac0]",
+  yakju: "bg-[#d9b23a]",
+  soju: "bg-[#c2414b]",
 };
 
 const MENU_NOTES = [
@@ -166,30 +167,28 @@ export function HomeView() {
         <PhotoCredit photo={BAND_PHOTO} className="absolute bottom-3 right-4" />
       </section>
 
-      {/* ── 사계절 꽃 달력 — 와인 저장고처럼 깊은 버건디 띠 위에 샴페인 골드 글자 ── */}
+      {/* ── 제주 술의 세 갈래(예전 꽃 달력 자리 · 같은 틀과 색) — 와인 저장고처럼 깊은 버건디 띠 위에 샴페인 골드 글자 ── */}
       <section
         className={`${PANEL} bg-cellar bg-[radial-gradient(900px_500px_at_15%_0%,rgb(161_156_113/0.28),transparent_60%),radial-gradient(800px_500px_at_100%_100%,rgb(214_140_60/0.22),transparent_65%)] px-6 py-14 text-white md:px-12 md:py-16`}
       >
         <div className="space-y-10">
           <div className="space-y-3 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Flower Calendar</p>
-            <h2 className="text-3xl font-bold md:text-4xl">제주 사계절 꽃 달력</h2>
-            <p className="text-white/70">겨울 동백에서 봄 유채, 가을 메밀까지 — 꽃술에 담긴 계절</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Three Ways of Jeju Sool</p>
+            <h2 className="text-3xl font-bold md:text-4xl">제주 술의 세 갈래</h2>
+            <p className="text-white/70">거르지 않고, 맑게 거르고, 끓여 내리고 — 만드는 방법으로 나뉘는 제주 술</p>
           </div>
           <ol className="grid gap-8 md:grid-cols-3">
-            {(data?.flowers ?? []).map((flower) => {
-              const accent = SEASON_ACCENT[flower.season];
-              return (
-                <li key={flower.id} className="space-y-4 border-t border-gold/50 pt-6">
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
-                    <span className={`h-2.5 w-2.5 rounded-pill ${accent?.dot ?? "bg-gold"}`} aria-hidden="true" />
-                    {accent?.label} · {flower.season}
-                  </p>
-                  <h3 className="font-serif text-3xl font-bold text-gold">{flower.name}</h3>
-                  <p className="text-sm leading-relaxed text-white/75">{flower.story}</p>
-                </li>
-              );
-            })}
+            {(data?.sool_kinds ?? []).map((kind, i) => (
+              <li key={kind.id} className="space-y-4 border-t border-gold/50 pt-6">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
+                  <span className={`h-2.5 w-2.5 rounded-pill ${KIND_DOT[kind.id] ?? "bg-gold"}`} aria-hidden="true" />
+                  {String(i + 1).padStart(2, "0")} · {kind.label}
+                </p>
+                <h3 className="font-serif text-3xl font-bold text-gold">{kind.name}</h3>
+                <p className="text-sm leading-relaxed text-white/75">{kind.story}</p>
+                <p className="text-xs text-white/55">예: {kind.examples.join(" · ")}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>

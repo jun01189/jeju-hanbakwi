@@ -37,9 +37,9 @@ router = APIRouter(prefix="/note", tags=["제주 술 이야기 노트"])
 
 @router.get("", response_model=NoteHome)
 def home():
-    """첫 화면: 안내 문구 · 메인 시 · 꽃 달력."""
+    """첫 화면: 안내 문구 · 메인 시 · 제주 술의 세 갈래."""
     data = note.load_data()
-    return {key: data[key] for key in ("notice", "hero", "flowers")}
+    return {key: data[key] for key in ("notice", "hero", "sool_kinds")}
 
 
 @router.get("/products", response_model=list[NoteProductSummary])

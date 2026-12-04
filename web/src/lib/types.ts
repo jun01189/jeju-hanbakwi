@@ -98,7 +98,8 @@ export type NoteNotice = {
 export type NoteHome = {
   notice: NoteNotice;
   hero: { title: string; poem: string[]; poem_note: string };
-  flowers: { id: string; name: string; season: string; story: string }[];
+  /** 첫 화면 '제주 술의 세 갈래' — 탁주 · 약주 · 증류주. examples 는 도감에 있는 술 이름 */
+  sool_kinds: { id: string; name: string; label: string; story: string; examples: string[] }[];
 };
 
 export type NoteProductSummary = {
