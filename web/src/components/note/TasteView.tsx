@@ -80,7 +80,7 @@ function TasteSlider({
  * 술 사진 — 그 술 이름 · 도수와 맞는 더술닷컴 제품 사진만 씁니다. 없으면 다른 술 사진으로 대신하지 않고 '사진 없음'.
  * 병 사진은 가로세로 비율이 제각각이라 잘라 내지 않고(contain) 흰 바탕에 통째로 보여 줍니다.
  */
-function DrinkPhoto({
+export function DrinkPhoto({
   drink,
   className = "",
   showMissing = false,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { NoteProductSummary, NoteShop } from "@/lib/types";
+import type { NoteProductSummary, NoteShop, NoteTasteCategory } from "@/lib/types";
 import {
+  dexEntries,
   directionsEmbedUrl,
   directionsLinkUrl,
   formatDistance,
@@ -112,5 +113,23 @@ describe("toGuideHistory", () => {
     expect(history.some((h) => h.text === "서버 오류")).toBe(false);
     expect(history[3].text).toHaveLength(400);
     expect(history[5]).toEqual({ role: "bot", text: "네" });
+  });
+});
+
+describe("dexEntries — 제주 술 도감", () => {
+  const drink = (no: number, name: string) => ({ no, id: `sool-${no}`, name, abv: 12, maker: null, photo: null, photo_missing: null, facts: null });
+  const cat = (id: string, drinks: ReturnType<typeof drink>[]) =>
+    ({ id, name: `${id} 분류`, like: "", profile: null, aroma: null, photo: null, drinks }) as unknown as NoteTasteCategory;
+  const categories = [cat("b", [drink(3, "다"), drink(1, "가")]), cat("a", [drink(2, "나")])];
+
+  it("분류를 넘어 번호 순으로 한 줄로 펴고, 분류 이름을 붙입니다", () => {
+    const list = dexEntries(categories);
+    expect(list.map((d) => d.name)).toEqual(["가", "나", "다"]);
+    expect(list[1]).toMatchObject({ categoryId: "a", categoryName: "a 분류" });
+  });
+
+  it("분류를 고르면 그 분류의 술만", () => {
+    expect(dexEntries(categories, "a").map((d) => d.name)).toEqual(["나"]);
+    expect(dexEntries(categories, "없음")).toEqual([]);
   });
 });

@@ -43,8 +43,8 @@ export function ProductDetailView({ id }: { id: string }) {
     <Loadable {...state}>
       {(p) => (
         <div className="space-y-4">
-          <Link href="/products" className="text-sm text-secondary underline">
-            ← 맛 프로필 목록
+          <Link href="/taste" className="text-sm text-secondary underline">
+            ← 탐라아라길 제품 둘러보기
           </Link>
           <header className="space-y-1">
             <p className="text-sm font-semibold text-secondary">{p.series}</p>

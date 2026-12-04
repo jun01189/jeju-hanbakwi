@@ -1,5 +1,5 @@
 // 「제주 술 이야기 노트」 화면의 순수 함수. 화면 없이 테스트합니다.
-import type { NoteProductSummary, NoteShop, NoteTasteAxis } from "@/lib/types";
+import type { NoteDrink, NoteProductSummary, NoteShop, NoteTasteAxis, NoteTasteCategory } from "@/lib/types";
 
 /** 기업 확인 전인 값을 화면에 보여 줄 글자 */
 export const PENDING = "[기업 확인 중]";
@@ -142,4 +142,15 @@ export function toGuideHistory(
   return turns
     .slice(-6)
     .map((turn) => ({ ...turn, text: turn.text.slice(0, 400) }));
+}
+
+// ── ② 제주 술 도감 ──
+export type DexEntry = NoteDrink & { categoryId: string; categoryName: string };
+
+/** 취향 분류마다 나뉜 술을 한 줄로 펴서 번호(no) 순으로. categoryId 를 주면 그 분류만 */
+export function dexEntries(categories: NoteTasteCategory[], categoryId: string | null = null): DexEntry[] {
+  return categories
+    .filter((c) => categoryId === null || c.id === categoryId)
+    .flatMap((c) => c.drinks.map((d) => ({ ...d, categoryId: c.id, categoryName: c.name })))
+    .sort((a, b) => a.no - b.no);
 }
