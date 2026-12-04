@@ -10,32 +10,40 @@ export function AdultGate() {
   if (answer !== null) return null; // 이미 답했거나(yes/no) 서버에서 그리는 중(pending)
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="adult-title" className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4">
-      <div className="w-full max-w-sm space-y-4 rounded-card bg-surface p-6 text-center shadow-lg">
-        <p className="text-sm font-semibold text-secondary">제주 술 이야기 노트</p>
-        <h2 id="adult-title" className="text-xl font-extrabold">
-          만 19세 이상입니까?
-        </h2>
-        <p className="text-sm text-muted">
-          이 사이트에는 전통주 정보가 있습니다. 19세 미만이면 제주 신화 · 꽃 · 오름 이야기만 볼 수 있어요.
-        </p>
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => setAdult("no")}
-            className="rounded-pill border border-line px-4 py-2.5 text-sm font-semibold hover:border-primary"
-          >
-            아니오
-          </button>
-          <button
-            type="button"
-            onClick={() => setAdult("yes")}
-            className="rounded-pill bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark"
-          >
-            예, 만 19세 이상
-          </button>
+    // 경고 창이라는 느낌이 들도록 어두운 창 + 버건디 띠 + '19' 표시(청소년 유해 표시처럼 빨간 원). 뒤 화면은 흐리게 가립니다
+    <div role="dialog" aria-modal="true" aria-labelledby="adult-title" className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-sm overflow-hidden rounded-card border border-white/10 bg-ink text-center text-white shadow-2xl">
+        <div className="h-1 bg-primary" aria-hidden="true" />
+        <div className="space-y-5 px-7 pb-7 pt-8">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-pill border-4 border-primary text-2xl font-extrabold text-white" aria-hidden="true">
+            19
+          </div>
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/50">Adults only</p>
+            <h2 id="adult-title" className="text-2xl font-extrabold">
+              만 19세 이상입니까?
+            </h2>
+          </div>
+          <p className="break-keep text-sm leading-relaxed text-white/70">
+            이 사이트에는 전통주 정보가 있습니다. 19세 미만이면 제주 신화 · 꽃 · 오름 이야기만 볼 수 있어요.
+          </p>
+          <div className="grid grid-cols-2 gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setAdult("no")}
+              className="rounded-pill border border-white/25 px-4 py-2.5 text-sm font-semibold text-white/85 hover:border-white/60 hover:text-white"
+            >
+              아니오
+            </button>
+            <button
+              type="button"
+              onClick={() => setAdult("yes")}
+              className="rounded-pill bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark"
+            >
+              예, 만 19세 이상
+            </button>
+          </div>
         </div>
-        <p className="text-xs text-muted">학습용 결과물(공식 안내 아님)</p>
       </div>
     </div>
   );
