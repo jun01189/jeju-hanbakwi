@@ -54,20 +54,21 @@ export function HomeView() {
 
   return (
     <div className="space-y-14 md:space-y-20">
+      {/* 1600px 넘는 넓은 화면에서는 사진을 왼쪽, 소개 글 · 알기 찾기 경험하기를 오른쪽에 나란히(폭 1600px, 가운데). 그보다 좁으면 지금처럼 위아래로 */}
+      <div className="space-y-14 md:space-y-20 3xl:relative 3xl:mt-14 3xl:ml-[calc(50%-800px)] 3xl:grid 3xl:w-[1600px] 3xl:grid-cols-[minmax(0,1fr)_480px] 3xl:items-stretch 3xl:gap-12 3xl:space-y-0">
       {/* ── 메인 비주얼 — 참고 이미지처럼 창 너비 전체, 맨 위 메뉴 줄 뒤까지. 태블릿 이상은 사진 본래 비율(1672:941)로 좌우가 잘리지 않게 ── */}
       {/* 사진 원본 폭이 1672px 이라, 그보다 넓은 화면(1600px~)에서는 늘어나 흐려지지 않게 폭을 1600px 로 묶고 가운데 둡니다(모서리는 둥글게).
           세로는 화면 높이의 72% 까지만 — 넓은 화면에서 첫 화면이 너무 길어지지 않게 */}
-      <section className={`${FULL_BLEED} -mt-8 flex h-[min(86svh,760px)] min-h-[560px] items-center overflow-hidden bg-[#efe6db] md:aspect-[1672/941] md:h-auto md:max-h-[72svh] md:min-h-[480px] min-[1600px]:ml-[calc(50%-800px)] min-[1600px]:mt-14 min-[1600px]:w-[1600px] min-[1600px]:rounded-card`}>
+      <section className={`${FULL_BLEED} -mt-8 flex h-[min(86svh,760px)] min-h-[560px] items-center overflow-hidden bg-[#efe6db] md:aspect-[1672/941] md:h-auto md:max-h-[72svh] md:min-h-[480px] 3xl:ml-0 3xl:mt-0 3xl:aspect-auto 3xl:h-auto 3xl:max-h-none 3xl:w-full 3xl:rounded-card`}>
         <img
           src="/hero/jeju-brewery.webp"
           alt="한라산과 제주 바다가 보이는 현무암 해안 위에 놓인 술병과 맑은 술 한 잔, 귤"
           fetchPriority="high"
           className="hero-zoom absolute inset-0 h-full w-full object-cover object-[78%_50%] md:object-center"
         />
-        {/* 왼쪽 글자가 읽히도록 사진의 밝은 하늘빛을 왼쪽으로 펼치고, 메뉴 줄이 놓이는 위쪽도 살짝 밝힙니다 */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#f4efe6]/95 via-[#f4efe6]/80 to-[#f4efe6]/40 md:via-[#f4efe6]/45 md:to-transparent" aria-hidden="true" />
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#f4efe6]/80 to-transparent" aria-hidden="true" />
-        {/* 사진 아래쪽 흰 흐림은 뺐습니다 — 해안 · 술병 사진이 끝까지 또렷하게 보이도록 */}
+        {/* 사진을 또렷하게 보이려고 태블릿 이상에서는 흐림 층을 모두 뺐습니다.
+            휴대폰은 글자가 술병 사진 위에 바로 겹치므로, 글자가 읽히도록 왼쪽을 밝히는 층만 남깁니다 */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#f4efe6]/95 via-[#f4efe6]/80 to-[#f4efe6]/40 md:hidden" aria-hidden="true" />
 
         <div className="relative mx-auto w-full max-w-6xl px-6 pt-24 md:px-8 lg:pt-16">
           <div className="rise-in max-w-xl space-y-6 border-l border-olive/50 pl-6 text-olive md:pl-8">
@@ -75,7 +76,7 @@ export function HomeView() {
               Jeju<span className="hidden sm:inline"> · {BRAND.tagline}</span>
             </p>
             <h1 className="break-keep text-3xl font-bold leading-[1.15] sm:text-4xl md:text-5xl xl:text-6xl">{data?.hero.title ?? BRAND.name}</h1>
-            <div className="space-y-1 break-keep font-serif text-base leading-relaxed text-ink/80 sm:text-lg">
+            <div className="space-y-1 break-keep font-serif text-base leading-relaxed text-ink/80 sm:text-lg md:font-medium md:text-ink md:[text-shadow:0_0_6px_rgba(255,255,255,0.9),0_0_1px_rgba(255,255,255,1)]">
               {(data?.hero.poem ?? []).map((line) => (
                 <p key={line}>{line}</p>
               ))}
@@ -89,7 +90,7 @@ export function HomeView() {
               </Link>
               <Link
                 href="/trip"
-                className="inline-flex items-center gap-2 rounded-pill border border-olive/60 bg-white/50 px-6 py-3 text-sm font-semibold text-olive backdrop-blur-sm transition-colors hover:bg-white/80"
+                className="inline-flex items-center gap-2 rounded-pill border border-olive/60 bg-white/85 px-6 py-3 text-sm font-semibold text-olive transition-colors hover:bg-white"
               >
                 양조장 여행
               </Link>
@@ -98,28 +99,33 @@ export function HomeView() {
         </div>
       </section>
 
+      <div className="space-y-14 md:space-y-20 3xl:flex 3xl:flex-col 3xl:justify-center 3xl:gap-8 3xl:space-y-0">
       {/* ── 소개 한 줄 ── */}
-      <section className="mx-auto max-w-3xl space-y-6 text-center">
+      <section className="mx-auto max-w-3xl space-y-6 text-center 3xl:mx-0 3xl:space-y-4 3xl:text-left">
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Our Note</p>
-        <h2 className="break-keep text-2xl font-bold leading-snug sm:text-3xl md:text-4xl">
+        <h2 className="break-keep text-2xl font-bold leading-snug sm:text-3xl md:text-4xl 3xl:text-[1.75rem]">
           술 한 병에 담긴 제주의 계절,
           <br />
           그 이야기를 한 편의 시로 읽습니다.
         </h2>
-        <p className="text-muted">
+        <p className="text-muted 3xl:text-sm 3xl:leading-relaxed">
           많이 마시는 법이 아니라, 이해하고 고르고 경험하는 법을 이야기합니다. 제주의 꽃과 신화, 바다와 사람의 이야기로 전통주를 만나 보세요.
         </p>
         <p className="text-xs text-muted">만든 사람 · {BRAND.author}</p>
       </section>
 
       {/* ── 알기 · 찾기 · 경험하기 ── */}
-      <section aria-label="알기 · 찾기 · 경험하기" className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3">
+      <section aria-label="알기 · 찾기 · 경험하기" className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3 3xl:grid-cols-1">
         {FLOWS.map(({ no, title, body, menus }) => (
-          <article key={title} className="flex flex-col gap-4 bg-surface p-8 md:p-10">
-            <p className="font-serif text-4xl text-gold">{no}</p>
-            <h2 className="text-2xl font-bold">{title}</h2>
+          <article key={title} className="flex flex-col gap-4 bg-surface p-8 md:p-10 3xl:gap-1.5 3xl:px-6 3xl:py-4">
+            {/* 넓은 화면 오른쪽 칸에서는 번호와 제목을 한 줄로 줄여 사진 높이 안에 들어가게 */}
+            <p className="font-serif text-4xl text-gold 3xl:hidden">{no}</p>
+            <h2 className="text-2xl font-bold 3xl:text-lg">
+              <span className="mr-2 hidden font-serif text-gold 3xl:inline">{no}</span>
+              {title}
+            </h2>
             <p className="text-sm leading-relaxed text-muted">{body}</p>
-            <div className="mt-auto flex flex-col gap-2 pt-4">
+            <div className="mt-auto flex flex-col gap-2 pt-4 3xl:flex-row 3xl:gap-6 3xl:pt-1">
               {menus.map((index) => (
                 <Link
                   key={NOTE_MENU[index].href}
@@ -134,6 +140,8 @@ export function HomeView() {
           </article>
         ))}
       </section>
+      </div>
+      </div>
 
       {/* ── 풍경 띠 ── */}
       <section className={`${PANEL} flex min-h-[340px] items-center bg-basalt md:min-h-[380px]`}>
