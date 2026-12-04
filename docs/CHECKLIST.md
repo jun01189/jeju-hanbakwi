@@ -821,3 +821,4 @@ odcloud 인증키는 `api/.env` 의 `ODCLOUD_API_KEY` 에만 둠(이름만 `.env
 | 첫 화면 배경을 한라산 · 제주 바다 · 현무암 해안 위 술병 · 잔 · 귤 사진으로 (`web/public/hero/jeju-brewery.webp` 덮어씀, 이름 그대로), 대체 글 수정 (`HomeView.tsx`) | ✅ 웹 lint · tsc · test 22 · build, 로컬 첫 화면 캡처 |
 | 실제 사이트 | ✅ 배포 뒤 첫 화면 확인 |
 | 앱(Flutter) 첫 화면 사진 (`app/assets/hero/`) | ⏳ 웹만 바꿈 |
+| 사진 아래쪽 흰 흐림(바탕색 그라데이션)을 뺌 (`HomeView.tsx`) | ✅ 웹 lint · tsc · test 22 · build, 로컬 · 배포 첫 화면 캡처 |

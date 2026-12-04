@@ -65,8 +65,7 @@ export function HomeView() {
         {/* 왼쪽 글자가 읽히도록 사진의 밝은 하늘빛을 왼쪽으로 펼치고, 메뉴 줄이 놓이는 위쪽도 살짝 밝힙니다 */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#f4efe6]/95 via-[#f4efe6]/80 to-[#f4efe6]/40 md:via-[#f4efe6]/45 md:to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#f4efe6]/80 to-transparent" aria-hidden="true" />
-        {/* 사진 아래쪽을 페이지 바탕색으로 부드럽게 이어 다음 구역과 자연스럽게 연결 */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-page to-transparent" aria-hidden="true" />
+        {/* 사진 아래쪽 흰 흐림은 뺐습니다 — 해안 · 술병 사진이 끝까지 또렷하게 보이도록 */}
 
         <div className="relative mx-auto w-full max-w-6xl px-6 pt-24 md:px-8 lg:pt-16">
           <div className="rise-in max-w-xl space-y-6 border-l border-olive/50 pl-6 text-olive md:pl-8">
