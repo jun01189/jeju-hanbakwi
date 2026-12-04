@@ -814,3 +814,10 @@ odcloud 인증키는 `api/.env` 의 `ODCLOUD_API_KEY` 에만 둠(이름만 `.env
 |---|---|
 | 답을 브라우저 저장소(localStorage)에 남겨 한 번 답하면 다시 묻지 않던 것 → 메모리에만 두어 새로고침 · 새 방문마다 묻고, 메뉴 이동 중에는 유지 (`lib/note/storage.ts`) | ✅ 웹 lint · tsc · test 22 · build, 로컬: 처음 뜸 → '예' 뒤 사라짐 → 메뉴 이동해도 안 뜸 → 새로고침하면 다시 뜸 |
 | 실제 사이트 | ✅ 배포 뒤 새로고침으로 확인 |
+
+## ㊴ 첫 화면 배경 사진 교체 (2026-12-04)
+| 고친 것 | 확인 |
+|---|---|
+| 첫 화면 배경을 한라산 · 제주 바다 · 현무암 해안 위 술병 · 잔 · 귤 사진으로 (`web/public/hero/jeju-brewery.webp` 덮어씀, 이름 그대로), 대체 글 수정 (`HomeView.tsx`) | ✅ 웹 lint · tsc · test 22 · build, 로컬 첫 화면 캡처 |
+| 실제 사이트 | ✅ 배포 뒤 첫 화면 확인 |
+| 앱(Flutter) 첫 화면 사진 (`app/assets/hero/`) | ⏳ 웹만 바꿈 |

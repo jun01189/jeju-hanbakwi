@@ -58,7 +58,7 @@ export function HomeView() {
       <section className={`${FULL_BLEED} -mt-8 flex h-[min(86svh,760px)] min-h-[560px] items-center overflow-hidden bg-[#efe6db] md:aspect-[1672/941] md:h-auto md:max-h-[82svh] md:min-h-[520px]`}>
         <img
           src="/hero/jeju-brewery.webp"
-          alt="제주 바다와 한라산을 배경으로 놓인 막걸리 · 맑은 술 병과 잔, 귤"
+          alt="한라산과 제주 바다가 보이는 현무암 해안 위에 놓인 술병과 맑은 술 한 잔, 귤"
           fetchPriority="high"
           className="hero-zoom absolute inset-0 h-full w-full object-cover object-[78%_50%] md:object-center"
         />
