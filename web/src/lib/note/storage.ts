@@ -1,26 +1,9 @@
-// 브라우저에만 남기는 것: 성인 확인 답.
+// 성인 확인 답은 "지금 열린 화면" 에만 기억합니다(브라우저 저장소에 남기지 않음).
+// 저장소에 남기면 한 번 답한 뒤로는 새로고침 · 다시 방문 때 묻지 않아서, 새로고침할 때마다 다시 묻도록 메모리에만 둡니다.
+// 메뉴를 옮겨 다니는 동안(페이지 새로 불러오기 없음)은 답이 그대로 유지됩니다.
 // useSyncExternalStore 로 읽어 서버에서 미리 그릴 때와 브라우저에서 그릴 때가 어긋나지 않게 합니다.
-// 저장소를 못 쓰는 환경(사생활 보호 창 등)에서도 화면이 죽지 않도록 모든 읽기·쓰기를 try 로 감쌉니다.
-const ADULT_KEY = "jeju-note-adult";
 const listeners = new Set<() => void>();
-
-function read(key: string): string | null {
-  try {
-    return window.localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function write(key: string, value: string | null) {
-  try {
-    if (value === null) window.localStorage.removeItem(key);
-    else window.localStorage.setItem(key, value);
-  } catch {
-    // 저장하지 못해도 이번 화면에서는 계속 진행합니다
-  }
-  listeners.forEach((listener) => listener());
-}
+let adultAnswer: "yes" | "no" | null = null;
 
 export function subscribe(listener: () => void) {
   listeners.add(listener);
@@ -29,9 +12,9 @@ export function subscribe(listener: () => void) {
 
 // ── 성인 확인: "yes" | "no" | null(아직 답하지 않음). 서버에서는 "pending" ──
 export type AdultAnswer = "yes" | "no" | null | "pending";
-export const getAdult = (): AdultAnswer => {
-  const value = read(ADULT_KEY);
-  return value === "yes" || value === "no" ? value : null;
-};
+export const getAdult = (): AdultAnswer => adultAnswer;
 export const getAdultOnServer = (): AdultAnswer => "pending";
-export const setAdult = (answer: "yes" | "no" | null) => write(ADULT_KEY, answer);
+export const setAdult = (answer: "yes" | "no" | null) => {
+  adultAnswer = answer;
+  listeners.forEach((listener) => listener());
+};
