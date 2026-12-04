@@ -3,9 +3,11 @@
 // 기획안 6-4 공통 푸터. 문구는 서버(GET /note)에서 받고, 서버에 닿지 못해도 학습용 표시와 건강 경고는 항상 보입니다.
 // 와인 저장고 색(cellar) 띠 위에 두어 페이지 끝을 깊고 단단하게 마무리합니다.
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ServerStatusBadge } from "@/components/ServerStatusBadge";
 import { useNoteHome } from "@/hooks/useNote";
 import { BRAND } from "@/lib/brand";
+import { pageWidthClass } from "@/lib/note/pure";
 import { setAdult } from "@/lib/note/storage";
 import { BAND_PHOTO } from "@/lib/note/photos";
 import type { NoteNotice } from "@/lib/types";
@@ -20,11 +22,12 @@ const FALLBACK: NoteNotice = {
 
 export function SiteFooter() {
   const { data } = useNoteHome();
+  const pathname = usePathname();
   const notice = data?.notice ?? FALLBACK;
 
   return (
     <footer className="bg-cellar bg-[radial-gradient(900px_400px_at_0%_0%,rgb(161_156_113/0.22),transparent_60%)] text-white/70">
-      <div className="mx-auto grid max-w-page gap-8 px-4 py-12 md:grid-cols-[1.2fr_1fr]">
+      <div className={`mx-auto grid ${pageWidthClass(pathname)} gap-8 px-4 py-12 md:grid-cols-[1.2fr_1fr]`}>
         <div className="space-y-3">
           <p className="font-serif text-2xl font-bold text-white">{BRAND.name}</p>
           <p className="text-sm">{BRAND.description}</p>

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { NoteProductSummary, NoteShop, NoteTasteCategory } from "@/lib/types";
 import {
   dexEntries,
+  pageWidthClass,
   directionsEmbedUrl,
   directionsLinkUrl,
   formatDistance,
@@ -131,5 +132,19 @@ describe("dexEntries — 제주 술 도감", () => {
   it("분류를 고르면 그 분류의 술만", () => {
     expect(dexEntries(categories, "a").map((d) => d.name)).toEqual(["나"]);
     expect(dexEntries(categories, "없음")).toEqual([]);
+  });
+});
+
+describe("pageWidthClass — 화면 너비", () => {
+  it("도감 · 양조장 여행 · 양조장 이야기(아래 주소 포함)는 넓게", () => {
+    expect(pageWidthClass("/products")).toBe("max-w-page");
+    expect(pageWidthClass("/products/abc")).toBe("max-w-page");
+    expect(pageWidthClass("/trip")).toBe("max-w-page");
+    expect(pageWidthClass("/brewery")).toBe("max-w-page");
+  });
+  it("첫 화면 · 취향 찾기 · 이름만 비슷한 주소는 예전 너비", () => {
+    expect(pageWidthClass("/")).toBe("max-w-6xl");
+    expect(pageWidthClass("/taste")).toBe("max-w-6xl");
+    expect(pageWidthClass("/tripx")).toBe("max-w-6xl");
   });
 });

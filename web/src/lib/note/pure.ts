@@ -154,3 +154,12 @@ export function dexEntries(categories: NoteTasteCategory[], categoryId: string |
     .flatMap((c) => c.drinks.map((d) => ({ ...d, categoryId: c.id, categoryName: c.name })))
     .sort((a, b) => a.no - b.no);
 }
+
+// ── 화면 너비 ──
+/** 넓게(1440px) 보여 줄 화면. 사진 카드 · 지도가 많은 곳만 넓히고, 첫 화면 · 취향 찾기 등은 예전 너비(1152px)로 둡니다 */
+export const WIDE_PAGES = ["/products", "/trip", "/brewery"];
+
+/** 주소에 맞는 최대 너비 class. 머리줄 · 본문 · 아래쪽이 같은 값을 써서 줄이 맞습니다 */
+export function pageWidthClass(pathname: string): "max-w-page" | "max-w-6xl" {
+  return WIDE_PAGES.some((p) => pathname === p || pathname.startsWith(`${p}/`)) ? "max-w-page" : "max-w-6xl";
+}

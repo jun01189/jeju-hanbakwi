@@ -26,7 +26,7 @@
   --radius-card: 14px;
   --radius-pill: 999px;
 
-  /* 화면 최대 너비(max-w-page). 넓은 모니터에서 양옆 여백이 너무 커서 1152px → 1440px */
+  /* 넓은 화면의 최대 너비(max-w-page, 1440px) — 도감 · 양조장 여행 · 양조장 이야기만. 어느 화면이 넓은지는 lib/note/pure.ts 의 WIDE_PAGES */
   --container-page: 90rem;
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",

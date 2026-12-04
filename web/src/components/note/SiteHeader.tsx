@@ -8,10 +8,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BRAND } from "@/lib/brand";
+import { pageWidthClass } from "@/lib/note/pure";
 import { SiteNav } from "./SiteNav";
 
 export function SiteHeader() {
-  const isHome = usePathname() === "/";
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function SiteHeader() {
         overPhoto ? "border-olive/25 bg-transparent" : "border-line bg-page/90 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex max-w-page flex-col gap-2 px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:py-4">
+      <div className={`mx-auto flex ${pageWidthClass(pathname)} flex-col gap-2 px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:py-4`}>
         <Link href="/" className="group flex items-baseline gap-2 whitespace-nowrap">
           <span className={`font-serif text-xl font-bold tracking-tight ${overPhoto ? "text-olive" : "text-ink"}`}>{BRAND.name}</span>
           <span className="text-[0.625rem] font-semibold uppercase tracking-[0.3em] text-gold">Jeju Sool Note</span>

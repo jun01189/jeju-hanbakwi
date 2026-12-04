@@ -3,6 +3,7 @@ import { Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import { AdultGate } from "@/components/note/AdultGate";
 import { GuideChat } from "@/components/note/GuideChat";
+import { PageMain } from "@/components/note/PageMain";
 import { SiteFooter } from "@/components/note/SiteFooter";
 import { SiteHeader } from "@/components/note/SiteHeader";
 import { BRAND } from "@/lib/brand";
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="@container flex min-h-screen flex-col overflow-x-clip antialiased">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-page flex-1 px-4 pb-16 pt-8">{children}</main>
+        <PageMain>{children}</PageMain>
         <SiteFooter />
         {/* 모든 화면 오른쪽 아래 술길 안내 챗봇 (성인 확인 뒤에만 보임) */}
         <GuideChat />
