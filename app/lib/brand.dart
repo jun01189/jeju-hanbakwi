@@ -6,7 +6,7 @@ class Brand {
   static const String englishName = 'Jeju Sool Note';
 
   /// 첫 화면에 보이는 만든 사람 이름
-  static const String author = '이상용';
+  static const String author = '임명준';
 
   /// 서버에 닿지 못해도 빠지면 안 되는 안내(웹 SiteFooter 의 FALLBACK 과 같음).
   static const String learning = '학습용 결과물(공식 안내 아님)';

@@ -785,3 +785,10 @@ odcloud 인증키는 `api/.env` 의 `ODCLOUD_API_KEY` 에만 둠(이름만 `.env
 | 과정 글 카드 5개 · 안내 문구를 지우고 `web/public/images/brewery-process.svg`(사이트 색 · 흰 바탕, 다섯 단계 그림) 한 장으로 바꿈. 대체 글은 서버 단계 이름으로 만듦. 휴대폰에서는 그림 폭을 지키고 옆으로 밀어 봄 (`BreweryView.tsx`) | ✅ 웹 lint · tsc · test 22 · build · 로컬 화면(그림 불러옴, 옛 글 없음) |
 | 실제 사이트 | ✅ 배포 뒤 그림 확인 |
 | 휴대폰 실기기에서 옆으로 밀어 보기 | ⏳ 실제 휴대폰으로는 확인하지 못함 |
+
+## ㉟ 만든 사람 이름 바꿈 (2026-12-04)
+| 고친 것 | 확인 |
+|---|---|
+| 만든 사람을 '임명준'으로 (`web/src/lib/brand.ts`, `app/lib/brand.dart`) — 첫 화면 'OUR NOTE' 아래 표기 | ✅ 웹 lint · tsc · test 22 · build, 앱 flutter analyze, 로컬 첫 화면 |
+| 실제 사이트 | ✅ 배포 뒤 첫 화면 확인 |
+| 앱 화면 | ⏳ 앱은 배포하지 않아 휴대폰에서 확인하지 못함 |
