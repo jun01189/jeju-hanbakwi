@@ -11,7 +11,7 @@ export default function BreweryPage() {
       intro={
         <section className="space-y-2">
           <h1 className="text-2xl font-extrabold md:text-3xl">양조장 이야기</h1>
-          <p className="text-muted">고려 시대부터 이어진 제주 증류주의 길과, 그 길을 잇는 제주 양조장의 이야기입니다.</p>
+          <p className="text-muted">고려에서 오늘까지, 제주 증류주의 길</p>
         </section>
       }
     />
