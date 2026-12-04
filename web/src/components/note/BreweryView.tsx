@@ -1,7 +1,7 @@
 "use client";
 
 // ④ 양조장 이야기 — 자료는 서버(GET /note/brewery).
-// 한 기업이 아니라 제주 증류주의 역사 · 제주 양조장 전체의 이야기. 제주 술 낱말과 역사 · 영상 → 술이 만들어지는 과정, 두 덩어리로만 간략하게.
+// 한 기업이 아니라 제주 증류주의 역사 · 제주 양조장 전체의 이야기. 제주 술 낱말과 역사 · 영상 → 술이 만들어지는 과정(그림 한 장), 두 덩어리로만 간략하게.
 // (방문 정보 · 기업 정보 · 기획 제안 체험은 확인된 내용이 없거나 사이트 취지와 멀어 뺐습니다)
 import type { ReactNode } from "react";
 import { PlayCircle } from "lucide-react";
@@ -104,18 +104,17 @@ export function BreweryView({ intro }: { intro: ReactNode }) {
             <VideoSlot video={b.video} />
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold">술이 만들어지는 과정</h2>
-            <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {b.process.map((s, i) => (
-                <li key={s.step} className="rounded-card border border-line bg-surface p-4">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-pill bg-primary text-sm font-bold text-white">{i + 1}</span>
-                  <h3 className="mt-2 font-bold">{s.step}</h3>
-                  <p className="mt-1 text-sm text-muted">{s.body}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="text-xs text-muted">{b.process_note}</p>
+          {/* 과정은 글 카드 대신 그림 한 장으로(web/public/images/brewery-process.svg — 제목 · 다섯 단계 · 안내 문구가 그림 안에 있음).
+              좁은 휴대폰에서는 글씨가 너무 작아지지 않게 그림 폭을 지키고 옆으로 밀어 보게 합니다. 대체 글은 서버의 단계 이름으로 */}
+          <section className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+            <img
+              src="/images/brewery-process.svg"
+              alt={`술이 만들어지는 과정: ${b.process.map((s) => s.step).join(" → ")}. ${b.process_note}`}
+              width={1600}
+              height={640}
+              loading="lazy"
+              className="h-auto w-full min-w-[720px] rounded-card border border-line bg-surface"
+            />
           </section>
         </div>
       )}
