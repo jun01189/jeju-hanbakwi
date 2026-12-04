@@ -26,6 +26,9 @@
   --radius-card: 14px;
   --radius-pill: 999px;
 
+  /* 화면 최대 너비(max-w-page). 넓은 모니터에서 양옆 여백이 너무 커서 1152px → 1440px */
+  --container-page: 90rem;
+
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
     "Noto Sans KR", "Malgun Gothic", sans-serif;
   /* 제목용 명조체. 불러오지 못하면 시스템 명조체로 */

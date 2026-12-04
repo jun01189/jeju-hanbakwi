@@ -30,7 +30,7 @@ export function SiteHeader() {
         overPhoto ? "border-olive/25 bg-transparent" : "border-line bg-page/90 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:py-4">
+      <div className="mx-auto flex max-w-page flex-col gap-2 px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:py-4">
         <Link href="/" className="group flex items-baseline gap-2 whitespace-nowrap">
           <span className={`font-serif text-xl font-bold tracking-tight ${overPhoto ? "text-olive" : "text-ink"}`}>{BRAND.name}</span>
           <span className="text-[0.625rem] font-semibold uppercase tracking-[0.3em] text-gold">Jeju Sool Note</span>

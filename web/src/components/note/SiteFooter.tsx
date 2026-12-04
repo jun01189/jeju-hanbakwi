@@ -24,7 +24,7 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-cellar bg-[radial-gradient(900px_400px_at_0%_0%,rgb(161_156_113/0.22),transparent_60%)] text-white/70">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[1.2fr_1fr]">
+      <div className="mx-auto grid max-w-page gap-8 px-4 py-12 md:grid-cols-[1.2fr_1fr]">
         <div className="space-y-3">
           <p className="font-serif text-2xl font-bold text-white">{BRAND.name}</p>
           <p className="text-sm">{BRAND.description}</p>

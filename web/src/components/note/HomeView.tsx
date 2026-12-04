@@ -67,7 +67,7 @@ export function HomeView() {
         {/* 사진 아래쪽을 페이지 바탕색으로 부드럽게 이어 다음 구역과 자연스럽게 연결 */}
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-page to-transparent" aria-hidden="true" />
 
-        <div className="relative mx-auto w-full max-w-6xl px-6 pt-24 md:px-8 lg:pt-16">
+        <div className="relative mx-auto w-full max-w-page px-6 pt-24 md:px-8 lg:pt-16">
           <div className="rise-in max-w-xl space-y-6 border-l border-olive/50 pl-6 text-olive md:pl-8">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">
               Jeju<span className="hidden sm:inline"> · {BRAND.tagline}</span>

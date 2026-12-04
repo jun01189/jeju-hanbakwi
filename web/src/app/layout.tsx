@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="@container flex min-h-screen flex-col overflow-x-clip antialiased">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8">{children}</main>
+        <main className="mx-auto w-full max-w-page flex-1 px-4 pb-16 pt-8">{children}</main>
         <SiteFooter />
         {/* 모든 화면 오른쪽 아래 술길 안내 챗봇 (성인 확인 뒤에만 보임) */}
         <GuideChat />
