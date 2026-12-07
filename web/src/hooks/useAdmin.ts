@@ -80,5 +80,12 @@ export function useAdmin() {
     if (session) void load(session);
   }, [session, load]);
 
-  return { state, login, logout, reload };
+  // 다른 구역(여행지 · 사용자 · AI 사용량)에서 401 을 받았을 때: 로그인이 끝났다고 알리고 다시 로그인하게 합니다
+  const expire = useCallback(() => {
+    clearSession();
+    setSession(null);
+    setState({ kind: "signed-out", message: "로그인이 끝났어요. 다시 로그인해 주세요." });
+  }, []);
+
+  return { state, token: session?.token ?? null, login, logout, reload, expire };
 }

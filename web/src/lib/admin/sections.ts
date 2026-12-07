@@ -8,9 +8,9 @@ export type AdminSection = { id: AdminSectionId; label: string; description: str
 
 export const ADMIN_SECTIONS: AdminSection[] = [
   { id: "overview", label: "상태판", description: "서버 연결 상태, 자료 수, 손봐야 할 곳", needsDb: false },
-  { id: "spots", label: "여행지 관리", description: "명소 추가 · 수정 · 숨기기 (서버 주소 /admin/spots 준비됨)", needsDb: true },
-  { id: "users", label: "사용자 관리", description: "회원 목록 · 이용 정지 (서버 주소 /admin/users 준비됨)", needsDb: true },
-  { id: "ai-usage", label: "AI 사용량", description: "술길 안내 · 일정 AI 를 쓴 양 (서버 주소 /admin/ai-usage 준비됨)", needsDb: true },
+  { id: "spots", label: "여행지 관리", description: "명소 찾기 · 추가 · 수정 · 숨기기", needsDb: true },
+  { id: "users", label: "사용자 관리", description: "회원 찾기 · 이용 정지 · 정지 풀기", needsDb: true },
+  { id: "ai-usage", label: "AI 사용량", description: "기간별 요청 · 토큰 · 많이 쓴 사용자", needsDb: true },
 ];
 
 /** 손봐야 할 곳을 구역(술 · 양조장 …)별로 셉니다. 상태판의 거르기 칩에 씁니다 */

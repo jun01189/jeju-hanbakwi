@@ -8,9 +8,16 @@ import { ADMIN_SECTIONS, type AdminSectionId } from "@/lib/admin/sections";
 import type { AdminOverview } from "@/lib/types";
 import { chip } from "@/components/ui";
 import { AdminOverviewPanel } from "./AdminOverviewPanel";
+import { AdminSpotsPanel } from "./AdminSpotsPanel";
+import { AdminUsagePanel } from "./AdminUsagePanel";
+import { AdminUsersPanel } from "./AdminUsersPanel";
 
-const SECTION_VIEWS: Partial<Record<AdminSectionId, (props: { overview: AdminOverview }) => React.ReactNode>> = {
+type SectionProps = { overview: AdminOverview; token: string; onExpired: () => void };
+const SECTION_VIEWS: Partial<Record<AdminSectionId, (props: SectionProps) => React.ReactNode>> = {
   overview: AdminOverviewPanel,
+  spots: AdminSpotsPanel,
+  users: AdminUsersPanel,
+  "ai-usage": AdminUsagePanel,
 };
 
 const box = "space-y-3 rounded-card border border-line bg-surface p-6 text-center";
@@ -61,7 +68,7 @@ function Gate({ state, login, reload }: { state: AdminState; login: () => void; 
 }
 
 export function AdminView() {
-  const { state, login, logout, reload } = useAdmin();
+  const { state, token, login, logout, reload, expire } = useAdmin();
   const [section, setSection] = useState<AdminSectionId>("overview");
   const current = ADMIN_SECTIONS.find((s) => s.id === section) ?? ADMIN_SECTIONS[0];
   const dbReady = state.kind === "ready" && state.overview.system.database === "ok";
@@ -98,8 +105,8 @@ export function AdminView() {
               </button>
             ))}
           </nav>
-          {View && (!current.needsDb || dbReady) ? (
-            <View overview={state.overview} />
+          {View && token && (!current.needsDb || dbReady) ? (
+            <View overview={state.overview} token={token} onExpired={expire} />
           ) : (
             <div className={box}>
               <p className="font-bold">{current.label}</p>

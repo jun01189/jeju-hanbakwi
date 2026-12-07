@@ -38,6 +38,67 @@ export type AdminOverview = {
   issues: AdminIssue[];
 };
 
+/** GET /meta — 여행지 분류 · 지역 · 테마 선택지 */
+export type Meta = { themes: string[]; areas: string[]; categories: string[] };
+
+/** GET /admin/spots 의 한 줄. 숨긴 곳(hidden)과 자료 출처(source: sample · tourapi · admin)까지 옵니다 */
+export type AdminSpot = Spot & {
+  lat: number | null;
+  lng: number | null;
+  overview: string;
+  image_source_url: string | null;
+  hidden: boolean;
+  source: string;
+};
+export type AdminSpotPage = { items: AdminSpot[]; next_cursor: number | null; total: number | null };
+/** POST /admin/spots · PATCH /admin/spots/{id} 에 보내는 칸(PATCH 는 바뀐 칸만) */
+export type AdminSpotInput = {
+  title: string;
+  category: string;
+  area: string;
+  address: string;
+  one_liner: string;
+  overview: string;
+  theme_tags: string[];
+  indoor: boolean;
+  lat: number | null;
+  lng: number | null;
+  image_url: string | null;
+  image_credit: string | null;
+  image_source_url: string | null;
+  hidden?: boolean;
+};
+
+export type AdminUser = {
+  id: string;
+  email: string | null;
+  suspended: boolean;
+  created_at: string;
+  favorite_count: number;
+  trip_count: number;
+};
+export type AdminUserPage = { items: AdminUser[]; next_cursor: number | null };
+
+export type UsageSummary = {
+  requests: number;
+  ai_requests: number;
+  rule_requests: number;
+  user_key_requests: number;
+  server_key_requests: number;
+  tokens_in: number;
+  tokens_out: number;
+  tokens_total: number;
+  server_tokens_total: number;
+};
+export type UsageReport = {
+  days: number;
+  total: UsageSummary;
+  today: UsageSummary;
+  by_day: (UsageSummary & { date: string })[];
+  by_user: (UsageSummary & { user_id: string | null; email: string | null })[] | null;
+  truncated: boolean;
+};
+
 // ── 제주 전통주 (/sool) ── docs/api.md 의 "제주 전통주" 와 같게 맞춥니다
 
 export type SoolSource = { label: string; url: string | null };

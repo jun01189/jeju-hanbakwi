@@ -6,7 +6,12 @@
   - 서버 연결: DB · 로그인 · AI · 사진 수 · 등록된 관리자 수
   - 자료 수: 제주 술 · 양조장 · 판매처 · 근처 명소 · 여행 코스
   - 손봐야 할 곳: 사진 · 출처 · 도수 · 전화번호 · 좌표가 빠졌거나 좌표가 제주 밖인 항목. 검색 · 구역 거르기 · 더 보기
-- **여행지 관리 · 사용자 관리 · AI 사용량**: 서버 주소(`/admin/spots` · `/admin/users` · `/admin/ai-usage`)는 있고, 서버가 DB(Supabase)에 연결되면 화면을 열 수 있게 '준비 중'으로 둡니다.
+- **여행지 관리**(DB 필요): 이름 · 한 줄 소개로 찾기, 전체 / 보이는 곳 / 숨긴 곳, 더 보기, **+ 여행지 더하기**, 고치기(바뀐 칸만 저장), 숨기기 · 다시 보이기. 지우기는 없습니다(되돌릴 수 있게).
+  - 저장 전에 칸을 점검합니다: 이름, 위도 · 경도(둘 다, 제주 근처), 사진을 넣으면 출처 · 라이선스 필수.
+  - 좌표 없음 · 사진 출처 없음 · 숨김은 목록에 빨간 꼬리표로 보입니다.
+- **사용자 관리**(DB 필요): 이메일로 찾기, 가입일 · 찜 · 일정 수, 이용 정지(한 번 더 묻기) · 정지 풀기. 자기 자신은 서버가 정지를 막습니다.
+- **AI 사용량**(DB 필요): 최근 7 · 30 · 90일, 요청 · 토큰 · 서버 키 토큰 · 오늘, 날짜별 막대, 많이 쓴 사용자.
+- 어느 구역이든 로그인이 끝나면(401) 바로 '다시 로그인' 화면으로 돌아갑니다.
 
 ## 켜는 법 (처음 한 번)
 1. Supabase → Authentication → Providers 에서 **Google** 을 켭니다.
@@ -25,7 +30,8 @@
 
 ## 기능 더하기 (개발자용)
 - 점검 규칙: `api/services/admin_overview.py` 의 `CHECKS` 에 함수 하나를 더합니다. (화면은 그대로)
-- 새 구역: `web/src/lib/admin/sections.ts` 의 `ADMIN_SECTIONS` 에 한 줄 + `web/src/components/admin/AdminView.tsx` 의 `SECTION_VIEWS` 에 부품 하나.
+- 새 구역: `web/src/lib/admin/sections.ts` 의 `ADMIN_SECTIONS` 에 한 줄 + `web/src/components/admin/AdminView.tsx` 의 `SECTION_VIEWS` 에 부품 하나(받는 값: `overview`, `token`, `onExpired`).
+- 불러오기 · 저장은 `web/src/hooks/useAdminManage.ts`, 목록 · 더 보기는 `useAdminList.ts`, 칸 점검은 `web/src/lib/admin/spotForm.ts`.
 - 새 서버 주소는 `api/routers/admin.py` 에 둡니다(파일 맨 위의 `get_admin_user` 가 모든 주소를 막음). `docs/api.md` 를 먼저 고칩니다.
 
 ## 되돌리기
