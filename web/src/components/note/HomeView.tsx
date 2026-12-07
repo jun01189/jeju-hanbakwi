@@ -66,22 +66,20 @@ export function HomeView() {
           fetchPriority="high"
           className="hero-zoom absolute inset-0 h-full w-full object-cover object-[78%_50%] md:object-center"
         />
-        {/* 사진을 또렷하게 보이려고 태블릿 이상에서는 흐림 층을 모두 뺐습니다.
-            휴대폰은 글자가 술병 사진 위에 바로 겹치므로, 글자가 읽히도록 왼쪽을 밝히는 층만 남깁니다 */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#f4efe6]/95 via-[#f4efe6]/80 to-[#f4efe6]/40 md:hidden" aria-hidden="true" />
+        {/* 사진을 또렷하게 보이려고 흐림 층은 모든 화면에서 뺐습니다(요청). 글자는 얇은 흰 테두리로 읽히게 합니다 */}
 
         <div className="relative mx-auto w-full max-w-6xl px-6 pt-24 md:px-8 lg:pt-16">
-          <div className="rise-in max-w-xl space-y-6 border-l border-olive/50 pl-6 text-olive md:pl-8">
+          <div className="rise-in max-w-xl space-y-6 border-l border-olive/50 pl-6 text-olive [text-shadow:0_0_6px_rgba(255,255,255,0.85)] md:pl-8 md:[text-shadow:none]">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">
               Jeju<span className="hidden sm:inline"> · {BRAND.tagline}</span>
             </p>
             <h1 className="break-keep text-3xl font-bold leading-[1.15] sm:text-4xl md:text-5xl xl:text-6xl">{data?.hero.title ?? BRAND.name}</h1>
-            <div className="space-y-1 break-keep font-serif text-base leading-relaxed text-olive-dark/90 sm:text-lg md:font-semibold md:text-olive-dark md:[text-shadow:0_0_4px_rgba(255,255,255,0.8),0_0_1px_rgba(255,255,255,1)]">
+            <div className="space-y-1 break-keep font-serif text-base leading-relaxed font-semibold text-olive-dark [text-shadow:0_0_4px_rgba(255,255,255,0.8),0_0_1px_rgba(255,255,255,1)] sm:text-lg">
               {(data?.hero.poem ?? []).map((line) => (
                 <p key={line}>{line}</p>
               ))}
             </div>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2 [text-shadow:none]">
               <Link
                 href="/taste"
                 className="inline-flex items-center gap-2 rounded-pill bg-olive px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-olive-dark"
