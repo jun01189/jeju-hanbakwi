@@ -108,12 +108,12 @@ export function BreweryView({ intro }: { intro: ReactNode }) {
               좁은 휴대폰에서는 글씨가 너무 작아지지 않게 그림 폭을 지키고 옆으로 밀어 보게 합니다. 대체 글은 서버의 단계 이름으로 */}
           <section className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
             <img
-              src="/images/brewery-process.svg"
+              src="/images/brewery-process-b.svg"
               alt={`술이 만들어지는 과정: ${b.process.map((s) => s.step).join(" → ")}. ${b.process_note}`}
               width={1600}
               height={640}
               loading="lazy"
-              className="h-auto w-full min-w-[720px] rounded-card border border-line bg-surface"
+              className="h-auto w-full min-w-[720px]"
             />
           </section>
         </div>
