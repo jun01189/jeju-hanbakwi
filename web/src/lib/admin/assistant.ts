@@ -5,7 +5,7 @@ import type { AdminChatTurn } from "@/lib/types";
 export const STARTERS = [
   "손볼 곳을 우선순위대로 정리해 줘",
   "전화번호가 없는 판매처를 알려 줘",
-  "픽픽 전화번호를 064-000-0000 으로 넣어 줘",
+  "전화번호 없는 판매처 번호를 카카오맵에서 찾아 줘",
 ];
 
 const HISTORY_TURNS = 8; // 서버가 받는 최대 수(schemas.py AdminAssistantQuery)

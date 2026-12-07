@@ -6,7 +6,8 @@ import pytest
 
 import main
 from config import settings
-from deps import get_admin_asker
+from deps import get_admin_asker, get_place_search
+from services import place_lookup
 from services import note_edits
 from tests.conftest import ADMIN, ALICE
 
@@ -90,12 +91,13 @@ def test_assistant_proposes_but_does_not_save(client, login, repo, monkeypatch):
     body = client.post("/admin/assistant", json={"message": "픽픽 전화번호 064-760-1234 추가해 줘"}).json()
     assert body["mode"] == "ai"
     assert body["edits"] == [{"section": "판매처", "id": "pickpick", "name": "픽픽", "field": "phone",
-                              "field_label": "전화번호", "current": None, "value": "064-760-1234"}]
+                              "field_label": "전화번호", "current": None, "value": "064-760-1234", "source": None}]
     assert repo.note_edits == []   # 관리자가 '적용'을 누르기 전에는 저장하지 않음
 
 
 def test_assistant_drops_invented_values_and_unknown_places(client, login, monkeypatch):
-    """관리자가 알려 주지 않은 전화번호(AI 가 지어낸 값)와 자료에 없는 곳은 서버가 뺍니다."""
+    """관리자가 알려 주지 않은 전화번호(AI 가 지어낸 값)와 자료에 없는 곳은 서버가 뺍니다.
+    지어낸 전화번호 대신 카카오맵에서 찾아보는데, 여기서는 카카오 키가 없어 그 까닭만 알립니다."""
     monkeypatch.setattr(settings, "gemini_api_key", "test-key")
     main.app.dependency_overrides[get_admin_asker] = lambda: fake_ai([
         {"section": "판매처", "id": "pickpick", "field": "phone", "value": "064-999-0000"},
@@ -105,7 +107,8 @@ def test_assistant_drops_invented_values_and_unknown_places(client, login, monke
     login(ADMIN)
     body = client.post("/admin/assistant", json={"message": "전화번호 없는 곳 채워 줘"}).json()
     assert [(e["id"], e["field"]) for e in body["edits"]] == [("nangman", "note")]
-    assert any("알려 준 값만" in n for n in body["notices"])
+    assert "064-999-0000" not in str(body["edits"])
+    assert any("KAKAO_REST_API_KEY" in n for n in body["notices"])
     assert any("자료에 없는 곳" in n for n in body["notices"])
 
 
@@ -130,3 +133,58 @@ def test_edit_routes_explain_missing_table(client, login, repo, monkeypatch):
     assert listed.status_code == 503 and "005_note_edits.sql" in listed.json()["detail"]
     saved = client.post("/admin/note-edits", json={"section": "판매처", "id": "pickpick", "field": "phone", "value": "064-123-4567"})
     assert saved.status_code == 503
+
+
+# ---------------------------------------------------------------- 카카오맵에서 전화번호 찾아오기
+
+def fake_kakao(documents):
+    calls = []
+    def search(query, lat, lng):
+        calls.append(query)
+        return documents
+    search.calls = calls
+    return search
+
+
+PICKPICK_ON_KAKAO = {"id": "1384280670", "place_name": "픽픽", "phone": "064-787-0000", "x": "126.83555", "y": "33.32749",
+                     "place_url": "http://place.map.kakao.com/1384280670"}
+
+
+def test_find_phone_matches_same_place_only():
+    place = {"name": "픽픽", "lat": 33.32749, "lng": 126.83555, "kakao_url": "https://place.map.kakao.com/1384280670"}
+    found = place_lookup.find_phone(place, search=fake_kakao([PICKPICK_ON_KAKAO]))
+    assert found["phone"] == "064-787-0000" and "카카오맵" in found["source"]["label"]
+    # 이름은 같아도 멀리 떨어진 다른 가게는 고르지 않습니다
+    far = {**PICKPICK_ON_KAKAO, "id": "1", "x": "126.5", "y": "33.5"}
+    assert place_lookup.find_phone({**place, "kakao_url": None}, search=fake_kakao([far]))["phone"] is None
+    # 카카오맵에도 번호가 없으면 그렇다고 알립니다
+    empty = place_lookup.find_phone(place, search=fake_kakao([{**PICKPICK_ON_KAKAO, "phone": ""}]))
+    assert empty["phone"] is None and "카카오맵에도" in empty["message"]
+
+
+def test_assistant_fetches_phone_from_kakao(client, login, repo, monkeypatch):
+    """'전화번호 찾아 줘' → AI 가 lookups 로 곳을 고르고, 서버가 카카오맵에서 번호를 찾아 출처와 함께 제안합니다."""
+    monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+    def ask(system, prompt):
+        return json.dumps({"reply": "카카오맵에서 찾아본 결과를 아래에 보여 드려요.", "edits": [],
+                           "lookups": [{"section": "판매처", "id": "pickpick"}], "suggestions": []}, ensure_ascii=False), {}
+    search = fake_kakao([PICKPICK_ON_KAKAO])
+    main.app.dependency_overrides[get_admin_asker] = lambda: ask
+    main.app.dependency_overrides[get_place_search] = lambda: search
+    login(ADMIN)
+    body = client.post("/admin/assistant", json={"message": "픽픽 전화번호 찾아서 넣어 줘"}).json()
+    assert search.calls == ["픽픽"]
+    assert body["edits"] == [{"section": "판매처", "id": "pickpick", "name": "픽픽", "field": "phone", "field_label": "전화번호",
+                              "current": None, "value": "064-787-0000",
+                              "source": {"label": "카카오맵 · 픽픽", "url": "http://place.map.kakao.com/1384280670"}}]
+    assert repo.note_edits == []   # 찾아와도 '적용' 전에는 저장하지 않음
+
+
+def test_assistant_replaces_invented_phone_with_kakao_lookup(client, login, monkeypatch):
+    monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+    main.app.dependency_overrides[get_admin_asker] = lambda: fake_ai(
+        [{"section": "판매처", "id": "pickpick", "field": "phone", "value": "064-999-0000"}])
+    main.app.dependency_overrides[get_place_search] = lambda: fake_kakao([PICKPICK_ON_KAKAO])
+    login(ADMIN)
+    body = client.post("/admin/assistant", json={"message": "픽픽 번호 채워 줘"}).json()
+    assert [e["value"] for e in body["edits"]] == ["064-787-0000"]

@@ -28,6 +28,10 @@ class Settings:
     # 술길 안내 챗봇용 — 빠르고 무료 사용 한도가 넉넉한 가벼운 모델 (3.8-flash 무료는 분당 5번이고 자주 붐빔)
     gemini_guide_model = _env("GEMINI_GUIDE_MODEL", "gemini-3.5-flash-lite")
 
+    # 카카오 로컬(장소 검색) REST 키 — 관리자 AI 도우미가 카카오맵에 공개된 전화번호를 찾아올 때만 씁니다.
+    # 웹의 지도 키(NEXT_PUBLIC_KAKAO_MAP_KEY, JavaScript 키)와 다른 'REST API 키'입니다. 서버에만 둡니다.
+    kakao_rest_api_key = _env("KAKAO_REST_API_KEY")
+
     # 한국관광공사 TourAPI (데이터 가져오기 도구에서만 씁니다)
     tour_api_key = _env("TOUR_API_KEY")
     tour_api_base = _env("TOUR_API_BASE", "https://apis.data.go.kr/B551011/KorService2").rstrip("/")

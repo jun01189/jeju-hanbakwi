@@ -14,7 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from auth import get_admin_user
 from config import settings
 from constants import AREAS, CATEGORIES, PLACE_CATEGORIES, THEMES
-from deps import get_admin_asker, get_optional_repo
+from deps import get_admin_asker, get_optional_repo, get_place_search
 from repo import get_repo
 from routers.system import status as system_status
 from schemas import AdminAssistantQuery, AdminAssistantReply, AdminOverview, AdminPlaces, NoteEdit, NoteEditIn, AdminSpot, AdminSpotPage, AdminUser, AdminUserPage, AdminUserPatch, SpotCreate, SpotPatch, UsageReport, User
@@ -79,10 +79,10 @@ def revert_note_edit(
 # ---------------------------------------------------------------- AI 도우미
 
 @router.post("/assistant", response_model=AdminAssistantReply)
-def assistant(query: AdminAssistantQuery, ask=Depends(get_admin_asker)):
+def assistant(query: AdminAssistantQuery, ask=Depends(get_admin_asker), search=Depends(get_place_search)):
     """손볼 곳을 정리하고 고치기를 제안합니다. 저장은 하지 않습니다(관리자가 '적용' → POST /admin/note-edits)."""
     history = [turn.model_dump() for turn in query.history]
-    return admin_assistant.answer(query.message, history, ask=ask)
+    return admin_assistant.answer(query.message, history, ask=ask, search=search)
 
 
 # ---------------------------------------------------------------- 사용자

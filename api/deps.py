@@ -50,3 +50,9 @@ def get_admin_asker():
     """관리자 AI 도우미가 AI 에게 묻는 함수를 돌려줍니다. (테스트에서는 가짜 AI 로 바꿉니다)"""
     from services import admin_assistant
     return admin_assistant.ask_gemini
+
+
+def get_place_search():
+    """카카오 장소 검색 함수를 돌려줍니다. (테스트에서는 가짜 검색으로 바꿉니다)"""
+    from services import place_lookup
+    return place_lookup.search_kakao

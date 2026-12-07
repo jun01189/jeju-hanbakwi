@@ -304,8 +304,13 @@ class NoteEdit(BaseModel):
     updated_at: str | None = None
 
 
+class NoteEditSource(BaseModel):
+    label: str
+    url: str | None = None
+
+
 class NoteEditProposal(BaseModel):
-    """AI 도우미가 제안한 고치기(아직 저장 전)."""
+    """AI 도우미가 제안한 고치기(아직 저장 전). source 는 서버가 찾아온 값의 출처(예: 카카오맵)."""
     section: str
     id: str
     name: str
@@ -313,6 +318,7 @@ class NoteEditProposal(BaseModel):
     field_label: str
     current: str | float | None = None
     value: str | float
+    source: NoteEditSource | None = None
 
 
 class AdminChatTurn(BaseModel):

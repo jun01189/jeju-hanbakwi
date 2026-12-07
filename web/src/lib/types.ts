@@ -69,7 +69,10 @@ export type NoteEdit = {
 };
 export type NoteEditInput = { section: string; id: string; field: string; value: string | number };
 /** AI 도우미가 제안한 고치기(아직 저장 전) */
-export type NoteEditProposal = Omit<NoteEdit, "original" | "updated_at"> & { current: string | number | null };
+export type NoteEditProposal = Omit<NoteEdit, "original" | "updated_at"> & {
+  current: string | number | null;
+  source: { label: string; url: string | null } | null; // 서버가 찾아온 값의 출처(예: 카카오맵)
+};
 export type AdminChatTurn = { role: "user" | "bot"; text: string };
 export type AdminAssistantReply = {
   mode: "ai" | "rule";

@@ -331,13 +331,14 @@ DELETE /admin/note-edits?section=판매처&id=pickpick&field=phone   → 204, no
   "mode": "ai",
   "reply": "아래 '적용'을 누르면 바뀌어요.",
   "edits": [{ "section": "판매처", "id": "pickpick", "name": "픽픽", "field": "phone", "field_label": "전화번호",
-              "current": null, "value": "064-760-1234" }],
+              "current": null, "value": "064-760-1234", "source": null }],
   "notices": [],
   "suggestions": ["다른 곳도 볼까요?"]
 }
 ```
 
 - AI 는 **제안만** 합니다. 관리자가 화면에서 '적용'을 누르면 `POST /admin/note-edits` 로 저장합니다.
+- 전화번호를 "찾아 줘"라고 하면 AI 가 `lookups` 로 곳을 고르고, 서버가 **카카오 로컬(장소 검색)** 에서 공개 번호를 찾아 제안합니다. 제안에는 `source: {"label": "카카오맵 · 픽픽", "url": "http://place.map.kakao.com/…"}` 가 붙습니다. 같은 곳인지는 카카오 장소 번호(kakao_url) 또는 비슷한 이름 + 300m 안으로 확인합니다. 서버에 `KAKAO_REST_API_KEY` 가 없으면 `notices` 로 알립니다.
 - 전화번호 · 주소 · 좌표는 관리자가 대화에 적은 값만 받습니다. AI 가 지어낸 값 · 자료에 없는 곳은 서버가 빼고 `notices` 에 까닭을 적습니다.
 - AI 에게는 장소 자료와 손볼 점만 보냅니다(사용자 이메일 등은 보내지 않음). 서버에 키가 없거나 AI 가 실패하면 `mode: "rule"` 로 안내만 합니다.
 

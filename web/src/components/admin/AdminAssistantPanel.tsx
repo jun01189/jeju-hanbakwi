@@ -36,6 +36,18 @@ export function AdminAssistantPanel({ token, onExpired }: { token: string; onExp
         <p>
           <span className="text-muted line-through">{showValue(edit.current)}</span> → <span className="font-semibold">{showValue(edit.value)}</span>
         </p>
+        {edit.source && (
+          <p className="text-xs text-muted">
+            출처:{" "}
+            {edit.source.url ? (
+              <a href={edit.source.url} target="_blank" rel="noreferrer" className="underline hover:text-ink">
+                {edit.source.label} (열어서 확인)
+              </a>
+            ) : (
+              edit.source.label
+            )}
+          </p>
+        )}
         {state?.kind === "done" ? (
           <p className="text-secondary">적용했어요. 사이트에 바로 보여요(다른 서버는 1분 안에).</p>
         ) : state?.kind === "skipped" ? (
@@ -91,7 +103,7 @@ export function AdminAssistantPanel({ token, onExpired }: { token: string; onExp
         <div className="space-y-1">
           <h2 className="text-lg font-bold">AI 도우미</h2>
           <p className="text-sm text-muted">
-            손볼 곳을 묻거나 &quot;○○ 전화번호를 064-… 로 넣어 줘&quot;처럼 부탁하세요. AI 는 제안만 하고, <b>적용</b>을 눌러야 저장돼요. 전화번호 · 주소 · 좌표는 적어 준 값만 쓸 수 있어요.
+            손볼 곳을 묻거나 &quot;전화번호 없는 곳 번호를 찾아 줘&quot;처럼 부탁하세요. 전화번호는 카카오맵에 공개된 번호를 찾아와 출처와 함께 보여 줘요. AI 는 제안만 하고, <b>적용</b>을 눌러야 저장돼요.
           </p>
         </div>
 
