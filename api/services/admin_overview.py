@@ -56,7 +56,7 @@ def check_drinks(data: dict) -> Iterable[dict]:
 def check_places(section: str, places: list[dict]) -> Iterable[dict]:
     for place in places:
         name, item_id = place.get("name", "?"), place.get("id", "?")
-        if not place.get("phone"):
+        if not place.get("phone") and not place.get("phone_checked"):   # 카카오맵에도 없다고 확인한 곳은 뺌
             yield issue(section, item_id, name, "전화번호 없음")
         if place.get("lat") is None or place.get("lng") is None:
             yield issue(section, item_id, name, "좌표 없음")

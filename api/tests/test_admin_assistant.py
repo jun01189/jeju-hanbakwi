@@ -198,3 +198,39 @@ def test_kakao_key_with_korean_letters_gives_reason_not_crash(monkeypatch):
         place_lookup.search_kakao("픽픽", 33.3, 126.8)
     found, notices = admin_assistant.lookup_phones([("판매처", "pickpick")])
     assert found == [] and "영문 · 숫자가 아닌" in notices[0]
+
+
+def test_no_phone_on_kakao_is_proposed_and_removed_from_problems(client, login, repo, monkeypatch):
+    """카카오맵에 같은 가게는 있는데 번호가 없으면 '확인함'을 제안하고, 적용하면 손볼 곳 건수에서 빠집니다."""
+    monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+    def ask(system, prompt):
+        return json.dumps({"reply": "카카오맵에서 찾아본 결과를 아래에 보여 드려요.", "edits": [],
+                           "lookups": [{"section": "판매처", "id": "pickpick"}], "suggestions": []}, ensure_ascii=False), {}
+    main.app.dependency_overrides[get_admin_asker] = lambda: ask
+    main.app.dependency_overrides[get_place_search] = lambda: fake_kakao([{**PICKPICK_ON_KAKAO, "phone": ""}])
+    login(ADMIN)
+    body = client.post("/admin/assistant", json={"message": "픽픽 전화번호 찾아 줘"}).json()
+    assert [(e["field"], e["value"]) for e in body["edits"]] == [("phone_checked", "카카오맵에도 없음")]
+    assert "손볼 곳 건수에서 빠져요" in body["notices"][0] and repo.note_edits == []
+
+    def pickpick():
+        return next(p for p in client.get("/admin/places").json()["items"] if p["id"] == "pickpick")
+    before = client.get("/admin/overview").json()
+    assert "전화번호 없음" in pickpick()["problems"]
+    edit = body["edits"][0]
+    assert client.post("/admin/note-edits", json={k: edit[k] for k in ("section", "id", "field", "value")}).status_code == 200
+    assert "전화번호 없음" not in pickpick()["problems"] and pickpick()["edited"] == ["phone_checked"]
+    assert len(client.get("/admin/overview").json()["issues"]) == len(before["issues"]) - 1
+    assert seller(client, "pickpick")["phone"] is None   # 사이트의 번호는 그대로(지어내지 않음)
+
+    # 이미 확인한 곳은 다시 제안하지 않음
+    again = client.post("/admin/assistant", json={"message": "픽픽 전화번호 찾아 줘"}).json()
+    assert again["edits"] == []
+
+
+def test_ai_cannot_propose_phone_checked_itself(client, login, monkeypatch):
+    monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+    main.app.dependency_overrides[get_admin_asker] = lambda: fake_ai(
+        [{"section": "판매처", "id": "pickpick", "field": "phone_checked", "value": "없음"}])
+    login(ADMIN)
+    assert client.post("/admin/assistant", json={"message": "픽픽 번호 없음으로 해 줘"}).json()["edits"] == []

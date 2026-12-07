@@ -23,13 +23,15 @@ SECTION_PATH = {
     "명소": ("brewery_trip", "spots"),
 }
 
-# 구역마다 고칠 수 있는 칸과 화면 이름
+# 구역마다 고칠 수 있는 칸과 화면 이름.
+# phone_checked: 카카오맵에도 번호가 없다고 확인한 표시(사이트에는 안 보임). 있으면 '전화번호 없음'을 손볼 곳에서 뺍니다.
 FIELDS = {
-    "양조장": {"phone": "전화번호", "address": "주소", "area": "지역", "lat": "위도", "lng": "경도"},
-    "판매처": {"phone": "전화번호", "address": "주소", "area": "지역", "note": "소개", "lat": "위도", "lng": "경도"},
+    "양조장": {"phone": "전화번호", "phone_checked": "전화번호 확인", "address": "주소", "area": "지역", "lat": "위도", "lng": "경도"},
+    "판매처": {"phone": "전화번호", "phone_checked": "전화번호 확인", "address": "주소", "area": "지역", "note": "소개",
+            "lat": "위도", "lng": "경도"},
     "명소": {"area": "지역", "intro": "소개", "lat": "위도", "lng": "경도"},
 }
-TEXT_LIMIT = {"address": 120, "area": 30, "note": 120, "intro": 200}
+TEXT_LIMIT = {"phone_checked": 60, "address": 120, "area": 30, "note": 120, "intro": 200}
 LAT = (33.0, 33.65)   # admin_overview 의 '제주 안' 네모와 같음
 LNG = (126.1, 127.0)
 

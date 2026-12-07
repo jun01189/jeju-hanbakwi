@@ -99,3 +99,6 @@ def find_phone(place: dict, search=search_kakao) -> dict:
     if not phone:
         return {"phone": None, "source": source, "message": f"{place.get('name')}: 카카오맵에도 전화번호가 없어요. 가게에 직접 확인이 필요해요."}
     return {"phone": phone, "source": source, "message": ""}
+
+
+NO_PUBLIC_PHONE = "카카오맵에도 없음"   # phone_checked 에 넣는 값

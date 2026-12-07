@@ -2,6 +2,7 @@
 
 - AI 는 고치지 않습니다. 고칠 내용(edits)을 제안만 하고, 관리자가 화면에서 '적용'을 눌러야 저장됩니다.
 - 전화번호 · 주소 · 좌표는 관리자가 대화에 직접 적은 값만 받습니다. AI 가 지어낸 값은 서버가 버립니다(grounded).
+- 카카오맵에 같은 가게는 있는데 번호가 없으면 'phone_checked(카카오맵에도 없음)'를 제안합니다. 적용하면 손볼 곳에서 빠집니다.
 - 관리자가 "전화번호를 찾아 줘"라고 하면 AI 는 lookups 에 곳을 적고, 서버가 카카오맵(장소 검색)에 공개된 번호를 찾아
   출처와 함께 제안합니다(services/place_lookup.py). 이때도 저장은 관리자가 '적용'을 눌러야 됩니다.
 - AI 에게는 노트 장소 자료와 손볼 점만 줍니다. 사용자 이메일 같은 개인정보는 보내지 않습니다.
@@ -27,6 +28,7 @@ SYSTEM_PROMPT = """너는 '제주 술 이야기 노트' 관리자를 돕는 도�
 - [관리 자료]에 있는 곳과 손볼 점(problems)만 말한다. 자료에 없는 곳을 지어내지 않는다.
 - 관리자가 고쳐 달라고 하면 edits 에 제안을 넣는다. 저장은 관리자가 화면에서 '적용'을 눌러야 된다.
   그러니 "고쳤어요"라고 하지 말고 "아래 '적용'을 누르면 바뀌어요"라고 말한다.
+- phone_checked 칸은 edits 에 쓰지 않는다(서버가 카카오맵을 확인하고 만든다).
 - 전화번호 · 주소 · 위도 · 경도는 관리자가 대화에 직접 적은 값만 edits 에 쓴다. 기억이나 추측으로 채우지 않는다.
 - 관리자가 번호를 주지 않고 전화번호를 "찾아 줘 · 가져와 줘 · 채워 줘"라고 하면, 그 곳들을 lookups 에 넣는다(5곳 이하).
   서버가 카카오맵에 공개된 번호를 찾아 출처와 함께 제안 카드로 보여 준다. reply 에는 "카카오맵에서 찾아본 결과를 아래에 보여 드려요"처럼 말하고 번호는 적지 않는다.
@@ -101,6 +103,8 @@ def check_edits(raw: list, admin_text: str) -> tuple[list[dict], list[str], list
             notices.append(f"{name}: {error}")
             continue
         label = note_edits.FIELDS[section][field]
+        if field == "phone_checked":
+            continue   # '번호 없음 확인'은 서버가 카카오맵을 본 뒤에만 만듭니다(lookup_phones)
         if field in FROM_ADMIN_ONLY and not grounded(field, clean, admin_text):
             if field == "phone":
                 lookups.append((section, item_id))   # 지어낸 번호는 버리고 카카오맵에서 찾아봅니다
@@ -131,7 +135,14 @@ def lookup_phones(targets: list[tuple[str, str]], search=place_lookup.search_kak
             notices.append(str(error))
             break   # 키가 없거나 카카오가 안 되면 나머지도 같으니 멈춥니다
         if not found["phone"]:
-            notices.append(found["message"])
+            if found["source"] and not place.get("phone_checked"):
+                # 같은 가게는 카카오맵에 있는데 번호만 없음 → '확인함'으로 적어 손볼 곳 건수에서 빼자고 제안
+                edits.append({"section": section, "id": item_id, "name": place.get("name", item_id), "field": "phone_checked",
+                              "field_label": "전화번호 확인", "current": None, "value": place_lookup.NO_PUBLIC_PHONE,
+                              "source": found["source"]})
+                notices.append(f"{place.get('name')}: 카카오맵에도 전화번호가 없어요. 아래 '적용'을 누르면 손볼 곳 건수에서 빠져요.")
+            else:
+                notices.append(found["message"])
             continue
         try:
             clean = note_edits.validate(section, "phone", found["phone"])

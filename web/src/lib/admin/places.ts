@@ -3,6 +3,7 @@
 /** 관리자가 고칠 수 있는 칸의 화면 이름(서버 services/note_edits.FIELDS 와 같게) */
 export const FIELD_LABELS: Record<string, string> = {
   phone: "전화번호",
+  phone_checked: "전화번호 확인",
   address: "주소",
   area: "지역",
   note: "소개",

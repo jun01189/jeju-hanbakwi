@@ -313,7 +313,8 @@
 
 사이트의 장소 자료는 `api/data/note.json` 에 있고 운영 서버는 이 파일을 바꿀 수 없습니다. 그래서 고친 칸만 DB `note_edits` 표에 적고, 서버가 읽을 때 파일 자료 위에 덮어씁니다(사이트 전체에 바로 반영, 다른 서버는 최대 60초 뒤).
 
-- 고칠 수 있는 칸: 양조장 `phone · address · area · lat · lng` / 판매처 `phone · address · area · note · lat · lng` / 명소 `area · intro · lat · lng`
+- 고칠 수 있는 칸: 양조장 `phone · phone_checked · address · area · lat · lng` / 판매처 `phone · phone_checked · address · area · note · lat · lng` / 명소 `area · intro · lat · lng`
+- `phone_checked`(전화번호 확인): 카카오맵에 같은 가게는 있는데 번호가 없을 때 AI 도우미가 `"카카오맵에도 없음"` 으로 제안합니다. 적용하면 손볼 곳의 '전화번호 없음'에서 빠집니다(사이트 응답에는 나오지 않음). AI 가 스스로 제안한 `phone_checked` 는 서버가 버립니다.
 - 값 검사: 전화번호는 0으로 시작하는 9~12자리(→ `064-799-1234` 모양으로), 좌표는 제주 범위, 글자는 길이 제한. 틀리면 422, 없는 곳이면 404.
 
 ```
