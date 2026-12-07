@@ -2,11 +2,15 @@
 
 // 기획안 6-2 — 첫 방문 때 "만 19세 이상입니까?"를 묻습니다.
 // '아니오'면 술 정보(취향 찾기 · 맛 프로필 · 판매처)는 잠그고 제주 이야기 콘텐츠만 볼 수 있게 합니다.
+import { usePathname } from "next/navigation";
 import { useAdult } from "@/hooks/useNote";
 import { setAdult } from "@/lib/note/storage";
 
 export function AdultGate() {
   const answer = useAdult();
+  // 관리자 화면은 술 정보를 보여 주는 곳이 아니고, 구글 로그인으로 따로 막으므로 묻지 않습니다(요청)
+  const isAdminPage = usePathname()?.startsWith("/admin") ?? false;
+  if (isAdminPage) return null;
   if (answer !== null) return null; // 이미 답했거나(yes/no) 서버에서 그리는 중(pending)
 
   return (

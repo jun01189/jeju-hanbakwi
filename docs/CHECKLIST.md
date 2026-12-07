@@ -885,4 +885,5 @@ odcloud 인증키는 `api/.env` 의 `ODCLOUD_API_KEY` 에만 둠(이름만 `.env
 | 웹 `/admin` — 구글 로그인(Supabase 로그인 주소로 바로, 새 라이브러리 없음) · 상태판 · 검색 · 구역 거르기 · 더 보기 · 불러오는 중/결과 없음/오류/권한 없음 화면. 여행지 · 사용자 · AI 사용량 구역은 DB 연결 뒤 열리게 '준비 중'. 메뉴에는 없음, 검색엔진 제외 | ✅ 웹 lint · tsc · test 29 · build, 운영 빌드에서 '설정 전' 화면 · 서버 응답을 실제 상태판 자료로 바꿔 끼운 화면 1440 · 390 폭 캡처(토큰이 주소에서 지워지고 Bearer 로 붙어 감) |
 | 운영 환경변수 · 다시 배포 | ✅ 서버(SUPABASE_URL · SUPABASE_SERVICE_ROLE_KEY · ADMIN_EMAILS)와 웹(NEXT_PUBLIC_SUPABASE_URL) 이름이 Production 에 있음을 vercel env ls 로 확인(값은 보지 않음). 다시 배포 뒤 /status = DB ok · 로그인 on, 토큰 없이 /admin/overview = 401, /note = 200, Supabase 로그인 주소 → accounts.google.com 302, 운영 /admin 에 '구글로 로그인' 버튼 캡처 |
 | 실제 구글 로그인 → 관리자 확인 | ⏳ 관리자 구글 계정으로 직접 로그인해야 확인 가능(비밀번호 입력은 사용자만) |
+| `/admin` 에서는 만 19세 확인 창을 띄우지 않음(요청 — 술 정보가 아니고 구글 로그인으로 따로 막음) | ✅ 웹 lint · tsc · test 29 · build, 운영 빌드에서 / · /brewery 는 창 있음, /admin 은 창 없음 확인 |
 | 사용법 한 장 · 되돌리는 법 `docs/admin.md` | ✅ |
