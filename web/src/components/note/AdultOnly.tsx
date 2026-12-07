@@ -12,12 +12,8 @@ export function AdultOnly({ children }: { children: ReactNode }) {
   if (answer === "no") {
     return (
       <div className="space-y-4 rounded-card border border-line bg-surface p-6 text-center md:p-10">
-        <h2 className="text-xl font-bold">술 정보는 만 19세 이상만 볼 수 있어요</h2>
         <p className="text-sm text-muted">대신 제주 신화와 꽃, 오름 이야기를 만나 보세요.</p>
         <div className="flex flex-wrap justify-center gap-2">
-          <Link href="/" className="rounded-pill bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark">
-            제주 꽃 달력
-          </Link>
           <Link href="/brewery" className="rounded-pill border border-line px-5 py-2.5 text-sm font-semibold hover:border-primary">
             양조장 이야기
           </Link>

@@ -56,7 +56,7 @@ void main() {
     expect(find.text('만 19세 이상입니까?'), findsNothing);
 
     await goTab(tester, '취향');
-    expect(find.text('술 정보는 만 19세 이상만 볼 수 있어요'), findsOneWidget);
+    expect(find.text('대신 제주 신화와 꽃, 오름 이야기를 만나 보세요.'), findsOneWidget);
     expect(find.text('나의 맛 구조'), findsNothing);
 
     // 양조장 이야기는 누구나 볼 수 있음

@@ -100,8 +100,6 @@ class AdultOnly extends StatelessWidget {
           ),
           child: Column(
             children: [
-              const Text('술 정보는 만 19세 이상만 볼 수 있어요', textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 8),
               const Text('대신 제주 신화와 꽃, 오름 이야기를 만나 보세요.', textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
               const SizedBox(height: 16),
               Wrap(
@@ -109,7 +107,6 @@ class AdultOnly extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  FilledButton(onPressed: () => scope.shell.go(NoteTab.home), child: const Text('제주 꽃 달력')),
                   OutlinedButton(onPressed: () => scope.shell.go(NoteTab.brewery), child: const Text('양조장 이야기')),
                   OutlinedButton(onPressed: () => scope.shell.go(NoteTab.brewery, trip: true), child: const Text('제주 여행 코스')),
                 ],
