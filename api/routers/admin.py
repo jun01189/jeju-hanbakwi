@@ -1,4 +1,4 @@
-"""관리자만 쓰는 주소: 사용자 목록 · 이용 정지, 여행지 목록 · 추가 · 수정 · 숨김.
+"""관리자만 쓰는 주소: 상태판, 사용자 목록 · 이용 정지, 여행지 목록 · 추가 · 수정 · 숨김.
 
 모든 주소에 get_admin_user 를 붙입니다(아래 router 의 dependencies).
 관리자인지는 서버가 정합니다 — 환경변수 ADMIN_EMAILS 에 적힌 이메일로 로그인한 사람만 통과합니다.
@@ -12,14 +12,25 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from auth import get_admin_user
+from config import settings
 from constants import AREAS, CATEGORIES, PLACE_CATEGORIES, THEMES
+from deps import get_optional_repo
 from repo import get_repo
-from schemas import AdminSpot, AdminSpotPage, AdminUser, AdminUserPage, AdminUserPatch, SpotCreate, SpotPatch, UsageReport, User
-from services import usage
+from routers.system import status as system_status
+from schemas import AdminOverview, AdminSpot, AdminSpotPage, AdminUser, AdminUserPage, AdminUserPatch, SpotCreate, SpotPatch, UsageReport, User
+from services import admin_overview, usage
 from services.paging import cut_page
 from services.photos import with_photo_address, with_photo_addresses
 
 router = APIRouter(prefix="/admin", tags=["관리자"], dependencies=[Depends(get_admin_user)])
+
+
+# ---------------------------------------------------------------- 상태판 (DB 없이도 됨)
+
+@router.get("/overview", response_model=AdminOverview)
+def overview(repo=Depends(get_optional_repo)):
+    """연결 상태(/status 와 같은 것) + 노트 자료 수 + 손봐야 할 곳."""
+    return {"system": system_status(repo), "admins": len(settings.admin_emails), **admin_overview.overview()}
 
 
 # ---------------------------------------------------------------- 사용자

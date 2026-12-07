@@ -264,3 +264,50 @@ def test_admin_can_clear_photo_credit_when_replacing_the_photo(client, login):
     assert changed.status_code == 200
     body = changed.json()
     assert body["image_url"] == "https://x.kr/new.jpg" and body["image_credit"] is None and body["image_source_url"] is None
+
+
+# ---------------------------------------------------------------- 관리자 상태판
+
+def test_admin_overview_needs_login_and_admin(client, login):
+    """메뉴만 숨기는 것이 아니라 서버가 막습니다: 로그인 안 하면 401, 관리자가 아니면 403."""
+    assert client.get("/admin/overview").status_code == 401
+    login(ALICE)
+    assert client.get("/admin/overview").status_code == 403
+
+
+def test_admin_overview_for_admin(client, login):
+    login(ADMIN)
+    body = client.get("/admin/overview").json()
+    assert body["system"]["photos"] >= 0 and body["admins"] == 1
+    labels = {c["label"]: c["value"] for c in body["counts"]}
+    assert labels["제주 술"] == 29
+    for found in body["issues"]:
+        assert set(found) == {"section", "item_id", "name", "problem"}
+    assert "admin@example.com" not in str(body)   # 관리자 이메일은 내보내지 않음
+
+
+def test_admin_overview_works_without_db(client, login):
+    """운영 서버는 DB 없이 돌기도 하므로, DB 가 없어도 상태판은 열립니다(DB 는 error 로 표시)."""
+    import main
+    from deps import get_optional_repo
+    main.app.dependency_overrides[get_optional_repo] = lambda: None
+    login(ADMIN)
+    body = client.get("/admin/overview").json()
+    assert body["system"]["database"] == "error" and body["counts"]
+
+
+def test_overview_checks_find_problems():
+    from services import admin_overview as a
+    data = {
+        "wine_finder": {"categories": [{"drinks": [
+            {"id": "d1", "name": "사진 없는 술", "abv": None, "photo": None},
+            {"id": "d2", "name": "멀쩡한 술", "abv": 16, "photo": {"url": "/x.jpg", "credit": "출처"}},
+        ]}]},
+        "shops": {"nearby": {"places": [{"id": "b1", "name": "서울 양조장", "phone": "02", "lat": 37.5, "lng": 127.0}]},
+                  "sellers": {"places": [{"id": "s1", "name": "전화 없는 가게", "phone": "", "lat": 33.5, "lng": 126.5}]}},
+        "brewery_trip": {"spots": [{"id": "p1", "name": "출처 없는 명소", "lat": 33.4, "lng": 126.5, "photo": {"url": "/p.jpg"}}]},
+        "courses": [],
+    }
+    problems = {(i["item_id"], i["problem"]) for i in a.overview(data)["issues"]}
+    assert problems == {("d1", "사진 없음"), ("d1", "도수 없음"), ("b1", "좌표가 제주 밖"),
+                        ("s1", "전화번호 없음"), ("p1", "사진 출처 · 라이선스 없음")}

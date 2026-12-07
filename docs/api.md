@@ -71,6 +71,10 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
+| GET | `/admin/overview` | 관리자 | 관리자 상태판 — 연결 상태 · 자료 수 · 손봐야 할 곳 (DB 없이도 됨) |
+| GET | `/admin/users` · PATCH `/admin/users/{id}` | 관리자 | 사용자 목록 · 이용 정지 (DB 필요) |
+| GET · POST | `/admin/spots` · PATCH `/admin/spots/{id}` | 관리자 | 여행지 목록 · 추가 · 수정 · 숨김 (DB 필요) |
+| GET | `/admin/ai-usage` | 관리자 | AI 사용량 (DB 필요) |
 
 ### GET /status
 
@@ -278,3 +282,24 @@
 - 양조장은 `shops.nearby.places`(운영 확인된 10곳) 한 목록만 씁니다. 체험 · 휴무 같은 방문 정보는 출처가 있는 곳만 적고(`visit_source`), 모르면 비워 둬 화면이 "전화 확인"으로 안내합니다.
 - 규칙: 내 위치면 출발지(내 위치 → 출발점 → 제주 밖이면 공항)에서 전체 양조장을, 지역이면 그 지역(양조장 `area` 앞머리: 제주시 · 동부 · 서부 · 남부) 양조장만 → 맞는 정도(하고 싶은 것 +3 · 궁금한 술 +2)가 큰 곳, 같으면 가까운 곳(지역이면 지역 가운데에서)이 추천, 그다음 두 곳이 후보. 지역을 고르면 손님 위치를 모르므로 거리 · 시간을 주지 않고(null), 화면도 보여 주지 않습니다(길찾기는 도착지만). 이동 시간은 직선거리 × 1.3 ÷ 시속 40km(5분 단위 올림), 머무는 시간은 60분(클래스 120분).
 - `nearby` 응답의 양조장에도 `activities`, `closed_days`, `visit_source` 가 더해졌습니다.
+
+
+## 관리자 `/admin` (2026-12-07 상태판 추가, my-jeju)
+
+- 모든 `/admin` 주소는 서버가 막습니다: 로그인 안 함 → **401**, 로그인했지만 관리자가 아님 → **403**.
+- 관리자 = 서버 환경변수 `ADMIN_EMAILS`(쉼표로 구분)에 적힌 이메일로 구글 로그인한 사람. 화면이 보낸 값은 믿지 않습니다.
+- 화면은 `Authorization: Bearer <Supabase 로그인 토큰>` 을 보냅니다.
+
+### GET /admin/overview
+
+```json
+{
+  "system": { "database": "error", "spots": null, "ai": "ai", "login": "on", "photos": 55 },
+  "admins": 1,
+  "counts": [ { "label": "제주 술", "value": 29 }, { "label": "양조장", "value": 10 } ],
+  "issues": [ { "section": "판매처", "item_id": "pickpick", "name": "픽픽", "problem": "전화번호 없음" } ]
+}
+```
+
+- `system` 은 `GET /status` 와 같은 모양. `admins` 는 등록된 관리자 **수**만(이메일은 내보내지 않음).
+- `issues` 점검 규칙: 술(사진 · 사진 출처 · 도수 없음), 양조장 · 판매처(전화번호 · 좌표 없음, 좌표가 제주 밖), 명소(사진 · 출처 · 라이선스 없음, 좌표가 제주 밖). 규칙은 `api/services/admin_overview.py` 의 `CHECKS` 에 함수를 더해 늘립니다.

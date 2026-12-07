@@ -249,6 +249,29 @@ class UsageReport(BaseModel):
     truncated: bool = False
 
 
+class AdminCount(BaseModel):
+    label: str
+    value: int
+
+
+class AdminIssue(BaseModel):
+    """노트 자료에서 손봐야 할 곳 하나. section = 술 · 양조장 · 판매처 · 명소"""
+
+    section: str
+    item_id: str
+    name: str
+    problem: str
+
+
+class AdminOverview(BaseModel):
+    """관리자 상태판(GET /admin/overview). DB 없이도 채워집니다."""
+
+    system: "Status"
+    admins: int  # 서버에 등록된 관리자 수(이메일은 내보내지 않음)
+    counts: list[AdminCount]
+    issues: list[AdminIssue]
+
+
 class Status(BaseModel):
     """운영 확인용 응답. 키 값은 담지 않고 "있다/없다"만 담습니다."""
 
