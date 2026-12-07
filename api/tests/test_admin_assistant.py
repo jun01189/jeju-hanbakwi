@@ -202,6 +202,12 @@ def test_kakao_key_with_korean_letters_gives_reason_not_crash(monkeypatch):
 
 def test_no_phone_on_kakao_is_proposed_and_removed_from_problems(client, login, repo, monkeypatch):
     """카카오맵에 같은 가게는 있는데 번호가 없으면 '확인함'을 제안하고, 적용하면 손볼 곳 건수에서 빠집니다."""
+    import copy
+    from services import note
+    # note.json 의 픽픽은 이미 확인 표시가 있어서, 표시가 없던 때의 자료로 시험합니다
+    data = copy.deepcopy(note.file_data())
+    next(p for p in data["shops"]["sellers"]["places"] if p["id"] == "pickpick").pop("phone_checked")
+    monkeypatch.setattr(note, "file_data", lambda: data)
     monkeypatch.setattr(settings, "gemini_api_key", "test-key")
     def ask(system, prompt):
         return json.dumps({"reply": "카카오맵에서 찾아본 결과를 아래에 보여 드려요.", "edits": [],
@@ -234,3 +240,12 @@ def test_ai_cannot_propose_phone_checked_itself(client, login, monkeypatch):
         [{"section": "판매처", "id": "pickpick", "field": "phone_checked", "value": "없음"}])
     login(ADMIN)
     assert client.post("/admin/assistant", json={"message": "픽픽 번호 없음으로 해 줘"}).json()["edits"] == []
+
+
+def test_places_checked_on_kakao_are_not_problems(client, login):
+    """카카오맵에도 번호가 없다고 확인한 네 곳(note.json phone_checked)은 손볼 곳에 '전화번호 없음'이 없습니다."""
+    login(ADMIN)
+    items = {p["id"]: p for p in client.get("/admin/places").json()["items"]}
+    for pid in ("bangbang", "nangman", "pickpick", "wine-outlet-sagye"):
+        assert "전화번호 없음" not in items[pid]["problems"]
+    assert not [i for i in client.get("/admin/overview").json()["issues"] if i["problem"] == "전화번호 없음"]
