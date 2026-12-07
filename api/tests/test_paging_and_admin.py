@@ -311,3 +311,35 @@ def test_overview_checks_find_problems():
     problems = {(i["item_id"], i["problem"]) for i in a.overview(data)["issues"]}
     assert problems == {("d1", "사진 없음"), ("d1", "도수 없음"), ("b1", "좌표가 제주 밖"),
                         ("s1", "전화번호 없음"), ("p1", "사진 출처 · 라이선스 없음")}
+
+
+def test_admin_places_lists_what_the_site_shows(client, login):
+    """관리자 '양조장 · 명소' 는 사이트에 실제로 보이는 장소(note.json)를 그대로 보여 줍니다. DB 없이도 됩니다."""
+    import main
+    from deps import get_optional_repo
+    assert client.get("/admin/places").status_code == 401
+    login(ALICE)
+    assert client.get("/admin/places").status_code == 403
+    main.app.dependency_overrides[get_optional_repo] = lambda: None
+    login(ADMIN)
+    body = client.get("/admin/places").json()
+    counts = {c["label"]: c["value"] for c in body["counts"]}
+    assert counts == {"양조장": 10, "판매처": 26, "명소": 30}
+    assert len(body["items"]) == 66
+    saemju = next(p for p in body["items"] if p["id"] == "jeju-saemju")
+    assert saemju["section"] == "양조장" and saemju["phone"] and saemju["description"].startswith("대표 술")
+
+
+def test_places_carry_their_problems():
+    from services import admin_overview as a
+    data = {
+        "wine_finder": {"categories": []},
+        "shops": {"nearby": {"places": []},
+                  "sellers": {"places": [{"id": "s1", "name": "전화 없는 가게", "phone": "", "lat": 33.5, "lng": 126.5, "note": "메모"}]}},
+        "brewery_trip": {"spots": [{"id": "p1", "name": "명소", "intro": "소개", "lat": 33.4, "lng": 126.5,
+                                    "photo": {"url": "/p.jpg", "credit": "누구", "license": "CC BY"}}]},
+        "courses": [],
+    }
+    items = {p["id"]: p for p in a.places(data)["items"]}
+    assert items["s1"]["problems"] == ["전화번호 없음"] and items["s1"]["description"] == "메모"
+    assert items["p1"]["problems"] == [] and items["p1"]["photo_credit"] == "누구"

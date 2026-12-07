@@ -2,12 +2,9 @@
 // 주소·응답 모양은 docs/api.md 를 따릅니다.
 import type {
   AdminOverview,
-  AdminSpot,
-  AdminSpotInput,
-  AdminSpotPage,
+  AdminPlaces,
   AdminUser,
   AdminUserPage,
-  Meta,
   UsageReport,
   NoteBrewery,
   NoteBreweryTripAnswer,
@@ -86,16 +83,7 @@ export const getStatus = () => request<ServerStatus>("/status");
 
 // ── 관리자 ── 401(로그인 필요) · 403(관리자 아님)은 ApiError.status 로 구분합니다
 export const getAdminOverview = (token: string) => request<AdminOverview>("/admin/overview", { token });
-export const getMeta = () => request<Meta>("/meta");
-export const getAdminSpots = (token: string, params: { q?: string; hidden?: boolean; cursor?: number | null }) =>
-  request<AdminSpotPage>(
-    `/admin/spots${buildQuery({ q: params.q, hidden: params.hidden === undefined ? undefined : String(params.hidden), cursor: params.cursor, size: 20 })}`,
-    { token },
-  );
-export const addAdminSpot = (token: string, body: AdminSpotInput) =>
-  request<AdminSpot>("/admin/spots", { method: "POST", body, token });
-export const patchAdminSpot = (token: string, id: number, body: Partial<AdminSpotInput>) =>
-  request<AdminSpot>(`/admin/spots/${id}`, { method: "PATCH", body, token });
+export const getAdminPlaces = (token: string) => request<AdminPlaces>("/admin/places", { token });
 export const getAdminUsers = (token: string, params: { q?: string; cursor?: number | null }) =>
   request<AdminUserPage>(`/admin/users${buildQuery({ q: params.q, cursor: params.cursor, size: 20 })}`, { token });
 export const patchAdminUser = (token: string, id: string, suspended: boolean) =>

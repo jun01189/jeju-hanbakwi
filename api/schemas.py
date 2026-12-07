@@ -263,6 +263,27 @@ class AdminIssue(BaseModel):
     problem: str
 
 
+class AdminPlace(BaseModel):
+    """사이트에 보이는 장소 한 곳(note.json). problems 는 상태판의 '손봐야 할 곳'과 같은 문장."""
+    section: str            # 양조장 · 판매처 · 명소
+    id: str
+    name: str
+    area: str = ""
+    address: str = ""
+    phone: str = ""
+    lat: float | None = None
+    lng: float | None = None
+    description: str = ""
+    photo_url: str | None = None
+    photo_credit: str | None = None
+    problems: list[str] = []
+
+
+class AdminPlaces(BaseModel):
+    counts: list[AdminCount]
+    items: list[AdminPlace]
+
+
 class AdminOverview(BaseModel):
     """관리자 상태판(GET /admin/overview). DB 없이도 채워집니다."""
 

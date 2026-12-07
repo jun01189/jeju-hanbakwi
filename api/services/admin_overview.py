@@ -99,3 +99,48 @@ def overview(data: dict | None = None) -> dict:
     data = data or note.load_data()
     issues = [found for check in CHECKS for found in check(data)]
     return {"counts": counts(data), "issues": issues}
+
+
+# ---------------------------------------------------------------- 양조장 · 명소 목록 (관리자 '양조장 · 명소' 구역)
+# 사이트에 실제로 보이는 장소(note.json)를 한 모양으로 펼칩니다. 고치기는 note.json 을 고쳐 다시 배포합니다.
+
+def describe(section: str, item: dict) -> str:
+    """목록에 보일 한 줄 설명: 양조장은 대표 술, 판매처는 메모, 명소는 소개."""
+    if section == "양조장":
+        return "대표 술: " + ", ".join(item.get("drinks") or []) if item.get("drinks") else ""
+    return item.get("note") or item.get("intro") or ""
+
+
+PLACE_SECTIONS: list[tuple[str, Callable[[dict], list[dict]]]] = [
+    ("양조장", breweries),
+    ("판매처", shops),
+    ("명소", spots),
+]
+
+
+def places(data: dict | None = None) -> dict:
+    data = data or note.load_data()
+    problems: dict[tuple[str, str], list[str]] = {}
+    for check in CHECKS:
+        for found in check(data):
+            problems.setdefault((found["section"], found["item_id"]), []).append(found["problem"])
+    items = []
+    for section, get in PLACE_SECTIONS:
+        for item in get(data):
+            photo = item.get("photo") or {}
+            items.append({
+                "section": section,
+                "id": item.get("id", "?"),
+                "name": item.get("name", "?"),
+                "area": item.get("area") or "",
+                "address": item.get("address") or "",
+                "phone": item.get("phone") or "",
+                "lat": item.get("lat"),
+                "lng": item.get("lng"),
+                "description": describe(section, item),
+                "photo_url": photo.get("url"),
+                "photo_credit": photo.get("credit"),
+                "problems": problems.get((section, item.get("id", "?")), []),
+            })
+    counts = [{"label": section, "value": len(get(data))} for section, get in PLACE_SECTIONS]
+    return {"counts": counts, "items": items}

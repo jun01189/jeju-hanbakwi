@@ -17,7 +17,7 @@ from constants import AREAS, CATEGORIES, PLACE_CATEGORIES, THEMES
 from deps import get_optional_repo
 from repo import get_repo
 from routers.system import status as system_status
-from schemas import AdminOverview, AdminSpot, AdminSpotPage, AdminUser, AdminUserPage, AdminUserPatch, SpotCreate, SpotPatch, UsageReport, User
+from schemas import AdminOverview, AdminPlaces, AdminSpot, AdminSpotPage, AdminUser, AdminUserPage, AdminUserPatch, SpotCreate, SpotPatch, UsageReport, User
 from services import admin_overview, usage
 from services.paging import cut_page
 from services.photos import with_photo_address, with_photo_addresses
@@ -31,6 +31,12 @@ router = APIRouter(prefix="/admin", tags=["관리자"], dependencies=[Depends(ge
 def overview(repo=Depends(get_optional_repo)):
     """연결 상태(/status 와 같은 것) + 노트 자료 수 + 손봐야 할 곳."""
     return {"system": system_status(repo), "admins": len(settings.admin_emails), **admin_overview.overview()}
+
+
+@router.get("/places", response_model=AdminPlaces)
+def places():
+    """사이트에 보이는 양조장 · 판매처 · 명소(note.json) 전체와 각 곳의 손볼 점. DB 없이도 됩니다."""
+    return admin_overview.places()
 
 
 # ---------------------------------------------------------------- 사용자

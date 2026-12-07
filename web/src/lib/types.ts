@@ -38,36 +38,22 @@ export type AdminOverview = {
   issues: AdminIssue[];
 };
 
-/** GET /meta — 여행지 분류 · 지역 · 테마 선택지 */
-export type Meta = { themes: string[]; areas: string[]; categories: string[] };
-
-/** GET /admin/spots 의 한 줄. 숨긴 곳(hidden)과 자료 출처(source: sample · tourapi · admin)까지 옵니다 */
-export type AdminSpot = Spot & {
-  lat: number | null;
-  lng: number | null;
-  overview: string;
-  image_source_url: string | null;
-  hidden: boolean;
-  source: string;
-};
-export type AdminSpotPage = { items: AdminSpot[]; next_cursor: number | null; total: number | null };
-/** POST /admin/spots · PATCH /admin/spots/{id} 에 보내는 칸(PATCH 는 바뀐 칸만) */
-export type AdminSpotInput = {
-  title: string;
-  category: string;
+/** GET /admin/places 의 한 곳 — 사이트에 실제로 보이는 양조장 · 판매처 · 명소(note.json) */
+export type AdminPlace = {
+  section: string;
+  id: string;
+  name: string;
   area: string;
   address: string;
-  one_liner: string;
-  overview: string;
-  theme_tags: string[];
-  indoor: boolean;
+  phone: string;
   lat: number | null;
   lng: number | null;
-  image_url: string | null;
-  image_credit: string | null;
-  image_source_url: string | null;
-  hidden?: boolean;
+  description: string;
+  photo_url: string | null;
+  photo_credit: string | null;
+  problems: string[];
 };
+export type AdminPlaces = { counts: { label: string; value: number }[]; items: AdminPlace[] };
 
 export type AdminUser = {
   id: string;

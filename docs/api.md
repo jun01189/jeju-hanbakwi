@@ -72,8 +72,9 @@
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
 | GET | `/admin/overview` | 관리자 | 관리자 상태판 — 연결 상태 · 자료 수 · 손봐야 할 곳 (DB 없이도 됨) |
+| GET | `/admin/places` | 관리자 | 사이트에 보이는 양조장 · 판매처 · 명소(note.json) 전체와 손볼 점 (DB 없이도 됨) |
 | GET | `/admin/users` · PATCH `/admin/users/{id}` | 관리자 | 사용자 목록 · 이용 정지 (DB 필요) |
-| GET · POST | `/admin/spots` · PATCH `/admin/spots/{id}` | 관리자 | 여행지 목록 · 추가 · 수정 · 숨김 (DB 필요) |
+| GET · POST | `/admin/spots` · PATCH `/admin/spots/{id}` | 관리자 | DB 관광지(spots 표) 목록 · 추가 · 수정 · 숨김 (DB 필요, 지금 웹 관리자 화면에서는 쓰지 않음) |
 | GET | `/admin/ai-usage` | 관리자 | AI 사용량 (DB 필요) |
 
 ### GET /status
@@ -289,6 +290,21 @@
 - 모든 `/admin` 주소는 서버가 막습니다: 로그인 안 함 → **401**, 로그인했지만 관리자가 아님 → **403**.
 - 관리자 = 서버 환경변수 `ADMIN_EMAILS`(쉼표로 구분)에 적힌 이메일로 구글 로그인한 사람. 화면이 보낸 값은 믿지 않습니다.
 - 화면은 `Authorization: Bearer <Supabase 로그인 토큰>` 을 보냅니다.
+
+### GET /admin/places
+
+```json
+{
+  "counts": [{ "label": "양조장", "value": 10 }, { "label": "판매처", "value": 26 }, { "label": "명소", "value": 30 }],
+  "items": [
+    { "section": "양조장", "id": "jeju-saemju", "name": "제주샘주", "area": "제주시 · 애월", "address": "…", "phone": "064-…",
+      "lat": 33.44, "lng": 126.33, "description": "대표 술: …", "photo_url": null, "photo_credit": null, "problems": [] }
+  ]
+}
+```
+
+- 사이트(양조장 이야기 · 판매처 찾기 · 양조장 여행)에 실제로 보이는 장소를 그대로 펼칩니다. 고치려면 `api/data/note.json` 을 고쳐 다시 배포합니다.
+- `problems` 는 `/admin/overview` 의 `issues` 와 같은 규칙으로 찾은 문장입니다.
 
 ### GET /admin/overview
 

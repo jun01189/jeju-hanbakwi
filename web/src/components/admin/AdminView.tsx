@@ -8,14 +8,14 @@ import { ADMIN_SECTIONS, type AdminSectionId } from "@/lib/admin/sections";
 import type { AdminOverview } from "@/lib/types";
 import { chip } from "@/components/ui";
 import { AdminOverviewPanel } from "./AdminOverviewPanel";
-import { AdminSpotsPanel } from "./AdminSpotsPanel";
+import { AdminPlacesPanel } from "./AdminPlacesPanel";
 import { AdminUsagePanel } from "./AdminUsagePanel";
 import { AdminUsersPanel } from "./AdminUsersPanel";
 
 type SectionProps = { overview: AdminOverview; token: string; onExpired: () => void };
 const SECTION_VIEWS: Partial<Record<AdminSectionId, (props: SectionProps) => React.ReactNode>> = {
   overview: AdminOverviewPanel,
-  spots: AdminSpotsPanel,
+  places: AdminPlacesPanel,
   users: AdminUsersPanel,
   "ai-usage": AdminUsagePanel,
 };
