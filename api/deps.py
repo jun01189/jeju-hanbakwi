@@ -44,3 +44,9 @@ def get_key_checker():
 def get_guide_asker():
     """술길 안내 챗봇이 AI 에게 묻는 함수를 돌려줍니다. (테스트에서는 가짜 AI 로 바꿉니다)"""
     return guide_ai.guide_ask_gemini
+
+
+def get_admin_asker():
+    """관리자 AI 도우미가 AI 에게 묻는 함수를 돌려줍니다. (테스트에서는 가짜 AI 로 바꿉니다)"""
+    from services import admin_assistant
+    return admin_assistant.ask_gemini

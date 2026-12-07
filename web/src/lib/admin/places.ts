@@ -1,5 +1,16 @@
 // '양조장 · 명소' 구역의 거르기. 화면 없이 테스트합니다.
 
+/** 관리자가 고칠 수 있는 칸의 화면 이름(서버 services/note_edits.FIELDS 와 같게) */
+export const FIELD_LABELS: Record<string, string> = {
+  phone: "전화번호",
+  address: "주소",
+  area: "지역",
+  note: "소개",
+  intro: "소개",
+  lat: "위도",
+  lng: "경도",
+};
+
 type Place = { section: string; name: string; area: string; address: string; description: string; problems: string[] };
 
 /** 구역(양조장 · 판매처 · 명소) · 검색어(이름 · 지역 · 주소 · 설명) · '손볼 곳만'으로 거릅니다 */

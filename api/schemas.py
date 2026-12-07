@@ -277,11 +277,60 @@ class AdminPlace(BaseModel):
     photo_url: str | None = None
     photo_credit: str | None = None
     problems: list[str] = []
+    edited: list[str] = []  # 관리자가 고친 칸(phone · address …)
 
 
 class AdminPlaces(BaseModel):
     counts: list[AdminCount]
     items: list[AdminPlace]
+
+
+class NoteEditIn(BaseModel):
+    """관리자가 '적용'을 눌러 한 곳의 한 칸을 고칠 때 보내는 것. 값 검사는 services/note_edits.validate."""
+    section: str = Field(max_length=10)
+    id: str = Field(min_length=1, max_length=60)
+    field: str = Field(max_length=20)
+    value: str | float
+
+
+class NoteEdit(BaseModel):
+    section: str
+    id: str
+    name: str
+    field: str
+    field_label: str
+    original: str | float | None = None   # note.json 의 원래 값
+    value: str | float
+    updated_at: str | None = None
+
+
+class NoteEditProposal(BaseModel):
+    """AI 도우미가 제안한 고치기(아직 저장 전)."""
+    section: str
+    id: str
+    name: str
+    field: str
+    field_label: str
+    current: str | float | None = None
+    value: str | float
+
+
+class AdminChatTurn(BaseModel):
+    role: Literal["user", "bot"]
+    text: str = Field(min_length=1, max_length=1000)
+
+
+class AdminAssistantQuery(BaseModel):
+    message: str = Field(min_length=1, max_length=500)
+    history: list[AdminChatTurn] = Field(default_factory=list, max_length=8)
+
+
+class AdminAssistantReply(BaseModel):
+    mode: Literal["ai", "rule"]
+    reply: str
+    edits: list[NoteEditProposal] = []
+    notices: list[str] = []      # 서버가 뺀 제안의 까닭(예: 알려 주지 않은 전화번호)
+    suggestions: list[str] = []
 
 
 class AdminOverview(BaseModel):

@@ -41,7 +41,7 @@ SYSTEM_PROMPT = """너는 '제주 술 이야기 노트'의 술길 안내 도우�
 - brewery_ids · seller_ids · spot_ids 는 각각 3개 이하, 답에서 말한 곳만 넣는다. 관광지를 물으면 기준이 된 양조장 · 판매처 id 도 함께 넣는다."""
 
 
-def guide_ask_gemini(system: str, prompt: str) -> tuple[str, dict]:
+def guide_ask_gemini(system: str, prompt: str, max_output_tokens: int = MAX_OUTPUT_TOKENS) -> tuple[str, dict]:
     """Gemini 에게 한 번 묻습니다. 돌려주는 값은 (AI 의 글, 사용량). 테스트에서는 가짜로 바꿉니다(deps.get_guide_asker)."""
     from google import genai
     from google.genai import errors, types
@@ -50,7 +50,7 @@ def guide_ask_gemini(system: str, prompt: str) -> tuple[str, dict]:
     config = types.GenerateContentConfig(
         system_instruction=system,
         temperature=0.3,
-        max_output_tokens=MAX_OUTPUT_TOKENS,
+        max_output_tokens=max_output_tokens,
         response_mime_type="application/json",  # JSON 으로만 답하게
         thinking_config=types.ThinkingConfig(thinking_level="low"),
     )

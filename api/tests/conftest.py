@@ -13,6 +13,7 @@ from config import settings  # noqa: E402
 from repo import get_repo  # noqa: E402
 from deps import get_optional_repo  # noqa: E402
 from schemas import User  # noqa: E402
+from services import note_edits  # noqa: E402
 from tests.fakes import FakeRepo, make_weather  # noqa: E402
 
 ALICE = User(id="00000000-0000-0000-0000-00000000000a", email="alice@example.com")
@@ -27,6 +28,9 @@ def no_real_keys(monkeypatch):
     monkeypatch.setattr(settings, "supabase_url", "")
     monkeypatch.setattr(settings, "supabase_service_role_key", "")
     monkeypatch.setattr(settings, "admin_emails", ["admin@example.com"])
+    note_edits.reset()   # 앞 테스트에서 고친 노트 자료가 남지 않게
+    yield
+    note_edits.reset()
 
 
 @pytest.fixture

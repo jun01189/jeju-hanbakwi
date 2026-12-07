@@ -9,12 +9,20 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from services import note_edits
+
 DATA_FILE = Path(__file__).parent.parent / "data" / "note.json"
 
 
 @lru_cache(maxsize=1)
-def load_data() -> dict:
+def file_data() -> dict:
+    """note.json 그대로(고치기 전). 관리자 화면에서 '원래 값'을 보여 줄 때도 씁니다."""
     return json.loads(DATA_FILE.read_text(encoding="utf-8"))
+
+
+def load_data() -> dict:
+    """사이트가 쓰는 자료: note.json 위에 관리자가 고친 칸(DB note_edits)을 덮어쓴 것."""
+    return note_edits.merged(file_data())
 
 
 # ---------- 제품 ----------

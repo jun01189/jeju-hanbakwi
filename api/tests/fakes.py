@@ -23,6 +23,7 @@ class FakeRepo:
         self._trip_id = 0
         self.profiles: list[dict] = []       # {"no", "id", "email", "suspended", "created_at"}
         self.ai_usage: list[dict] = []       # ai_usage 표의 줄
+        self.note_edits: list[dict] = []     # note_edits 표의 줄
 
     # ---------- 관광지 ----------
     def list_spots(self, q=None, theme=None, area=None, category=None, indoor=None,
@@ -164,6 +165,19 @@ class FakeRepo:
             return None
         profile["suspended"] = suspended
         return self._admin_row(profile)
+
+    # ---------- 고친 노트 자료 ----------
+    def list_note_edits(self):
+        return list(reversed(self.note_edits))
+
+    def save_note_edit(self, section, item_id, field, value, user_id):
+        self.delete_note_edit(section, item_id, field)
+        self.note_edits.append({"section": section, "item_id": item_id, "field": field, "value": value,
+                                "updated_at": datetime.now(timezone.utc).isoformat()})
+
+    def delete_note_edit(self, section, item_id, field):
+        self.note_edits = [e for e in self.note_edits
+                           if (e["section"], e["item_id"], e["field"]) != (section, item_id, field)]
 
 
 def make_weather(first_day_rainy: bool):

@@ -52,8 +52,32 @@ export type AdminPlace = {
   photo_url: string | null;
   photo_credit: string | null;
   problems: string[];
+  edited: string[]; // 관리자가 고친 칸(phone · address …)
 };
 export type AdminPlaces = { counts: { label: string; value: number }[]; items: AdminPlace[] };
+
+/** 관리자가 고친 칸 하나(DB note_edits). original 은 note.json 의 원래 값 */
+export type NoteEdit = {
+  section: string;
+  id: string;
+  name: string;
+  field: string;
+  field_label: string;
+  original: string | number | null;
+  value: string | number;
+  updated_at: string | null;
+};
+export type NoteEditInput = { section: string; id: string; field: string; value: string | number };
+/** AI 도우미가 제안한 고치기(아직 저장 전) */
+export type NoteEditProposal = Omit<NoteEdit, "original" | "updated_at"> & { current: string | number | null };
+export type AdminChatTurn = { role: "user" | "bot"; text: string };
+export type AdminAssistantReply = {
+  mode: "ai" | "rule";
+  reply: string;
+  edits: NoteEditProposal[];
+  notices: string[];
+  suggestions: string[];
+};
 
 export type AdminUser = {
   id: string;

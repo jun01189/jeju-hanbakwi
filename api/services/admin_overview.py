@@ -6,7 +6,7 @@ DB 없이도 동작합니다 — 지금 운영 서버는 DB 없이 note.json 만
 
 from collections.abc import Callable, Iterable
 
-from services import note
+from services import note, note_edits
 
 # 제주 본섬 · 우도 · 가파도가 들어가는 넉넉한 네모. 이 밖이면 좌표를 잘못 적은 것으로 봅니다.
 JEJU_LAT = (33.0, 33.65)
@@ -141,6 +141,7 @@ def places(data: dict | None = None) -> dict:
                 "photo_url": photo.get("url"),
                 "photo_credit": photo.get("credit"),
                 "problems": problems.get((section, item.get("id", "?")), []),
+                "edited": note_edits.edited_fields(section, item.get("id", "?")),   # 관리자가 고친 칸
             })
     counts = [{"label": section, "value": len(get(data))} for section, get in PLACE_SECTIONS]
     return {"counts": counts, "items": items}

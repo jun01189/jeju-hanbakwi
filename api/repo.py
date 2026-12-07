@@ -17,6 +17,7 @@
 """
 
 import re
+from datetime import datetime, timezone
 from functools import lru_cache
 
 from supabase import Client, create_client
@@ -217,6 +218,22 @@ class SupabaseRepo:
             return {}
         rows = self.db.table("profiles").select("id,email").in_("id", user_ids).execute().data
         return {row["id"]: row["email"] for row in rows}
+
+    # ---------- 고친 노트 자료 (관리자) ----------
+    def list_note_edits(self) -> list[dict]:
+        cols = "section,item_id,field,value,updated_at"
+        return self.db.table("note_edits").select(cols).order("updated_at", desc=True).execute().data
+
+    def save_note_edit(self, section: str, item_id: str, field: str, value, user_id: str) -> None:
+        """한 곳의 한 칸을 새 값으로. 이미 고친 칸이면 덮어씁니다."""
+        row = {"section": section, "item_id": item_id, "field": field, "value": value, "updated_by": user_id,
+               "updated_at": datetime.now(timezone.utc).isoformat()}
+        self.db.table("note_edits").upsert(row, on_conflict="section,item_id,field").execute()
+
+    def delete_note_edit(self, section: str, item_id: str, field: str) -> None:
+        """고친 것을 지워 note.json 의 원래 값으로 되돌립니다."""
+        (self.db.table("note_edits").delete()
+         .eq("section", section).eq("item_id", item_id).eq("field", field).execute())
 
 
 def get_repo() -> SupabaseRepo:

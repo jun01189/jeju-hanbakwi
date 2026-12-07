@@ -5,7 +5,7 @@
 import { useState } from "react";
 import { chip } from "@/components/ui";
 import { useAdminPlaces } from "@/hooks/useAdminManage";
-import { filterPlaces, kakaoMapUrl } from "@/lib/admin/places";
+import { FIELD_LABELS, filterPlaces, kakaoMapUrl } from "@/lib/admin/places";
 
 const PAGE = 15;
 
@@ -37,7 +37,7 @@ export function AdminPlacesPanel({ token, onExpired }: { token: string; onExpire
       <div className="space-y-1">
         <h2 className="text-lg font-bold">양조장 · 명소 {data.items.length}곳</h2>
         <p className="text-sm text-muted">
-          사이트(양조장 이야기 · 판매처 찾기 · 양조장 여행)에 보이는 곳 그대로입니다. 고치려면 <code>api/data/note.json</code> 을 고쳐 다시 배포해요.
+          사이트(양조장 이야기 · 판매처 찾기 · 양조장 여행)에 보이는 곳 그대로입니다. 전화번호 · 주소 · 좌표 · 소개는 “AI 도우미”에서 고칠 수 있고, 이름 · 술 · 사진은 <code>api/data/note.json</code> 을 고쳐 다시 배포해요.
         </p>
       </div>
 
@@ -87,6 +87,9 @@ export function AdminPlacesPanel({ token, onExpired }: { token: string; onExpire
                   {p.photo_credit && ` · 사진 ${p.photo_credit}`}
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5">
+                  {p.edited.length > 0 && (
+                    <span className="rounded-pill bg-secondary/15 px-2.5 py-0.5 text-xs text-secondary">관리자가 고침: {p.edited.map((f) => FIELD_LABELS[f] ?? f).join(", ")}</span>
+                  )}
                   {p.problems.map((problem) => (
                     <span key={problem} className="rounded-pill bg-primary/10 px-2.5 py-0.5 text-xs text-primary-dark">
                       {problem}

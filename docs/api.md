@@ -73,6 +73,8 @@
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
 | GET | `/admin/overview` | 관리자 | 관리자 상태판 — 연결 상태 · 자료 수 · 손봐야 할 곳 (DB 없이도 됨) |
 | GET | `/admin/places` | 관리자 | 사이트에 보이는 양조장 · 판매처 · 명소(note.json) 전체와 손볼 점 (DB 없이도 됨) |
+| GET · POST · DELETE | `/admin/note-edits` | 관리자 | 노트 자료 고치기 · 고친 목록 · 되돌리기 (DB 필요, `005_note_edits.sql`) |
+| POST | `/admin/assistant` | 관리자 | AI 도우미 — 손볼 곳 정리 · 고치기 제안(저장은 하지 않음) |
 | GET | `/admin/users` · PATCH `/admin/users/{id}` | 관리자 | 사용자 목록 · 이용 정지 (DB 필요) |
 | GET · POST | `/admin/spots` · PATCH `/admin/spots/{id}` | 관리자 | DB 관광지(spots 표) 목록 · 추가 · 수정 · 숨김 (DB 필요, 지금 웹 관리자 화면에서는 쓰지 않음) |
 | GET | `/admin/ai-usage` | 관리자 | AI 사용량 (DB 필요) |
@@ -298,13 +300,46 @@
   "counts": [{ "label": "양조장", "value": 10 }, { "label": "판매처", "value": 26 }, { "label": "명소", "value": 30 }],
   "items": [
     { "section": "양조장", "id": "jeju-saemju", "name": "제주샘주", "area": "제주시 · 애월", "address": "…", "phone": "064-…",
-      "lat": 33.44, "lng": 126.33, "description": "대표 술: …", "photo_url": null, "photo_credit": null, "problems": [] }
+      "lat": 33.44, "lng": 126.33, "description": "대표 술: …", "photo_url": null, "photo_credit": null, "problems": [], "edited": [] }
   ]
 }
 ```
 
 - 사이트(양조장 이야기 · 판매처 찾기 · 양조장 여행)에 실제로 보이는 장소를 그대로 펼칩니다. 고치려면 `api/data/note.json` 을 고쳐 다시 배포합니다.
 - `problems` 는 `/admin/overview` 의 `issues` 와 같은 규칙으로 찾은 문장입니다.
+
+### 노트 자료 고치기 `/admin/note-edits`
+
+사이트의 장소 자료는 `api/data/note.json` 에 있고 운영 서버는 이 파일을 바꿀 수 없습니다. 그래서 고친 칸만 DB `note_edits` 표에 적고, 서버가 읽을 때 파일 자료 위에 덮어씁니다(사이트 전체에 바로 반영, 다른 서버는 최대 60초 뒤).
+
+- 고칠 수 있는 칸: 양조장 `phone · address · area · lat · lng` / 판매처 `phone · address · area · note · lat · lng` / 명소 `area · intro · lat · lng`
+- 값 검사: 전화번호는 0으로 시작하는 9~12자리(→ `064-799-1234` 모양으로), 좌표는 제주 범위, 글자는 길이 제한. 틀리면 422, 없는 곳이면 404.
+
+```
+POST /admin/note-edits   { "section": "판매처", "id": "pickpick", "field": "phone", "value": "0647601234" }
+→ { "section": "판매처", "id": "pickpick", "name": "픽픽", "field": "phone", "field_label": "전화번호",
+    "original": null, "value": "064-760-1234", "updated_at": null }
+GET    /admin/note-edits                                   → 위 모양의 목록(최근 것부터)
+DELETE /admin/note-edits?section=판매처&id=pickpick&field=phone   → 204, note.json 원래 값으로
+```
+
+### POST /admin/assistant
+
+```json
+요청: { "message": "픽픽 전화번호 064-760-1234 추가해 줘", "history": [{ "role": "user", "text": "…" }] }
+응답: {
+  "mode": "ai",
+  "reply": "아래 '적용'을 누르면 바뀌어요.",
+  "edits": [{ "section": "판매처", "id": "pickpick", "name": "픽픽", "field": "phone", "field_label": "전화번호",
+              "current": null, "value": "064-760-1234" }],
+  "notices": [],
+  "suggestions": ["다른 곳도 볼까요?"]
+}
+```
+
+- AI 는 **제안만** 합니다. 관리자가 화면에서 '적용'을 누르면 `POST /admin/note-edits` 로 저장합니다.
+- 전화번호 · 주소 · 좌표는 관리자가 대화에 적은 값만 받습니다. AI 가 지어낸 값 · 자료에 없는 곳은 서버가 빼고 `notices` 에 까닭을 적습니다.
+- AI 에게는 장소 자료와 손볼 점만 보냅니다(사용자 이메일 등은 보내지 않음). 서버에 키가 없거나 AI 가 실패하면 `mode: "rule"` 로 안내만 합니다.
 
 ### GET /admin/overview
 

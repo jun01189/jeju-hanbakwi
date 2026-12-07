@@ -1,10 +1,14 @@
 // 서버(FastAPI)와 통하는 유일한 문입니다. 화면은 fetch 를 직접 부르지 않고 여기 함수만 씁니다.
 // 주소·응답 모양은 docs/api.md 를 따릅니다.
 import type {
+  AdminAssistantReply,
+  AdminChatTurn,
   AdminOverview,
   AdminPlaces,
   AdminUser,
   AdminUserPage,
+  NoteEdit,
+  NoteEditInput,
   UsageReport,
   NoteBrewery,
   NoteBreweryTripAnswer,
@@ -76,6 +80,7 @@ async function request<T>(path: string, options: { method?: string; body?: unkno
     const body = await response.json().catch(() => null);
     throw new ApiError(response.status, typeof body?.detail === "string" ? body.detail : `서버 오류 (${response.status})`);
   }
+  if (response.status === 204) return undefined as T; // 되돌리기처럼 돌려줄 내용이 없는 답
   return response.json() as Promise<T>;
 }
 
@@ -84,6 +89,13 @@ export const getStatus = () => request<ServerStatus>("/status");
 // ── 관리자 ── 401(로그인 필요) · 403(관리자 아님)은 ApiError.status 로 구분합니다
 export const getAdminOverview = (token: string) => request<AdminOverview>("/admin/overview", { token });
 export const getAdminPlaces = (token: string) => request<AdminPlaces>("/admin/places", { token });
+export const postAdminAssistant = (token: string, body: { message: string; history: AdminChatTurn[] }) =>
+  request<AdminAssistantReply>("/admin/assistant", { method: "POST", body, token });
+export const getNoteEdits = (token: string) => request<NoteEdit[]>("/admin/note-edits", { token });
+export const saveNoteEdit = (token: string, body: NoteEditInput) =>
+  request<NoteEdit>("/admin/note-edits", { method: "POST", body, token });
+export const revertNoteEdit = (token: string, edit: { section: string; id: string; field: string }) =>
+  request<void>(`/admin/note-edits${buildQuery(edit)}`, { method: "DELETE", token });
 export const getAdminUsers = (token: string, params: { q?: string; cursor?: number | null }) =>
   request<AdminUserPage>(`/admin/users${buildQuery({ q: params.q, cursor: params.cursor, size: 20 })}`, { token });
 export const patchAdminUser = (token: string, id: string, suspended: boolean) =>

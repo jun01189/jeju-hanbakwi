@@ -14,11 +14,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from auth import get_admin_user
 from config import settings
 from constants import AREAS, CATEGORIES, PLACE_CATEGORIES, THEMES
-from deps import get_optional_repo
+from deps import get_admin_asker, get_optional_repo
 from repo import get_repo
 from routers.system import status as system_status
-from schemas import AdminOverview, AdminPlaces, AdminSpot, AdminSpotPage, AdminUser, AdminUserPage, AdminUserPatch, SpotCreate, SpotPatch, UsageReport, User
-from services import admin_overview, usage
+from schemas import AdminAssistantQuery, AdminAssistantReply, AdminOverview, AdminPlaces, NoteEdit, NoteEditIn, AdminSpot, AdminSpotPage, AdminUser, AdminUserPage, AdminUserPatch, SpotCreate, SpotPatch, UsageReport, User
+from services import admin_assistant, admin_overview, note_edits, usage
 from services.paging import cut_page
 from services.photos import with_photo_address, with_photo_addresses
 
@@ -37,6 +37,52 @@ def overview(repo=Depends(get_optional_repo)):
 def places():
     """사이트에 보이는 양조장 · 판매처 · 명소(note.json) 전체와 각 곳의 손볼 점. DB 없이도 됩니다."""
     return admin_overview.places()
+
+
+# ---------------------------------------------------------------- 노트 자료 고치기 (DB note_edits)
+
+@router.get("/note-edits", response_model=list[NoteEdit])
+def list_note_edits(repo=Depends(get_repo)):
+    """관리자가 고친 칸 전체(최근 것부터). 원래 값(note.json)도 함께 줍니다."""
+    try:
+        return note_edits.list_edits(repo)
+    except note_edits.EditStoreError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from None
+
+
+@router.post("/note-edits", response_model=NoteEdit)
+def save_note_edit(body: NoteEditIn, admin: User = Depends(get_admin_user), repo=Depends(get_repo)):
+    try:
+        return note_edits.save(repo, body.section, body.id, body.field, body.value, admin.id)
+    except LookupError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from None
+    except note_edits.EditStoreError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from None
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+
+
+@router.delete("/note-edits", status_code=204)
+def revert_note_edit(
+    section: str = Query(max_length=10),
+    id: str = Query(max_length=60),
+    field: str = Query(max_length=20),
+    repo=Depends(get_repo),
+):
+    """되돌리기: 고친 값을 지워 note.json 의 원래 값으로. (자료 자체를 지우는 것은 아님)"""
+    try:
+        note_edits.revert(repo, section, id, field)
+    except note_edits.EditStoreError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from None
+
+
+# ---------------------------------------------------------------- AI 도우미
+
+@router.post("/assistant", response_model=AdminAssistantReply)
+def assistant(query: AdminAssistantQuery, ask=Depends(get_admin_asker)):
+    """손볼 곳을 정리하고 고치기를 제안합니다. 저장은 하지 않습니다(관리자가 '적용' → POST /admin/note-edits)."""
+    history = [turn.model_dump() for turn in query.history]
+    return admin_assistant.answer(query.message, history, ask=ask)
 
 
 # ---------------------------------------------------------------- 사용자
