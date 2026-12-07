@@ -7,7 +7,7 @@ import pytest
 import main
 from config import settings
 from deps import get_admin_asker, get_place_search
-from services import place_lookup
+from services import admin_assistant, place_lookup
 from services import note_edits
 from tests.conftest import ADMIN, ALICE
 
@@ -188,3 +188,13 @@ def test_assistant_replaces_invented_phone_with_kakao_lookup(client, login, monk
     login(ADMIN)
     body = client.post("/admin/assistant", json={"message": "픽픽 번호 채워 줘"}).json()
     assert [e["value"] for e in body["edits"]] == ["064-787-0000"]
+
+
+def test_kakao_key_with_korean_letters_gives_reason_not_crash(monkeypatch):
+    """키에 한글이 섞이면 요청 머리글을 못 만들어 서버가 500 으로 멈췄습니다. 이제 까닭을 알려 줍니다."""
+    from config import settings
+    monkeypatch.setattr(settings, "kakao_rest_api_key", "값은abc123")
+    with pytest.raises(place_lookup.LookupUnavailable, match="영문 · 숫자가 아닌"):
+        place_lookup.search_kakao("픽픽", 33.3, 126.8)
+    found, notices = admin_assistant.lookup_phones([("판매처", "pickpick")])
+    assert found == [] and "영문 · 숫자가 아닌" in notices[0]

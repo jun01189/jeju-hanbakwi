@@ -41,16 +41,27 @@ def kakao_place_id(kakao_url: str | None) -> str | None:
     return found.group(1) if found else None
 
 
+def kakao_key() -> str:
+    """쓸 수 있는 키(영문 · 숫자만). 비었거나 한글 · 따옴표가 섞였으면 ""."""
+    key = (settings.kakao_rest_api_key or "").strip()
+    return key if key.isascii() and key.isalnum() else ""
+
+
 def search_kakao(query: str, lat: float | None, lng: float | None) -> list[dict]:
     """카카오 키워드 검색. 좌표가 있으면 그 근처 2km 안을 가까운 순으로. (테스트에서는 가짜로 바꿉니다)"""
+    key = kakao_key()
     if not settings.kakao_rest_api_key:
         raise LookupUnavailable("서버에 카카오 REST 키(KAKAO_REST_API_KEY)가 없어 번호를 찾아올 수 없어요.")
+    # 키를 붙여 넣다 한글 · 따옴표가 섞이면 요청 머리글을 못 만들어 서버가 멈춥니다. 미리 막고 까닭을 알립니다.
+    if not key:
+        raise LookupUnavailable("서버의 카카오 REST 키 값에 영문 · 숫자가 아닌 글자(한글 · 따옴표 · 공백 등)가 섞여 있어요. "
+                                "Vercel 환경 변수 KAKAO_REST_API_KEY 에 키만 다시 넣고 다시 배포해 주세요.")
     params = {"query": query, "size": 15}
     if lat is not None and lng is not None:
         params.update({"x": lng, "y": lat, "radius": 2000, "sort": "distance"})
     try:
         response = httpx.get(SEARCH_URL, params=params, timeout=TIMEOUT_S,
-                             headers={"Authorization": f"KakaoAK {settings.kakao_rest_api_key}"})
+                             headers={"Authorization": f"KakaoAK {key}"})
         response.raise_for_status()
     except httpx.HTTPError as error:
         log.warning("카카오 장소 검색 실패: %s", type(error).__name__)

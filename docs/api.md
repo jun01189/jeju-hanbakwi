@@ -87,7 +87,7 @@
 { "database": "ok", "spots": 68, "ai": "ai", "login": "on", "photos": 55, "kakao": "on" }
 ```
 
-- `kakao`: 서버에 카카오 REST 키(`KAKAO_REST_API_KEY`)가 있으면 `on` — 관리자 AI 도우미가 전화번호를 카카오맵에서 찾아올 수 있음.
+- `kakao`: 서버에 카카오 REST 키(`KAKAO_REST_API_KEY`)가 있고 모양이 맞으면(영문 · 숫자만) `on`. 한글 · 따옴표가 섞인 값은 `off` — 관리자 AI 도우미가 전화번호를 카카오맵에서 찾아올 수 있음.
 - `database`: `ok` 또는 `error`(DB 주소·키가 비었거나 틀렸거나 테이블이 없음). `error` 면 `spots` 는 `null`. DB 설정이 비어 있어도 500 이 아니라 200 + `error` 로 답합니다.
 - `spots`: 관광지 수. `0` 이면 데이터를 아직 넣지 않은 것.
 - `ai`: `ai`(AI 키가 있어 AI 로 일정을 짬) 또는 `rule`(키가 없어 규칙으로만 짬).
@@ -339,7 +339,7 @@ DELETE /admin/note-edits?section=판매처&id=pickpick&field=phone   → 204, no
 ```
 
 - AI 는 **제안만** 합니다. 관리자가 화면에서 '적용'을 누르면 `POST /admin/note-edits` 로 저장합니다.
-- 전화번호를 "찾아 줘"라고 하면 AI 가 `lookups` 로 곳을 고르고, 서버가 **카카오 로컬(장소 검색)** 에서 공개 번호를 찾아 제안합니다. 제안에는 `source: {"label": "카카오맵 · 픽픽", "url": "http://place.map.kakao.com/…"}` 가 붙습니다. 같은 곳인지는 카카오 장소 번호(kakao_url) 또는 비슷한 이름 + 300m 안으로 확인합니다. 서버에 `KAKAO_REST_API_KEY` 가 없으면 `notices` 로 알립니다.
+- 전화번호를 "찾아 줘"라고 하면 AI 가 `lookups` 로 곳을 고르고, 서버가 **카카오 로컬(장소 검색)** 에서 공개 번호를 찾아 제안합니다. 제안에는 `source: {"label": "카카오맵 · 픽픽", "url": "http://place.map.kakao.com/…"}` 가 붙습니다. 같은 곳인지는 카카오 장소 번호(kakao_url) 또는 비슷한 이름 + 300m 안으로 확인합니다. 서버에 `KAKAO_REST_API_KEY` 가 없거나 값에 한글 · 따옴표 등이 섞였으면 `notices` 로 알립니다(서버가 멈추지 않음).
 - 전화번호 · 주소 · 좌표는 관리자가 대화에 적은 값만 받습니다. AI 가 지어낸 값 · 자료에 없는 곳은 서버가 빼고 `notices` 에 까닭을 적습니다.
 - AI 에게는 장소 자료와 손볼 점만 보냅니다(사용자 이메일 등은 보내지 않음). 서버에 키가 없거나 AI 가 실패하면 `mode: "rule"` 로 안내만 합니다.
 

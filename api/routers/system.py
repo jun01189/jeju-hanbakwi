@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends
 from config import settings
 from deps import get_optional_repo
 from schemas import Status
+from services import place_lookup
 from services.photos import count_photos
 
 log = logging.getLogger("system")
@@ -41,5 +42,5 @@ def status(repo=Depends(get_optional_repo)):
         "ai": "ai" if settings.gemini_api_key else "rule",  # 일정을 AI 로 짜는지, 규칙으로만 짜는지
         "login": "on" if settings.supabase_url and settings.supabase_service_role_key else "off",
         "photos": count_photos(),  # 서버에 들어 있는 사진 수
-        "kakao": "on" if settings.kakao_rest_api_key else "off",  # 관리자 도우미의 전화번호 찾기(카카오 REST 키) — 값은 내보내지 않음
+        "kakao": "on" if place_lookup.kakao_key() else "off",  # 관리자 도우미의 전화번호 찾기(카카오 REST 키, 모양이 맞을 때만 on) — 값은 내보내지 않음
     }

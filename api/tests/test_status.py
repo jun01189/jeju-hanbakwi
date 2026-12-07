@@ -53,6 +53,9 @@ def test_status_tells_if_kakao_key_is_set(client, monkeypatch):
     """카카오 REST 키는 값이 아니라 있다/없다만 알려 줍니다."""
     from config import settings
     assert client.get("/status").json()["kakao"] == "off"
-    monkeypatch.setattr(settings, "kakao_rest_api_key", "secret-value")
+    monkeypatch.setattr(settings, "kakao_rest_api_key", "abc123secret")
     body = client.get("/status").json()
-    assert body["kakao"] == "on" and "secret-value" not in str(body)
+    assert body["kakao"] == "on" and "abc123secret" not in str(body)
+    # 붙여 넣다 한글이 섞인 키는 쓸 수 없으니 off 로 알려 줍니다(실제로 운영에서 생긴 일)
+    monkeypatch.setattr(settings, "kakao_rest_api_key", "값은abc123")
+    assert client.get("/status").json()["kakao"] == "off"
