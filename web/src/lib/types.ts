@@ -29,6 +29,15 @@ export type ServerStatus = {
   photos: number;
 };
 
+// ── 관리자 (/admin) ── docs/api.md 의 "관리자" 와 같게 맞춥니다
+export type AdminIssue = { section: string; item_id: string; name: string; problem: string };
+export type AdminOverview = {
+  system: ServerStatus;
+  admins: number;
+  counts: { label: string; value: number }[];
+  issues: AdminIssue[];
+};
+
 // ── 제주 전통주 (/sool) ── docs/api.md 의 "제주 전통주" 와 같게 맞춥니다
 
 export type SoolSource = { label: string; url: string | null };

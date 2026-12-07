@@ -1,6 +1,7 @@
 // 서버(FastAPI)와 통하는 유일한 문입니다. 화면은 fetch 를 직접 부르지 않고 여기 함수만 씁니다.
 // 주소·응답 모양은 docs/api.md 를 따릅니다.
 import type {
+  AdminOverview,
   NoteBrewery,
   NoteBreweryTripAnswer,
   NoteBreweryTripInfo,
@@ -51,12 +52,16 @@ export function buildQuery(params: Record<string, string | number | undefined | 
   return text ? `?${text}` : "";
 }
 
-async function request<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
+// token: 로그인이 필요한 주소에 붙이는 Supabase 로그인 토큰(관리자 화면). 서버가 이 토큰으로 누구인지 확인합니다
+async function request<T>(path: string, options: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (options.body !== undefined) headers["Content-Type"] = "application/json";
+  if (options.token) headers.Authorization = `Bearer ${options.token}`;
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
       method: options.method ?? "GET",
-      headers: options.body !== undefined ? { "Content-Type": "application/json" } : undefined,
+      headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     });
   } catch {
@@ -71,6 +76,9 @@ async function request<T>(path: string, options: { method?: string; body?: unkno
 }
 
 export const getStatus = () => request<ServerStatus>("/status");
+
+// ── 관리자 ── 401(로그인 필요) · 403(관리자 아님)은 ApiError.status 로 구분합니다
+export const getAdminOverview = (token: string) => request<AdminOverview>("/admin/overview", { token });
 
 export const getSpots = (params: { theme?: string; q?: string; size?: number } = {}) =>
   request<SpotList>(`/spots${buildQuery({ theme: params.theme, q: params.q, size: params.size ?? 6 })}`);
