@@ -47,3 +47,12 @@ def test_status_says_error_when_database_settings_are_empty(client):
     main.app.dependency_overrides.pop(get_optional_repo)  # 진짜 함수: conftest 가 Supabase 설정을 비워 둠 → None
     response = client.get("/status")
     assert response.status_code == 200 and response.json()["database"] == "error"
+
+
+def test_status_tells_if_kakao_key_is_set(client, monkeypatch):
+    """카카오 REST 키는 값이 아니라 있다/없다만 알려 줍니다."""
+    from config import settings
+    assert client.get("/status").json()["kakao"] == "off"
+    monkeypatch.setattr(settings, "kakao_rest_api_key", "secret-value")
+    body = client.get("/status").json()
+    assert body["kakao"] == "on" and "secret-value" not in str(body)

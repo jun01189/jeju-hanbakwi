@@ -356,6 +356,7 @@ class Status(BaseModel):
     ai: Literal["ai", "rule"]
     login: Literal["on", "off"]
     photos: int
+    kakao: Literal["on", "off"] = "off"   # 카카오 REST 키가 있는지(관리자 도우미의 전화번호 찾기)
 
 
 # ---------- 기업 주제 (routers/topics.py) ----------

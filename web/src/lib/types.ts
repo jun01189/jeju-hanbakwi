@@ -27,6 +27,7 @@ export type ServerStatus = {
   ai: "ai" | "rule";
   login: "on" | "off";
   photos: number;
+  kakao?: "on" | "off"; // 카카오 REST 키가 있는지(관리자 도우미의 전화번호 찾기)
 };
 
 // ── 관리자 (/admin) ── docs/api.md 의 "관리자" 와 같게 맞춥니다

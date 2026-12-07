@@ -84,9 +84,10 @@
 배포한 뒤 문제가 생기면 가장 먼저 여는 주소입니다. 키 값은 나오지 않고 "있다/없다"만 나옵니다.
 
 ```json
-{ "database": "ok", "spots": 68, "ai": "ai", "login": "on", "photos": 55 }
+{ "database": "ok", "spots": 68, "ai": "ai", "login": "on", "photos": 55, "kakao": "on" }
 ```
 
+- `kakao`: 서버에 카카오 REST 키(`KAKAO_REST_API_KEY`)가 있으면 `on` — 관리자 AI 도우미가 전화번호를 카카오맵에서 찾아올 수 있음.
 - `database`: `ok` 또는 `error`(DB 주소·키가 비었거나 틀렸거나 테이블이 없음). `error` 면 `spots` 는 `null`. DB 설정이 비어 있어도 500 이 아니라 200 + `error` 로 답합니다.
 - `spots`: 관광지 수. `0` 이면 데이터를 아직 넣지 않은 것.
 - `ai`: `ai`(AI 키가 있어 AI 로 일정을 짬) 또는 `rule`(키가 없어 규칙으로만 짬).

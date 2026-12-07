@@ -27,6 +27,7 @@ def no_real_keys(monkeypatch):
     monkeypatch.setattr(settings, "gemini_api_key", "")
     monkeypatch.setattr(settings, "supabase_url", "")
     monkeypatch.setattr(settings, "supabase_service_role_key", "")
+    monkeypatch.setattr(settings, "kakao_rest_api_key", "")
     monkeypatch.setattr(settings, "admin_emails", ["admin@example.com"])
     note_edits.reset()   # 앞 테스트에서 고친 노트 자료가 남지 않게
     yield
