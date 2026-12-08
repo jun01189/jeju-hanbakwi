@@ -74,7 +74,7 @@ export const en: Dict = {
     photo: "Photo",
     soolBasics: "Traditional liquor basics · festivals (reference)",
     adultAgain: "Check age again",
-    dataNote: "Names of drinks, breweries, shops and places are kept in the original Korean.",
+    dataNote: "Drink names are kept in the original Korean; place names show Korean with English in brackets.",
   },
   home: {
     bandAlt: "Seongsan Ilchulbong and the eastern sea of Jeju seen from the sky",

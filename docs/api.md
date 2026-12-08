@@ -210,7 +210,7 @@
 `/note` 아래 모든 주소(GET · POST)는 쿼리 `lang` 을 받습니다. 없거나 모르는 값이면 `ko`(지금과 똑같음 — 앱은 고칠 것 없음).
 
 - **응답 모양은 그대로**, 글 칸만 그 언어로 바뀝니다. 번역은 미리 만들어 둔 `api/data/i18n/en.json` · `zh.json`(한국어 글 → 번역 글)에서 찾고, **없는 글은 한국어 그대로** 나갑니다. 요청마다 AI 로 번역하지 않습니다.
-- **바뀌지 않는 칸**(화면이 그 값을 다시 서버로 보내거나 값으로 비교하는 것, 고유명사): `id`, `drinks`, `examples`, `items`, `listed_name`, `maker`, `drink`, `series`, `aroma`, `aroma_types`, `abv_fit`, `address`, `phone`, 주소(url) · 사진 · 출처 칸. 목록은 `services/i18n.py` 의 `KEEP_KEYS`. `name` 칸은 분류 이름 등은 번역하고, 술 · 양조장 · 가게 · 명소 이름은 번역표에 원어 그대로 둡니다(술 이름은 판매처 찾기 · 챗봇이 다시 받으므로 바뀌면 안 됨). 이 중 화면에 보이는 고정 값(`series` · `aroma` · `abv_fit`)은 웹 사전이 번역합니다.
+- **바뀌지 않는 칸**(화면이 그 값을 다시 서버로 보내거나 값으로 비교하는 것, 고유명사): `id`, `drinks`, `examples`, `items`, `listed_name`, `maker`, `drink`, `series`, `aroma`, `aroma_types`, `abv_fit`, `address`, `phone`, 주소(url) · 사진 · 출처 칸. 목록은 `services/i18n.py` 의 `KEEP_KEYS`. `name` 칸은 번역표를 따릅니다: 분류 이름은 번역, 양조장 · 가게 · 명소 이름은 `원어 (설명)`(예: `성산일출봉 (Seongsan Ilchulbong)`), 술 이름은 원어 그대로(판매처 찾기 · 챗봇이 다시 받으므로 바뀌면 안 됨). 이 중 화면에 보이는 고정 값(`series` · `aroma` · `abv_fit`)은 웹 사전이 번역합니다.
 - 관리자가 고친 칸(`note_edits`)은 언어와 상관없이 덮어쓴 값이 그대로 보입니다(번역 파일에 없는 새 글이므로 한국어).
 - `POST /note/guide?lang=en` — AI 답(`reply` · `suggestions`)을 그 언어로 씁니다. 키가 없어 규칙 방식으로 답할 때는 답 글이 한국어입니다.
 - 새 자료를 넣으면 `python -m tools.i18n_strings` 로 번역이 빠진 글을 찾아 `data/i18n/*.json` 에 더합니다(`pytest` 가 빠진 번역을 잡음).

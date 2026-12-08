@@ -49,8 +49,8 @@ def info() -> dict:
 
 
 def squash(text: str) -> str:
-    """띄어쓰기를 빼고 비교합니다. '맑은 바당'도 '맑은바당'으로 찾게."""
-    return "".join(text.split())
+    """띄어쓰기를 빼고 비교합니다. '맑은 바당'도 '맑은바당'으로 찾게. 영어 동네 이름('Seogwipo')은 대소문자를 가리지 않게."""
+    return "".join(text.split()).lower()
 
 
 def breweries() -> list[dict]:

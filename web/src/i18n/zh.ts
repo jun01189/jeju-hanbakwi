@@ -74,7 +74,7 @@ export const zh: Dict = {
     photo: "照片",
     soolBasics: "传统酒基础 · 节庆(参考)",
     adultAgain: "重新确认年龄",
-    dataNote: "酒、酒厂、店铺和景点的名称保留韩语原文。",
+    dataNote: "酒名保留韩语原文；地点名称为韩语原文加中文说明。",
   },
   home: {
     bandAlt: "从空中俯瞰的城山日出峰与济州东部海域",

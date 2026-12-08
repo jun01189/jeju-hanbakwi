@@ -73,3 +73,19 @@ def test_guide_ai_answers_in_the_chosen_language():
     from services import guide_ai
     assert guide_ai.system_prompt("ko") == guide_ai.SYSTEM_PROMPT
     assert "영어" in guide_ai.system_prompt("en") and "중국어" in guide_ai.system_prompt("zh")
+
+
+@pytest.mark.parametrize("text", ["breweries near Seogwipo?", "西归浦附近有酒厂吗？", "서귀포 근처 양조장"])
+def test_guide_finds_area_in_any_language(text):
+    """영어 · 중국어로 물어도 동네(출발점)를 알아듣습니다(data 의 guide.areas.words)."""
+    from services import guide
+    assert guide.find_area(text)["label"] == "서귀포 매일올레시장"
+
+
+@pytest.mark.parametrize("lang", FOREIGN)
+def test_place_names_keep_korean_with_a_gloss(client, lang):
+    """양조장 · 가게 · 명소 이름은 '원어 (설명)' — 한국어가 앞에 남아 현지에서 찾을 수 있게."""
+    plan = client.post("/note/brewery-trip", params={"lang": lang}, json={"where": "jeju-city", "purpose": "any", "drink": "any"}).json()
+    korean = client.post("/note/brewery-trip", json={"where": "jeju-city", "purpose": "any", "drink": "any"}).json()
+    assert plan["pick"]["place"]["name"].startswith(korean["pick"]["place"]["name"])
+    assert plan["pick"]["place"]["name"] != korean["pick"]["place"]["name"]
