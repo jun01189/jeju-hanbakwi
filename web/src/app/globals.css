@@ -17,12 +17,16 @@
   --color-moss: #5d6b55; /* 오름의 이끼빛: 보조 포인트 */
   --color-olive: #46512c; /* 올리브(귤잎 · 오름): 첫 화면 제목 · 버튼 */
   --color-olive-dark: #343d1f; /* 올리브 버튼 눌림 · 호버 */
-  --color-olive-mist: #eef1e6; /* 아주 옅은 올리브(들판빛): 홈 '제주 술의 세 갈래' 칸 바탕 — 미색이 아니라 초록 기운 */
+  --color-olive-mist: #eef1e6; /* 아주 옅은 올리브(들판빛) — 지금은 쓰는 곳 없음(세 갈래는 흰 카드로) */
   --color-ink: #1c2324; /* 본문 글자 (현무암 먹색) */
   --color-muted: #5f6b6a; /* 보조 글자 (바다 안개 속 회색) */
   --color-line: #e3e8e7; /* 테두리 (흰 바탕 위 옅은 회색) */
   --color-page: #ffffff; /* 페이지 바탕 — 깔끔한 흰색(요청). 아이보리 · 크림 · 리넨 같은 미색은 쓰지 않음 */
   --color-sand: #f4f6f6; /* 흰 바탕 안의 옅은 채움(칩 · 정보 상자) — 차가운 회색, 미색 아님 */
+  /* 홈 '제주 술의 세 갈래' 잔 그림 — 술 자체의 빛깔(뽀얀 탁주 · 맑은 호박빛 약주 · 투명한 증류주) */
+  --color-takju: #e4dfd5;
+  --color-yakju: #dcb662;
+  --color-soju: #e3eef0;
   --color-surface: #ffffff; /* 카드 바탕 (흰색 — 테두리와 옅은 그림자로 구분) */
 
   --radius-card: 14px;

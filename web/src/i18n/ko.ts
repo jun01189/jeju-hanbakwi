@@ -114,7 +114,7 @@ export const ko = {
     // 제주 술의 세 갈래
     kindsTitle: "제주 술의 세 갈래",
     kindsLead: "거르지 않고, 맑게 거르고, 끓여 내리고 — 만드는 방법으로 나뉘는 제주 술",
-    examples: "예:",
+    examples: "예",
     // 노트의 차례 (menuNotes 순서 = 메뉴 순서)
     tocTitle: "노트의 차례",
     menuNotes: [

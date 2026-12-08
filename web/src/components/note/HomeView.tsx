@@ -10,9 +10,6 @@ import { useNoteHome } from "@/hooks/useNote";
 import { NOTE_MENU } from "@/lib/brand";
 import { FestivalSlider } from "./FestivalSlider";
 
-// 사진 · 어두운 띠는 화면 끝까지 펼치지 않고, 다른 구역과 같은 본문 폭 안에 둥근 모서리 상자로 둡니다.
-// (창 전체 폭 · 화면 높이 88% 로 두었더니 배경이 너무 커서 구역끼리 균형이 맞지 않았습니다)
-const PANEL = "relative overflow-hidden rounded-card";
 // 첫 화면만 창 너비 전체로 펼칩니다(메뉴 줄 뒤까지). 100vw 는 스크롤바 폭까지 포함해 밀리므로 body(@container) 기준 cqw 를 씁니다.
 const FULL_BLEED = "relative ml-[calc(50%-50cqw)] w-[100cqw]";
 
@@ -23,12 +20,26 @@ const FLOWS = [
   { no: "03", menus: [3] },
 ];
 
-// 예전 꽃 달력의 세 점 색을 그대로 — 뽀얀 탁주 · 맑은 금빛 약주 · 붉은 동백빛 증류주
-const KIND_DOT: Record<string, string> = {
-  takju: "bg-[#cfcac0]",
-  yakju: "bg-[#d9b23a]",
-  soju: "bg-[#c2414b]",
+// 잔에 담긴 술 빛깔 — 뽀얀 탁주 · 호박빛 약주 · 투명한 증류주(색 값은 globals.css 토큰)
+const KIND_FILL: Record<string, string> = {
+  takju: "fill-takju",
+  yakju: "fill-yakju",
+  soju: "fill-soju",
 };
+
+/** 세 갈래 카드 위의 작은 잔 그림 — 점 색보다 '술의 빛깔'이 한눈에 보이게 */
+function KindCup({ id }: { id: string }) {
+  return (
+    <svg viewBox="0 0 64 48" className="h-10 w-14" aria-hidden="true">
+      {/* 술: 잔의 아래 2/3 */}
+      <path d="M8.6 20 H55.4 L51.8 37.5 Q50.5 43 44.5 43 H19.5 Q13.5 43 12.2 37.5 Z" className={KIND_FILL[id] ?? "fill-sand"} />
+      {/* 술 위 표면의 옅은 빛 */}
+      <path d="M8.6 20 H55.4" className="stroke-white" strokeWidth="1.5" opacity="0.8" />
+      {/* 잔 테두리 */}
+      <path d="M6 9 H58 L51.8 37.5 Q50.5 43 44.5 43 H19.5 Q13.5 43 12.2 37.5 Z" className="fill-none stroke-gold" strokeWidth="1.4" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export function HomeView() {
   const { data } = useNoteHome();
@@ -124,30 +135,36 @@ export function HomeView() {
       </div>
       </div>
 
-      {/* ── 제주 술의 세 갈래(예전 꽃 달력 자리) — 옅은 올리브 바탕 카드 · 연한 테두리에 올리브 이름 · 금색 번호(이름 색과 한 계열로 이어지게) ── */}
-      <section
-        className={`${PANEL} border border-line bg-olive-mist px-6 py-14 text-ink md:px-12 md:py-16`}
-      >
-        <div className="space-y-10">
-          <div className="space-y-3 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Three Ways of Jeju Sool</p>
-            <h2 className="text-3xl font-bold md:text-4xl">{t.home.kindsTitle}</h2>
-            <p className="text-muted">{t.home.kindsLead}</p>
-          </div>
-          <ol className="grid gap-8 md:grid-cols-3">
-            {(data?.sool_kinds ?? []).map((kind, i) => (
-              <li key={kind.id} className="space-y-4 border-t border-gold/50 pt-6">
-                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
-                  <span className={`h-2.5 w-2.5 rounded-pill ${KIND_DOT[kind.id] ?? "bg-gold"}`} aria-hidden="true" />
-                  {String(i + 1).padStart(2, "0")} · {kind.label}
-                </p>
-                <h3 className="font-serif text-3xl font-bold text-olive">{kind.name}</h3>
-                <p className="text-sm leading-relaxed text-muted">{kind.story}</p>
-                <p className="text-xs text-muted">{t.home.examples} {kind.examples.join(" · ")}</p>
-              </li>
-            ))}
-          </ol>
+      {/* ── 제주 술의 세 갈래 — 위 '알기 · 찾기 · 경험하기', 아래 '제주의 축제'와 같은 흰 카드 · 가는 테두리 · 왼쪽 정렬 제목으로 맞춤.
+          색 띠 바탕 대신 카드마다 술 빛깔을 담은 작은 잔 그림으로 세 갈래를 구분합니다 ── */}
+      <section aria-labelledby="kinds-title" className="space-y-6">
+        <div className="space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Three Ways of Jeju Sool</p>
+          <h2 id="kinds-title" className="break-keep text-2xl font-bold leading-snug md:text-4xl">{t.home.kindsTitle}</h2>
+          <p className="break-keep text-muted">{t.home.kindsLead}</p>
         </div>
+        {/* 서버에서 받기 전에는 빈 테두리 상자가 보이지 않게 카드 묶음을 그리지 않습니다 */}
+        {!!data?.sool_kinds.length && (
+        <ol className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3">
+          {data.sool_kinds.map((kind, i) => (
+            <li key={kind.id} className="flex flex-col gap-4 bg-surface p-8 md:p-10">
+              <div className="flex items-end justify-between">
+                <KindCup id={kind.id} />
+                <span className="font-serif text-3xl text-gold/70">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <div className="space-y-1 pt-2">
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-gold">{kind.label}</p>
+                <h3 className="font-serif text-3xl font-bold">{kind.name}</h3>
+              </div>
+              <p className="break-keep text-sm leading-relaxed text-muted">{kind.story}</p>
+              <p className="mt-auto border-t border-line pt-4 text-xs text-muted">
+                <span className="mr-2 font-semibold text-ink">{t.home.examples}</span>
+                {kind.examples.join(" · ")}
+              </p>
+            </li>
+          ))}
+        </ol>
+        )}
       </section>
 
       {/* ── 제주의 축제 슬라이드(예전 '양조장으로 가는 길' 풍경 띠 자리) ── */}

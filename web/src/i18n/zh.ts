@@ -106,7 +106,7 @@ export const zh: Dict = {
     photoCredit: (credit: string) => `照片:${credit}`,
     kindsTitle: "济州酒的三个类别",
     kindsLead: "不过滤、滤清、蒸馏,依酿造方法区分的济州酒",
-    examples: "例如:",
+    examples: "例如",
     tocTitle: "笔记目录",
     menuNotes: [
       "按口味结构与酒精度挑选我的济州酒 · 附近的销售点",
