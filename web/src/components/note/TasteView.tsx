@@ -175,7 +175,7 @@ function AxisBars({ label, mine, drink }: { label: string; mine: number; drink: 
       <dd className="space-y-1" aria-label={`${label}: ${t.taste.mine} ${mine}, ${t.taste.thisDrink} ${drink} (0~5)`}>
         {[
           { v: mine, tone: "bg-primary" },
-          { v: drink, tone: "bg-gold" },
+          { v: drink, tone: "bg-secondary" },
         ].map((bar, i) => (
           <div key={i} className="flex items-center gap-2">
             <span className="h-1.5 flex-1 overflow-hidden rounded-pill bg-line">
@@ -289,7 +289,7 @@ function TasteResult({
                 <div>
                   <p className="mb-1 flex items-center gap-3 text-[0.6875rem] text-muted">
                     <span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-pill bg-primary" aria-hidden="true" />{t.taste.mine}</span>
-                    <span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-pill bg-gold" aria-hidden="true" />{t.taste.thisDrink}</span>
+                    <span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-pill bg-secondary" aria-hidden="true" />{t.taste.thisDrink}</span>
                   </p>
                   <dl className="divide-y divide-line border-y border-line">
                     {info.axes.map((axis) => (
