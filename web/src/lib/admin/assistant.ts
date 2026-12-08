@@ -2,15 +2,11 @@
 import type { AdminChatTurn } from "@/lib/types";
 
 /** 처음 열었을 때 눌러 볼 수 있는 질문. 누르면 입력칸에 채워지고, [ ] 부분을 바꿔 보냅니다.
- *  서버(admin_assistant.py)가 실제로 할 수 있는 일만 둡니다: 살펴보기 · 전화번호 · 다듬기. */
+ *  서버(admin_assistant.py)가 실제로 할 수 있는 일만 둡니다: 살펴보기 · 고치기 · 다듬기. */
 export const STARTER_GROUPS: { title: string; asks: string[] }[] = [
   {
     title: "살펴보기",
     asks: ["손볼 곳을 우선순위대로 정리해 줘", "좌표가 없거나 제주 밖인 곳을 알려 줘", "사진 출처나 도수가 빠진 술을 알려 줘"],
-  },
-  {
-    title: "전화번호",
-    asks: ["전화번호 없는 곳을 카카오맵에서 찾아 줘", "[곳 이름] 전화번호를 [064-000-0000] 으로 넣어 줘"],
   },
   {
     title: "고치기 · 다듬기",
