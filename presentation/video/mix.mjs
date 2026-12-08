@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, "out");
-const MP4 = path.join(HERE, "..", "..", "portfolio", "제주술이야기노트_발표영상.mp4");
+const MP4 = path.join(HERE, "..", "..", "portfolio", "제주술이야기노트 소개영상.mp4");
 const PORT = 9341;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const url = (p) => "file:///" + p.replace(/\\/g, "/");
