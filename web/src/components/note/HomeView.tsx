@@ -124,26 +124,26 @@ export function HomeView() {
       </div>
       </div>
 
-      {/* ── 제주 술의 세 갈래(예전 꽃 달력 자리 · 같은 틀과 색) — 와인 저장고처럼 깊은 버건디 띠 위에 샴페인 골드 글자 ── */}
+      {/* ── 제주 술의 세 갈래(예전 꽃 달력 자리) — 아래 축제 카드와 같은 흰 카드 · 연한 테두리에 올리브 이름 · 금색 번호(흰 바탕 페이지와 이어지게) ── */}
       <section
-        className={`${PANEL} bg-cellar bg-[radial-gradient(900px_500px_at_15%_0%,rgb(161_156_113/0.28),transparent_60%),radial-gradient(800px_500px_at_100%_100%,rgb(214_140_60/0.22),transparent_65%)] px-6 py-14 text-white md:px-12 md:py-16`}
+        className={`${PANEL} border border-line bg-surface px-6 py-14 text-ink md:px-12 md:py-16`}
       >
         <div className="space-y-10">
           <div className="space-y-3 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Three Ways of Jeju Sool</p>
             <h2 className="text-3xl font-bold md:text-4xl">{t.home.kindsTitle}</h2>
-            <p className="text-white/70">{t.home.kindsLead}</p>
+            <p className="text-muted">{t.home.kindsLead}</p>
           </div>
           <ol className="grid gap-8 md:grid-cols-3">
             {(data?.sool_kinds ?? []).map((kind, i) => (
               <li key={kind.id} className="space-y-4 border-t border-gold/50 pt-6">
-                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
                   <span className={`h-2.5 w-2.5 rounded-pill ${KIND_DOT[kind.id] ?? "bg-gold"}`} aria-hidden="true" />
                   {String(i + 1).padStart(2, "0")} · {kind.label}
                 </p>
-                <h3 className="font-serif text-3xl font-bold text-gold">{kind.name}</h3>
-                <p className="text-sm leading-relaxed text-white/75">{kind.story}</p>
-                <p className="text-xs text-white/55">{t.home.examples} {kind.examples.join(" · ")}</p>
+                <h3 className="font-serif text-3xl font-bold text-olive">{kind.name}</h3>
+                <p className="text-sm leading-relaxed text-muted">{kind.story}</p>
+                <p className="text-xs text-muted">{t.home.examples} {kind.examples.join(" · ")}</p>
               </li>
             ))}
           </ol>
