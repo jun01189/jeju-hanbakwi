@@ -74,9 +74,10 @@ export const en: Dict = {
     photo: "Photo",
     soolBasics: "Traditional liquor basics · festivals (reference)",
     adultAgain: "Check age again",
-    dataNote: "Drink names, descriptions and other data from the server are shown in Korean for now.",
+    dataNote: "Names of drinks, breweries, shops and places are kept in the original Korean.",
   },
   home: {
+    bandAlt: "Seongsan Ilchulbong and the eastern sea of Jeju seen from the sky",
     heroAlt: "A bottle and a glass of clear liquor with a tangerine on a basalt shore, with Hallasan and the Jeju sea in the background",
     ctaTaste: "Find my Jeju sool",
     introTitle1: "The seasons of Jeju held in a single bottle,",
@@ -152,6 +153,8 @@ export const en: Dict = {
   },
   // Find by taste (TasteView, TasteRadar)
   taste: {
+    valueNames: { 상관없음: "Any", "과일·꽃": "Fruity · floral", "곡물·누룩": "Grain · nuruk", "허브·약초·커피": "Herbal · coffee", 깔끔: "Clean",
+      "도수 딱 맞음": "ABV just right", "도수 가까움": "ABV close", "도수 차이 있음": "ABV differs", "도수 미확인": "ABV unconfirmed" },
     abvUnknown: "ABV unconfirmed",
     noPhoto: "No photo",
     photoAlt: (name: string) => `Product photo of ${name}`,

@@ -14,7 +14,7 @@ import {
 import { Loadable } from "@/components/sool/Loadable";
 import { chip } from "@/components/ui";
 import { useApi } from "@/hooks/useApi";
-import { useT } from "@/hooks/useI18n";
+import { useLang, useT } from "@/hooks/useI18n";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { setGuideDrink } from "@/hooks/useGuide";
 import { useKakaoMaps } from "@/hooks/useKakaoMaps";
@@ -186,8 +186,9 @@ function SellerResults({
   drinks: string[];
 }) {
   const t = useT();
+  const lang = useLang();
   const state = useApi(
-    `note:sellers:${origin.lat},${origin.lng},${origin.label ?? ""},${drinks.join("|")}`,
+    `note:sellers:${lang}:${origin.lat},${origin.lng},${origin.label ?? ""},${drinks.join("|")}`,
     () =>
       postNoteNearby({
         lat: origin.lat,
@@ -195,7 +196,7 @@ function SellerResults({
         limit: 3,
         label: origin.label,
         drinks,
-      }),
+      }, lang),
   );
   const [selectedId, setSelectedId] = useState<string | null>(null);
   // 부모가 다시 그려질 때마다 새 객체가 되지 않게 — 지도가 보이는 범위를 괜히 다시 맞추지 않도록

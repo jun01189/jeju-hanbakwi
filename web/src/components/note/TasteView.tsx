@@ -8,7 +8,7 @@ import { ArrowRight, RotateCcw, Sparkles } from "lucide-react";
 import { Loadable } from "@/components/sool/Loadable";
 import { chip } from "@/components/ui";
 import { useApi } from "@/hooks/useApi";
-import { useT } from "@/hooks/useI18n";
+import { useLang, useT } from "@/hooks/useI18n";
 import type { Dict } from "@/i18n";
 import { useNoteProducts, useNoteTaste } from "@/hooks/useNote";
 import { postNoteTaste } from "@/lib/api";
@@ -162,8 +162,9 @@ function TasteResult({
   info: NoteTasteInfo;
 }) {
   const t = useT();
-  const state = useApi(`note:taste:${JSON.stringify(answer)}`, () =>
-    postNoteTaste(answer),
+  const lang = useLang();
+  const state = useApi(`note:taste:${lang}:${JSON.stringify(answer)}`, () =>
+    postNoteTaste(answer, lang),
   );
 
   return (
@@ -207,7 +208,7 @@ function TasteResult({
                     <span
                       className={`text-sm ${FIT_TONE[drink.abv_fit] ?? "text-muted"}`}
                     >
-                      {drink.abv_fit}
+                      {t.taste.valueNames[drink.abv_fit] ?? drink.abv_fit}
                     </span>
                   </p>
                   <p className="text-sm text-muted">{res.category.like}</p>
@@ -376,7 +377,7 @@ export function TasteView() {
                             : "border-line text-muted hover:border-primary hover:text-ink"
                         }`}
                       >
-                        {type}
+                        {t.taste.valueNames[type] ?? type}
                       </button>
                     ))}
                   </div>

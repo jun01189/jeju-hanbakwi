@@ -12,7 +12,7 @@ import { getNoteGuide, postNoteGuide } from "@/lib/api";
 import { toGuideHistory } from "@/lib/note/pure";
 import type { NoteGuideReply } from "@/lib/types";
 import { useApi } from "./useApi";
-import { useT } from "./useI18n";
+import { useLang, useT } from "./useI18n";
 
 type NewMessage =
   | { role: "user"; text: string }
@@ -45,10 +45,14 @@ export const useGuideDrink = () =>
   );
 
 /** 첫 인사 · 예시 질문. 대화창을 열 때만 부르도록 대화창 안에서 씁니다 */
-export const useGuideInfo = () => useApi("note:guide", getNoteGuide);
+export const useGuideInfo = () => {
+  const lang = useLang();
+  return useApi(`note:guide:${lang}`, () => getNoteGuide(lang));
+};
 
 export function useGuideChat() {
   const t = useT();
+  const lang = useLang();
   const [messages, setMessages] = useState<GuideMessage[]>([]);
   const [sending, setSending] = useState(false);
   const nextId = useRef(0);
@@ -77,7 +81,7 @@ export function useGuideChat() {
           lat: extra.lat,
           lng: extra.lng,
           history,
-        });
+        }, lang);
         add({ role: "bot", reply });
       } catch (error) {
         add({
@@ -88,7 +92,7 @@ export function useGuideChat() {
         setSending(false);
       }
     },
-    [t],
+    [t, lang],
   );
 
   return { messages, sending, send };

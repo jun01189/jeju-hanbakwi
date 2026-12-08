@@ -1,5 +1,6 @@
 // 서버(FastAPI)와 통하는 유일한 문입니다. 화면은 fetch 를 직접 부르지 않고 여기 함수만 씁니다.
 // 주소·응답 모양은 docs/api.md 를 따릅니다.
+import type { Lang } from "@/i18n";
 import type {
   AdminAssistantReply,
   AdminChatTurn,
@@ -60,6 +61,11 @@ export function buildQuery(params: Record<string, string | number | undefined | 
   return text ? `?${text}` : "";
 }
 
+/** 서버 자료를 고른 언어로 받기. 한국어면 주소를 그대로 둡니다(지금까지와 같은 주소) */
+export function withLang(path: string, lang: Lang): string {
+  return lang === "ko" ? path : `${path}${path.includes("?") ? "&" : "?"}lang=${lang}`;
+}
+
 // token: 로그인이 필요한 주소에 붙이는 Supabase 로그인 토큰(관리자 화면). 서버가 이 토큰으로 누구인지 확인합니다
 async function request<T>(path: string, options: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
   const headers: Record<string, string> = {};
@@ -115,22 +121,23 @@ export const getSoolQuestions = () => request<{ questions: SoolQuestion[] }>("/s
 export const postSoolFinder = (answer: Taste) =>
   request<SoolFinderResult[]>("/sool/finder", { method: "POST", body: answer });
 
-// ── 제주 술 이야기 노트 ──
-export const getNoteHome = () => request<NoteHome>("/note");
-export const getNoteProducts = () => request<NoteProductSummary[]>("/note/products");
-export const getNoteProduct = (id: string) => request<NoteProductDetail>(`/note/products/${encodeURIComponent(id)}`);
-export const getNoteTaste = () => request<NoteTasteInfo>("/note/taste");
-export const postNoteTaste = (answer: NoteTasteAnswer) =>
-  request<NoteTasteResult>("/note/taste", { method: "POST", body: answer });
-export const getNoteShops = () => request<NoteShops>("/note/shops");
-export const getNoteNearbyInfo = () => request<NoteNearbyInfo>("/note/shops/nearby");
-/** 내 위치는 URL 이 아니라 본문으로 보냅니다(주소창 · 접속 기록에 남지 않게) */
-export const postNoteNearby = (query: NoteNearbyQuery) =>
-  request<NoteNearbyResult>("/note/shops/nearby", { method: "POST", body: query });
-export const getNoteGuide = () => request<NoteGuideInfo>("/note/guide");
-export const postNoteGuide = (query: NoteGuideQuery) =>
-  request<NoteGuideReply>("/note/guide", { method: "POST", body: query });
-export const getNoteBrewery = () => request<NoteBrewery>("/note/brewery");
-export const getNoteBreweryTrip = () => request<NoteBreweryTripInfo>("/note/brewery-trip");
-export const postNoteBreweryTrip = (answer: NoteBreweryTripAnswer) =>
-  request<NoteBreweryTripPlan>("/note/brewery-trip", { method: "POST", body: answer });
+// ── 제주 술 이야기 노트 ── 모두 lang(화면에서 고른 언어)을 붙여 보냅니다. 서버가 자료 글을 그 언어로 돌려줍니다(docs/api.md)
+export const getNoteHome = (lang: Lang = "ko") => request<NoteHome>(withLang("/note", lang));
+export const getNoteProducts = (lang: Lang = "ko") => request<NoteProductSummary[]>(withLang("/note/products", lang));
+export const getNoteProduct = (id: string, lang: Lang = "ko") =>
+  request<NoteProductDetail>(withLang(`/note/products/${encodeURIComponent(id)}`, lang));
+export const getNoteTaste = (lang: Lang = "ko") => request<NoteTasteInfo>(withLang("/note/taste", lang));
+export const postNoteTaste = (answer: NoteTasteAnswer, lang: Lang = "ko") =>
+  request<NoteTasteResult>(withLang("/note/taste", lang), { method: "POST", body: answer });
+export const getNoteShops = (lang: Lang = "ko") => request<NoteShops>(withLang("/note/shops", lang));
+export const getNoteNearbyInfo = (lang: Lang = "ko") => request<NoteNearbyInfo>(withLang("/note/shops/nearby", lang));
+/** 내 위치는 URL 이 아니라 본문으로 보냅니다(주소창 · 접속 기록에 남지 않게). 주소에는 언어만 붙습니다 */
+export const postNoteNearby = (query: NoteNearbyQuery, lang: Lang = "ko") =>
+  request<NoteNearbyResult>(withLang("/note/shops/nearby", lang), { method: "POST", body: query });
+export const getNoteGuide = (lang: Lang = "ko") => request<NoteGuideInfo>(withLang("/note/guide", lang));
+export const postNoteGuide = (query: NoteGuideQuery, lang: Lang = "ko") =>
+  request<NoteGuideReply>(withLang("/note/guide", lang), { method: "POST", body: query });
+export const getNoteBrewery = (lang: Lang = "ko") => request<NoteBrewery>(withLang("/note/brewery", lang));
+export const getNoteBreweryTrip = (lang: Lang = "ko") => request<NoteBreweryTripInfo>(withLang("/note/brewery-trip", lang));
+export const postNoteBreweryTrip = (answer: NoteBreweryTripAnswer, lang: Lang = "ko") =>
+  request<NoteBreweryTripPlan>(withLang("/note/brewery-trip", lang), { method: "POST", body: answer });

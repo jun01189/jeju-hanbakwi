@@ -6,7 +6,7 @@
 import type { ReactNode } from "react";
 import { PlayCircle } from "lucide-react";
 import { Loadable } from "@/components/sool/Loadable";
-import { useT } from "@/hooks/useI18n";
+import { useLang, useT } from "@/hooks/useI18n";
 import { useNoteBrewery } from "@/hooks/useNote";
 import type { NoteBrewery } from "@/lib/types";
 
@@ -55,6 +55,8 @@ function VideoSlot({ video }: { video: NoteBrewery["video"] }) {
 export function BreweryView({ intro }: { intro: ReactNode }) {
   const state = useNoteBrewery();
   const t = useT();
+  // 과정 그림은 글자가 그림 안에 있어 언어마다 따로 둡니다(brewery-process-b.en.svg · .zh.svg)
+  const lang = useLang();
 
   // 불러오는 중 · 오류일 때도 제목은 보이게(자료가 오기 전에는 영상 칸이 없으니 제목 아래에 상태 안내)
   if (!state.data) {
@@ -110,7 +112,7 @@ export function BreweryView({ intro }: { intro: ReactNode }) {
               좁은 휴대폰에서는 글씨가 너무 작아지지 않게 그림 폭을 지키고 옆으로 밀어 보게 합니다. 대체 글은 서버의 단계 이름으로 */}
           <section className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
             <img
-              src="/images/brewery-process-b.svg"
+              src={`/images/brewery-process-b${lang === "ko" ? "" : `.${lang}`}.svg`}
               alt={t.brewery.processAlt(b.process.map((s) => s.step).join(" → "), b.process_note)}
               width={1600}
               height={640}

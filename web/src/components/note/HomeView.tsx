@@ -146,7 +146,7 @@ export function HomeView() {
           src={band.src}
           srcSet={band.srcSet}
           sizes="100vw"
-          alt={BAND_PHOTO.alt}
+          alt={t.home.bandAlt}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
         />

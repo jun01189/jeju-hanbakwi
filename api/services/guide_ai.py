@@ -195,8 +195,19 @@ def build_reply(ai: dict, origin: dict | None) -> dict:
     }
 
 
+# 고른 언어로 답하게 덧붙이는 규칙. 이름은 자료와 맞춰 보도록 원어 그대로 둡니다
+LANGUAGE_RULE = {
+    "en": "- 이번에는 reply 와 suggestions 를 영어로 쓴다. 술 · 양조장 · 가게 · 관광지 이름은 [노트 자료]의 한국어 이름 그대로 쓰고, 필요하면 괄호에 로마자를 붙인다. drink 칸은 자료의 한국어 이름 그대로.",
+    "zh": "- 이번에는 reply 와 suggestions 를 중국어 간체로 쓴다. 술 · 양조장 · 가게 · 관광지 이름은 [노트 자료]의 한국어 이름 그대로 쓰고, 필요하면 괄호에 설명을 붙인다. drink 칸은 자료의 한국어 이름 그대로.",
+}
+
+
+def system_prompt(lang: str = "ko") -> str:
+    return SYSTEM_PROMPT + ("\n" + LANGUAGE_RULE[lang] if lang in LANGUAGE_RULE else "")
+
+
 def answer(message: str, drink: str | None, lat: float | None, lng: float | None, label: str | None,
-           history: list[dict], ask=guide_ask_gemini) -> dict:
+           history: list[dict], ask=guide_ask_gemini, lang: str = "ko") -> dict:
     """AI 로 답하고, 키가 없거나 실패하면 규칙 방식으로 답합니다."""
     rule = lambda: {"mode": "rule", **guide.answer(message, drink, lat, lng, label)}  # noqa: E731
     if not settings.gemini_api_key:
@@ -204,7 +215,7 @@ def answer(message: str, drink: str | None, lat: float | None, lng: float | None
     known_drink = drink if drink in guide.drink_makers() else None
     origin = find_origin(message, history, lat, lng, label)
     try:
-        text, used = ask(SYSTEM_PROMPT, build_prompt(message, known_drink, origin, history))
+        text, used = ask(system_prompt(lang), build_prompt(message, known_drink, origin, history))
         log.info("술길 안내 AI 사용량: %s", used)  # 질문 글은 적지 않습니다
         return build_reply(extract_json(text), origin)
     except Exception as error:

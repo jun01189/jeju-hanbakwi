@@ -10,7 +10,7 @@ import { Loadable } from "@/components/sool/Loadable";
 import { chip } from "@/components/ui";
 import { useApi } from "@/hooks/useApi";
 import { useGeolocation } from "@/hooks/useGeolocation";
-import { useT } from "@/hooks/useI18n";
+import { useLang, useT } from "@/hooks/useI18n";
 import { useNoteBreweryTrip } from "@/hooks/useNote";
 import { postNoteBreweryTrip } from "@/lib/api";
 import type { NoteBreweryTripAnswer, NoteBreweryTripChoice, NoteBreweryTripInfo } from "@/lib/types";
@@ -20,7 +20,8 @@ type Choice = Partial<NoteBreweryTripChoice>;
 
 function TripResult({ answer }: { answer: NoteBreweryTripAnswer }) {
   const t = useT();
-  const state = useApi(`note:brewery-trip:${JSON.stringify(answer)}`, () => postNoteBreweryTrip(answer));
+  const lang = useLang();
+  const state = useApi(`note:brewery-trip:${lang}:${JSON.stringify(answer)}`, () => postNoteBreweryTrip(answer, lang));
   return (
     <Loadable {...state} empty={t.trip.emptyResult}>
       {(plan) => <BreweryTripResult plan={plan} />}

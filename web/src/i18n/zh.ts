@@ -74,9 +74,10 @@ export const zh: Dict = {
     photo: "照片",
     soolBasics: "传统酒基础 · 节庆(参考)",
     adultAgain: "重新确认年龄",
-    dataNote: "酒名、介绍等来自服务器的资料目前以韩语显示。",
+    dataNote: "酒、酒厂、店铺和景点的名称保留韩语原文。",
   },
   home: {
+    bandAlt: "从空中俯瞰的城山日出峰与济州东部海域",
     heroAlt: "玄武岩海岸上摆着酒瓶、一杯清酒和橘子,远处是汉拿山与济州海",
     ctaTaste: "寻找合我口味的济州酒",
     introTitle1: "一瓶酒里装着济州的四季,",
@@ -152,6 +153,8 @@ export const zh: Dict = {
   },
   // 按口味寻找 (TasteView, TasteRadar)
   taste: {
+    valueNames: { 상관없음: "不限", "과일·꽃": "果香 · 花香", "곡물·누룩": "谷物 · 酒曲", "허브·약초·커피": "草本 · 药草 · 咖啡", 깔끔: "清爽",
+      "도수 딱 맞음": "酒精度正合适", "도수 가까움": "酒精度接近", "도수 차이 있음": "酒精度有差距", "도수 미확인": "酒精度未确认" },
     abvUnknown: "酒精度待确认",
     noPhoto: "暂无照片",
     photoAlt: (name: string) => `${name} 产品照片`,
