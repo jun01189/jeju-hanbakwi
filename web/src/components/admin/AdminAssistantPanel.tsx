@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { chip } from "@/components/ui";
 import { useAdminAssistant, type ChatMessage } from "@/hooks/useAdminAssistant";
-import { STARTERS, editKey, showValue } from "@/lib/admin/assistant";
+import { CANNOT, STARTER_GROUPS, editKey, hasBlank, showValue } from "@/lib/admin/assistant";
 import { shortDate } from "@/lib/admin/format";
 import type { NoteEditProposal } from "@/lib/types";
 
@@ -15,6 +15,19 @@ export function AdminAssistantPanel({ token, onExpired }: { token: string; onExp
   const bot = useAdminAssistant(token, onExpired);
   const [text, setText] = useState("");
   const end = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+
+  // 예시를 누르면 입력칸에 채우고, [ ] 부분이 있으면 그곳을 골라 바로 고쳐 쓰게 합니다
+  const pick = (ask: string) => {
+    setText(ask);
+    requestAnimationFrame(() => {
+      const box = input.current;
+      if (!box) return;
+      box.focus();
+      const start = ask.indexOf("[");
+      if (start >= 0) box.setSelectionRange(start, ask.indexOf("]", start) + 1);
+    });
+  };
 
   // 새 답이 오면 대화 끝으로 내려 줍니다(답이 화면 밖에 가려지지 않게)
   useEffect(() => {
@@ -109,15 +122,21 @@ export function AdminAssistantPanel({ token, onExpired }: { token: string; onExp
 
         <div className="space-y-4 rounded-card border border-line bg-surface p-4">
           {bot.messages.length === 0 ? (
-            <div className="space-y-2">
-              <p className="text-sm text-muted">이렇게 물어보세요</p>
-              <div className="flex flex-wrap gap-2">
-                {STARTERS.map((s) => (
-                  <button key={s} type="button" onClick={() => setText(s)} className={chip(false)}>
-                    {s}
-                  </button>
-                ))}
-              </div>
+            <div className="space-y-3">
+              <p className="text-sm font-semibold">이렇게 물어보세요</p>
+              {STARTER_GROUPS.map((group) => (
+                <div key={group.title} className="space-y-1.5">
+                  <p className="text-xs text-muted">{group.title}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {group.asks.map((ask) => (
+                      <button key={ask} type="button" onClick={() => pick(ask)} className={`${chip(false)} max-w-full whitespace-normal text-left`}>
+                        {ask}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <p className="text-xs text-muted">[ ] 부분은 눌러서 바꿔 적어 주세요. {CANNOT}</p>
             </div>
           ) : (
             bot.messages.map((m, i) => <Bubble key={i} message={m} last={i === bot.messages.length - 1} />)
@@ -134,6 +153,7 @@ export function AdminAssistantPanel({ token, onExpired }: { token: string; onExp
           className="flex gap-2"
         >
           <input
+            ref={input}
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={500}
@@ -141,7 +161,7 @@ export function AdminAssistantPanel({ token, onExpired }: { token: string; onExp
             aria-label="AI 도우미에게 묻기"
             className="min-w-0 flex-1 rounded-pill border border-line bg-surface px-4 py-2.5 text-sm outline-none focus:border-primary"
           />
-          <button type="submit" disabled={bot.asking || !text.trim()} className={primary}>
+          <button type="submit" disabled={bot.asking || !text.trim() || hasBlank(text)} className={primary}>
             보내기
           </button>
         </form>
