@@ -124,9 +124,9 @@ export function HomeView() {
       </div>
       </div>
 
-      {/* ── 제주 술의 세 갈래(예전 꽃 달력 자리) — 아래 축제 카드와 같은 흰 카드 · 연한 테두리에 올리브 이름 · 금색 번호(흰 바탕 페이지와 이어지게) ── */}
+      {/* ── 제주 술의 세 갈래(예전 꽃 달력 자리) — 옅은 올리브 바탕 카드 · 연한 테두리에 올리브 이름 · 금색 번호(이름 색과 한 계열로 이어지게) ── */}
       <section
-        className={`${PANEL} border border-line bg-surface px-6 py-14 text-ink md:px-12 md:py-16`}
+        className={`${PANEL} border border-line bg-olive-mist px-6 py-14 text-ink md:px-12 md:py-16`}
       >
         <div className="space-y-10">
           <div className="space-y-3 text-center">

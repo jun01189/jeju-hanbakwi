@@ -988,3 +988,4 @@ odcloud 인증키는 `api/.env` 의 `ODCLOUD_API_KEY` 에만 둠(이름만 `.env
 | 할 일 | 확인 |
 |---|---|
 | 짙은 저장고 띠 → 축제 카드와 같은 흰 카드 · 연한 테두리, 이름은 올리브, 번호 · 윗줄은 금색, 설명은 muted(사용자가 고른 A안) | ✅ 웹 lint · tsc · test 51 · build, 로컬 1280 · 390 화면 확인 |
+| 세 갈래 칸 바탕을 아주 옅은 올리브 `#eef1e6`(새 토큰 `olive-mist`, globals.css · design.md)로(사용자가 고른 1안) | ✅ 웹 lint · tsc · test 51 · build(CSS 에 bg-olive-mist 확인), 운영 화면에서 확인 |
