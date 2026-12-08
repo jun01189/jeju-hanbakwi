@@ -16,7 +16,7 @@ DEFAULT_LANG = "ko"
 
 KEEP_KEYS = frozenset({
     # 값으로 쓰는 칸 — 번역하면 서버로 되돌아온 값을 알아듣지 못하거나 화면 비교가 틀어짐
-    "id", "value", "key", "code", "aroma", "aroma_types", "abv_fit", "series", "drink",
+    "id", "value", "key", "code", "status", "start_date", "end_date", "aroma", "aroma_types", "abv_fit", "series", "drink",
     # 고유명사 목록(술 · 회사 이름)은 원어 그대로. 'name' 칸은 분류 이름처럼 번역할 것도 있어 막지 않고,
     # 술 · 양조장 · 가게 · 명소 이름은 번역표에 원어를 그대로 적어 둡니다(테스트가 술 이름이 바뀌지 않는지 확인)
     "drinks", "examples", "items", "listed_name", "maker", "from_name", "category_id",

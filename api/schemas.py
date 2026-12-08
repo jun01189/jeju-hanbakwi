@@ -1203,15 +1203,17 @@ class NoteGuideReply(BaseModel):
 class NoteFestivalPhoto(BaseModel):
     src: str
     alt: str
-    credit: str  # 저작자 · 라이선스 — CC BY-SA 라 화면에 꼭 보여 줍니다
+    credit: str  # 저작자 · 라이선스 — CC BY-SA 등은 화면에 꼭 보여 줍니다
     source_url: str
 
 
 class NoteFestival(BaseModel):
     id: str
     name: str
-    season: str  # 해마다 열리는 때
-    period: str  # 가장 최근(또는 다가오는) 회차의 날짜
+    start_date: str  # YYYY-MM-DD (값으로 쓰는 칸이라 번역하지 않음)
+    end_date: str
+    status: str  # "now"(열리는 중) · "upcoming"(예정) — 서버가 오늘 날짜로 계산
+    period: str  # 화면에 보여 줄 날짜 · 시간 글
     place: str
     summary: str
     url: str  # 공식 안내 주소

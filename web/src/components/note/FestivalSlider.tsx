@@ -4,7 +4,8 @@
 // - 시간이 지나면 오른쪽(다음 축제)으로 넘어가고, 마우스를 올리거나 손가락을 대거나 키보드로 들어오면 멈춥니다.
 // - 움직임 줄이기 설정이면 저절로 넘기지 않습니다(앞 · 뒤 버튼과 점으로만).
 // - 글은 낱말 단위로 줄을 바꾸되(break-keep), 띄어쓰기 없는 중국어는 넘칠 때 아무 데서나 바꿉니다(wrap-anywhere).
-// - 사진 · 카드를 누르면 축제 공식 안내를 새 탭으로 엽니다. 사진 저작자 표기(CC)는 카드 밖 따로 된 링크로 둡니다(링크 안에 링크를 넣을 수 없어서).
+// - 사진 · 카드를 누르면 축제 공식 안내를 새 탭으로 엽니다. 사진 저작자 표기는 카드 링크 밖 따로 된 링크로 글 칸 아래에 둡니다(링크 안에 링크를 넣을 수 없어서).
+// - 끝난 축제는 서버가 빼고 보내므로, 화면은 받은 것만 그리고 진행 중 · 예정 표시만 붙입니다.
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { Loadable } from "@/components/sool/Loadable";
@@ -172,10 +173,10 @@ function FestivalCard({ festival }: { festival: NoteFestival }) {
         href={festival.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group grid h-full grid-rows-[auto_1fr] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-1"
+        className="group grid h-full grid-rows-[auto_1fr] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-rows-1"
         aria-label={`${festival.name} — ${t.home.festivals.open} ${t.home.festivals.newTab}`}
       >
-        <div className="relative aspect-[16/10] overflow-hidden bg-sand md:aspect-auto md:min-h-[400px]">
+        <div className="relative aspect-[16/10] overflow-hidden bg-sand md:aspect-auto md:min-h-[380px]">
           <img
             src={festival.photo.src}
             alt={festival.photo.alt}
@@ -183,12 +184,18 @@ function FestivalCard({ festival }: { festival: NoteFestival }) {
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
           />
         </div>
-        <div className="flex flex-col gap-4 p-6 md:p-10">
+        {/* 아래쪽 여백(pb)은 카드 밖에 따로 둔 사진 출처 줄 자리 */}
+        <div className="flex flex-col gap-4 p-6 pb-12 md:p-10 md:pb-14">
+          <p
+            className={`self-start rounded-pill px-3 py-1 text-xs font-semibold ${
+              festival.status === "now" ? "bg-primary text-white" : "bg-sand text-secondary"
+            }`}
+          >
+            {t.home.festivals.status[festival.status]}
+          </p>
           <h3 className="break-keep wrap-anywhere font-serif text-2xl font-bold group-hover:text-primary md:text-3xl">{festival.name}</h3>
           <p className="break-keep wrap-anywhere text-sm leading-relaxed text-muted">{festival.summary}</p>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-            <dt className="text-gold">{t.home.festivals.season}</dt>
-            <dd className="break-keep wrap-anywhere">{festival.season}</dd>
             <dt className="text-gold">{t.home.festivals.period}</dt>
             <dd className="break-keep wrap-anywhere">{festival.period}</dd>
             <dt className="text-gold">{t.home.festivals.place}</dt>
@@ -199,12 +206,12 @@ function FestivalCard({ festival }: { festival: NoteFestival }) {
           </span>
         </div>
       </a>
-      {/* 사진 칸 왼쪽 위 — CC BY-SA 저작자 · 라이선스 표기(원본 사진 쪽으로) */}
+      {/* 사진 저작자 · 라이선스(CC BY-SA 등은 표기가 조건) — 사진 위가 아니라 글 칸 맨 아래에 작게. 넓은 화면은 사진 칸(40%) 오른쪽 */}
       <a
         href={festival.photo.source_url}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute left-0 top-0 max-w-full truncate rounded-br-card bg-basalt/60 px-3 py-1 text-[0.625rem] tracking-wide text-white/90 hover:text-white md:max-w-[60%]"
+        className="absolute bottom-4 left-6 right-6 truncate text-[0.625rem] text-muted hover:text-primary md:left-[calc(40%+2.5rem)] md:right-10"
       >
         {t.home.photoCredit(festival.photo.credit)}
       </a>

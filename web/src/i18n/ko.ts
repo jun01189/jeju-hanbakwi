@@ -98,10 +98,10 @@ export const ko = {
     // 제주의 축제 슬라이드(예전 '양조장으로 가는 길' 풍경 띠 자리)
     festivals: {
       title: "제주의 축제",
-      lead: "계절마다 섬이 여는 잔치. 사진이나 카드를 누르면 축제 공식 안내가 새 탭으로 열립니다.",
+      lead: "지금 제주에서 열리고 있거나 곧 열리는 축제입니다. 사진이나 카드를 누르면 축제 공식 안내가 새 탭으로 열립니다.",
       label: "제주의 축제 슬라이드",
-      season: "열리는 때",
-      period: "최근 회차",
+      status: { now: "진행 중", upcoming: "예정" },
+      period: "기간",
       place: "곳",
       open: "공식 안내 보기",
       newTab: "(새 탭)",
@@ -109,7 +109,7 @@ export const ko = {
       next: "다음 축제",
       goTo: (n: number) => `${n}번째 축제 보기`,
       position: (n: number, total: number) => `${total}개 중 ${n}번째`,
-      empty: "소개할 축제가 아직 없어요.",
+      empty: "지금 열리거나 곧 열릴 축제가 아직 없어요. 새 일정이 나오면 더할게요.",
     },
     photoCredit: (credit: string) => `사진: ${credit}`,
     // 제주 술의 세 갈래

@@ -186,11 +186,14 @@ export type NoteHome = {
   sool_kinds: { id: string; name: string; label: string; story: string; examples: string[] }[];
 };
 
-/** 홈 화면 '제주의 축제' 슬라이드(GET /note/festivals). url 은 공식 안내, photo 는 위키미디어 공용 CC 사진 */
+/** 홈 화면 '제주의 축제' 슬라이드(GET /note/festivals). 지금 · 다가오는 축제만. url 은 공식 안내, photo 는 위키미디어 공용 사진 */
 export type NoteFestival = {
   id: string;
   name: string;
-  season: string;
+  start_date: string;
+  end_date: string;
+  /** 서버가 오늘 날짜로 계산: 열리는 중 · 예정. 끝난 축제는 오지 않습니다 */
+  status: "now" | "upcoming";
   period: string;
   place: string;
   summary: string;
