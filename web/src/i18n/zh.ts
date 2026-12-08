@@ -5,7 +5,7 @@ export const zh: Dict = {
   brand: {
     name: "济州酒故事笔记",
     tagline: "用济州故事读懂传统酒",
-    description: "通过济州的花、神话与大海，介绍济州传统酒、酒厂与节庆的笔记。",
+    description: "济州传统酒指南：找到适合你口味的济州酒，并一览酒厂与济州的节庆。",
   },
   lang: { label: "语言" },
   nav: {

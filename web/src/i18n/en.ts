@@ -5,7 +5,7 @@ export const en: Dict = {
   brand: {
     name: "Jeju Sool Story Note",
     tagline: "Traditional Korean liquor through Jeju stories",
-    description: "A note that introduces Jeju's traditional liquor, breweries and festivals through the island's flowers, myths and sea.",
+    description: "A guide to Jeju's traditional liquor: find a Jeju sool that suits your taste, and see its breweries and the island's festivals at a glance.",
   },
   lang: { label: "Language" },
   nav: {
