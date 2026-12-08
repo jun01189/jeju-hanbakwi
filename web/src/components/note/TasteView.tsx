@@ -17,7 +17,9 @@ import type {
   NoteTasteAnswer,
   NoteTasteInfo,
 } from "@/lib/types";
+import { axisPercent, drinkLabel, duplicateNames } from "@/lib/note/pure";
 import { SellerFinder } from "./SellerFinder";
+import { ShareCardButton } from "./ShareCard";
 import { SwipeRow } from "./SwipeRow";
 
 const START: NoteTasteAnswer = {
@@ -150,6 +152,43 @@ function DrinkCredit({ drink }: { drink: NoteDrink }) {
   );
 }
 
+/** 출처 · 유의 문단 — 길어서 접어 두고 [자세히 보기]로 펼칩니다 */
+function MoreInfo({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const t = useT();
+  return (
+    <details className={`group text-xs text-muted ${className}`}>
+      <summary className="cursor-pointer select-none list-none font-semibold text-secondary underline-offset-2 hover:underline [&::-webkit-details-marker]:hidden">
+        <span className="mr-1 inline-block transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+        {t.taste.moreInfo}
+      </summary>
+      <div className="mt-2 space-y-1 leading-relaxed">{children}</div>
+    </details>
+  );
+}
+
+/** 맛 구조 한 줄: 내 선택 · 이 술(분류) 두 막대를 나란히 — 숫자 "2 / 1" 보다 한눈에 비교됩니다 */
+function AxisBars({ label, mine, drink }: { label: string; mine: number; drink: number }) {
+  const t = useT();
+  return (
+    <div className="grid grid-cols-[6.5rem_1fr] items-center gap-3 py-2 xl:py-1.5">
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="space-y-1" aria-label={`${label}: ${t.taste.mine} ${mine}, ${t.taste.thisDrink} ${drink} (0~5)`}>
+        {[
+          { v: mine, tone: "bg-primary" },
+          { v: drink, tone: "bg-gold" },
+        ].map((bar, i) => (
+          <div key={i} className="flex items-center gap-2">
+            <span className="h-1.5 flex-1 overflow-hidden rounded-pill bg-line">
+              <span className={`block h-full rounded-pill ${bar.tone}`} style={{ width: `${axisPercent(bar.v)}%` }} />
+            </span>
+            <span className="w-3 text-right font-serif text-xs text-muted">{bar.v}</span>
+          </div>
+        ))}
+      </dd>
+    </div>
+  );
+}
+
 /** [확인]을 누른 순간의 맛 구조로 가장 잘 맞는 술 딱 한 개를 사진과 함께 보여 줍니다 */
 function TasteResult({
   answer,
@@ -163,6 +202,9 @@ function TasteResult({
   const state = useApi(`note:taste:${lang}:${JSON.stringify(answer)}`, () =>
     postNoteTaste(answer, lang),
   );
+
+  // 같은 이름의 술(오메기술 · 고소리술)은 양조장 이름을 붙여 구분합니다
+  const dup = duplicateNames(info.categories.flatMap((c) => c.drinks.map((d) => d.name)));
 
   return (
     <Loadable {...state}>
@@ -209,6 +251,24 @@ function TasteResult({
                     </span>
                   </p>
                   <p className="text-sm text-muted">{res.category.like}</p>
+                  <div className="pt-1">
+                    <ShareCardButton
+                      data={{
+                        eyebrow: t.taste.share.eyebrow,
+                        lead: t.taste.share.lead,
+                        name: drink.name,
+                        maker: drink.maker,
+                        category: res.category.name,
+                        abv: abvText(drink.abv, t.taste.abvUnknown),
+                        match: t.taste.share.match(res.category_match),
+                        axes: info.axes.map((axis) => ({ low: axis.low, high: axis.high, value: answer[axis.key as NoteAxisKey] })),
+                        brand: t.brand.name,
+                        site: typeof window === "undefined" ? "" : window.location.host,
+                        notice: t.taste.share.notice,
+                        photoUrl: drink.photo?.url ?? null,
+                      }}
+                    />
+                  </div>
                 </div>
 
                 {drink.facts && (
@@ -226,28 +286,23 @@ function TasteResult({
                   </dl>
                 )}
 
-                <dl className="divide-y divide-line border-y border-line text-sm">
-                  {info.axes.map((axis) => (
-                    <div
-                      key={axis.key}
-                      className="flex items-center justify-between gap-3 py-2 xl:py-1.5"
-                    >
-                      <dt className="text-muted">{axis.label}</dt>
-                      <dd className="font-serif">
-                        <span className="text-primary">
-                          {answer[axis.key as NoteAxisKey]}
-                        </span>
-                        <span className="text-muted">
-                          {" "}
-                          / {res.category.profile[axis.key as NoteAxisKey]}
-                        </span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="-mt-3 text-[0.6875rem] text-muted">
-                  {t.taste.axesNote}
-                </p>
+                <div>
+                  <p className="mb-1 flex items-center gap-3 text-[0.6875rem] text-muted">
+                    <span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-pill bg-primary" aria-hidden="true" />{t.taste.mine}</span>
+                    <span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-pill bg-gold" aria-hidden="true" />{t.taste.thisDrink}</span>
+                  </p>
+                  <dl className="divide-y divide-line border-y border-line">
+                    {info.axes.map((axis) => (
+                      <AxisBars
+                        key={axis.key}
+                        label={axis.label}
+                        mine={answer[axis.key as NoteAxisKey]}
+                        drink={res.category.profile[axis.key as NoteAxisKey]}
+                      />
+                    ))}
+                  </dl>
+                  <p className="mt-1 text-[0.6875rem] text-muted">{t.taste.axesNote}</p>
+                </div>
 
                 {/* 다른 추천 다섯 가지 — 서버가 여러 분류에서 고르게 골라 줍니다(한 분류 두 가지까지) */}
                 {res.drinks.length > 1 && (
@@ -260,7 +315,7 @@ function TasteResult({
                           title={d.category_name}
                           className="rounded-pill border border-line px-2.5 py-1 text-xs"
                         >
-                          {d.name}
+                          {drinkLabel(d, dup)}
                           <span className="text-muted"> · {abvText(d.abv, t.taste.abvUnknown)}</span>
                         </li>
                       ))}
@@ -270,9 +325,9 @@ function TasteResult({
 
                 <div className="mt-auto space-y-1">
                   <DrinkCredit drink={drink} />
-                  <p className="text-[0.625rem] text-muted">
-                    {res.drink_photo_note}
-                  </p>
+                  <MoreInfo className="text-[0.6875rem]">
+                    <p>{res.drink_photo_note}</p>
+                  </MoreInfo>
                 </div>
               </div>
             </article>
@@ -290,6 +345,8 @@ function TasteResult({
 export function TasteView() {
   const t = useT();
   const info = useNoteTaste();
+  // 분류 목록에서도 같은 이름의 술은 양조장 이름을 붙여 구분
+  const dup = duplicateNames(info.data?.categories.flatMap((c) => c.drinks.map((d) => d.name)) ?? []);
   const [answer, setAnswer] = useState<NoteTasteAnswer>(START);
   const [checked, setChecked] = useState<NoteTasteAnswer | null>(null); // [확인]을 누른 순간의 값
   const resultRef = useRef<HTMLDivElement>(null);
@@ -477,7 +534,7 @@ export function TasteView() {
                             key={drink.id}
                             className="flex justify-between gap-2 py-1.5"
                           >
-                            <span className="truncate">{drink.name}</span>
+                            <span className="truncate" title={drinkLabel(drink, dup)}>{drinkLabel(drink, dup)}</span>
                             <span
                               className={`shrink-0 text-xs ${drink.abv === null ? "text-primary-dark" : "text-muted"}`}
                             >
@@ -509,9 +566,10 @@ export function TasteView() {
                   </article>
                 ))}
               </SwipeRow>
-              <p className="text-xs text-muted">
-                {data.drink_photo_note} {data.note}
-              </p>
+              <MoreInfo>
+                <p>{data.drink_photo_note}</p>
+                <p>{data.note}</p>
+              </MoreInfo>
             </section>
 
           </>

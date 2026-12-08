@@ -107,7 +107,7 @@ def test_rule_drinks_of_best_category_come_first_sorted_by_abv(client):
 
 
 def test_six_drinks_come_from_three_or_more_categories_without_same_name(client):
-    """비슷한 술만 나오지 않게: 한 분류에서 두 가지까지, 같은 이름은 한 번만 → 늘 세 분류 이상."""
+    """같은 분류가 먼저(가장 맞는 분류 세 가지까지), 다른 분류는 두 가지까지, 같은 이름은 한 번만 → 늘 세 분류 이상."""
     import itertools
 
     for sweet, sour, body_, intensity, abv in itertools.product((0, 3, 5), (0, 3, 5), (0, 3, 5), (0, 3, 5), (1, 3, 5)):
@@ -115,7 +115,11 @@ def test_six_drinks_come_from_three_or_more_categories_without_same_name(client)
         cats = [d["category_id"] for d in result["drinks"]]
         names = [d["name"] for d in result["drinks"]]
         assert len(result["drinks"]) == 6 and len(set(names)) == 6
-        assert max(cats.count(c) for c in cats) <= note.PER_CATEGORY and len(set(cats)) >= 3
+        best = result["category"]["id"]
+        assert cats.count(best) <= note.BEST_PER_CATEGORY and len(set(cats)) >= 3
+        assert all(cats.count(c) <= note.PER_CATEGORY for c in cats if c != best)
+        # 같은 분류의 술은 다른 분류보다 앞에 모여 있음
+        assert cats[: cats.count(best)] == [best] * cats.count(best)
         assert cats[0] == result["category"]["id"]  # 맛이 가장 맞는 분류가 언제나 첫째
 
 
@@ -139,13 +143,13 @@ def test_rule_abv_reorders_within_category(client):
 
 
 def test_unknown_abv_goes_last_in_its_category(monkeypatch, client):
-    """도수를 모르는 술이 생기면 그 분류의 맨 뒤 — 두 자리만 고르니 다른 두 술에 밀려 빠집니다."""
+    """도수를 모르는 술이 생기면 그 분류의 맨 뒤 — 세 자리 가운데 마지막에 섭니다."""
     data = note.finder_data()
     cats = [{**c, "drinks": [{**d, "abv": None} if d["name"] == "연하" else d for d in c["drinks"]]} for c in data["categories"]]
     monkeypatch.setattr(note, "finder_data", lambda: {**data, "categories": cats})
     body = _top(client, **{**BASE, "body": 5, "sweet": 3, "abv": 3})
     names = [d["name"] for d in body["drinks"] if d["category_id"] == "smooth-full"]
-    assert names == ["덕두도가 탁주", "덕두도가 약주"] and "연하" not in names
+    assert names == ["덕두도가 탁주", "덕두도가 약주", "연하"]
 
 
 def test_other_category_is_never_recommended(client):

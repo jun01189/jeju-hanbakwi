@@ -53,7 +53,8 @@ AROMA_MISMATCH = 0.15  # 향의 결이 다르면 맛 구조 일치율에서 빼�
 ABV_TIE_BREAK = 0.03  # 도수 범위와의 거리 — 맛 구조가 거의 같은 분류끼리만 순서를 바꿀 만큼 작게
 ABV_SPAN = 35  # 이만큼(%) 차이 나면 도수가 '가장 먼' 것으로 봄
 ABV_WEIGHT = 0.15  # 술마다 도수 거리를 빼는 몫 — 맛 구조 한두 단계 차이만큼. 분류 고르기는 여전히 맛이 먼저
-PER_CATEGORY = 2  # 여섯 가지 가운데 한 분류에서 고르는 최대 수 → 늘 3개 이상의 분류에서 나옴
+PER_CATEGORY = 2  # 여섯 가지 가운데 다른 분류에서 고르는 최대 수
+BEST_PER_CATEGORY = 3  # 가장 맞는 분류에서는 3가지까지 — "이런 술도 맞아요"에 같은 분류의 술이 먼저 나오게(3 + 2 + 1 → 늘 3개 이상의 분류)
 
 
 def finder_data() -> dict:
@@ -120,14 +121,15 @@ def turn_key(answer: dict, drink_no: int) -> int:
 
 
 def pick_varied(candidates: list[dict], limit: int) -> list[dict]:
-    """점수 높은 순으로 고르되, 한 분류에서 PER_CATEGORY 가지까지 · 같은 이름은 한 번만.
+    """점수 높은 순으로 고르되, 가장 맞는 분류는 BEST_PER_CATEGORY · 나머지 분류는 PER_CATEGORY 가지까지 · 같은 이름은 한 번만.
     (예전에는 가장 맞는 분류의 술을 모두 앞에 놓아, 여섯 가지가 한두 분류 · 비슷한 술로만 채워졌습니다)
     그래도 모자라면 남은 술로 채웁니다."""
     picked, per_category, names = [], {}, set()
     for drink in candidates:
         if len(picked) == limit:
             break
-        if per_category.get(drink["category_id"], 0) >= PER_CATEGORY or drink["name"] in names:
+        cap = BEST_PER_CATEGORY if drink["category_rank"] == 1 else PER_CATEGORY
+        if per_category.get(drink["category_id"], 0) >= cap or drink["name"] in names:
             continue
         picked.append(drink)
         per_category[drink["category_id"]] = per_category.get(drink["category_id"], 0) + 1
@@ -137,7 +139,7 @@ def pick_varied(candidates: list[dict], limit: int) -> list[dict]:
 
 
 def recommend_drinks(answer: dict, limit: int = 6) -> dict:
-    """술마다 '맛 구조 + 도수' 점수를 매기고, 가장 맞는 분류의 술 두 가지를 먼저, 나머지는 여러 분류에서 고르게 채웁니다."""
+    """술마다 '맛 구조 + 도수' 점수를 매기고, 가장 맞는 분류의 술 세 가지까지 먼저, 나머지는 여러 분류에서 고르게 채웁니다."""
     target = abv_target(answer["abv"])
     ranked = rank_categories(answer)
     candidates = []

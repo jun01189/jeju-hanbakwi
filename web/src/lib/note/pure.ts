@@ -163,3 +163,29 @@ export const WIDE_PAGES = ["/products", "/trip", "/brewery"];
 export function pageWidthClass(pathname: string): "max-w-page" | "max-w-6xl" {
   return WIDE_PAGES.some((p) => pathname === p || pathname.startsWith(`${p}/`)) ? "max-w-page" : "max-w-6xl";
 }
+
+// ── ① 취향 찾기: 같은 이름의 술 구분 ──
+/** 이름이 두 번 이상 나오는 술 이름들. 오메기술(13% · 15%)처럼 같은 이름은 양조장 이름을 붙여 구분합니다 */
+export function duplicateNames(names: string[]): Set<string> {
+  const seen = new Set<string>();
+  const dup = new Set<string>();
+  for (const name of names) (seen.has(name) ? dup : seen).add(name);
+  return dup;
+}
+
+/** 같은 이름이 있는 술이면 "이름 · 양조장", 아니면 이름만 */
+export function drinkLabel(drink: { name: string; maker: string | null }, dup: Set<string>): string {
+  return dup.has(drink.name) && drink.maker ? `${drink.name} · ${drink.maker}` : drink.name;
+}
+
+// ── ① 취향 결과 공유 카드 ──
+/** 막대 길이(%) — 0~5 값을 0~100% 로. 범위 밖 값은 끝으로 붙입니다 */
+export function axisPercent(value: number, max = 5): number {
+  return Math.round((Math.min(Math.max(value, 0), max) / max) * 100);
+}
+
+/** 내려받을 카드 파일 이름. 파일 이름에 못 쓰는 글자는 빼고 공백은 '-' 로 */
+export function shareCardFileName(drinkName: string): string {
+  const safe = drinkName.replace(/[\/:*?"<>|]/g, "").trim().replace(/\s+/g, "-");
+  return `jeju-sool-${safe || "card"}.png`;
+}
