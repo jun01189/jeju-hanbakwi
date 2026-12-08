@@ -4,11 +4,13 @@
 // (스크롤 막대를 숨겨 두어 마우스로는 넘길 방법이 없었음)
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useT } from "@/hooks/useI18n";
 
 const side = "absolute top-1/2 z-10 hidden -translate-y-1/2 rounded-pill border border-line bg-surface p-2 text-ink shadow-md hover:border-primary hover:text-primary sm:block";
 
 export function SwipeRow({ children, label }: { children: ReactNode; label: string }) {
   const row = useRef<HTMLDivElement>(null);
+  const t = useT();
   const [edge, setEdge] = useState({ start: true, end: false });
 
   // 지금 맨 앞 · 맨 끝인지 — 끝에서는 그쪽 단추를 숨깁니다
@@ -36,7 +38,7 @@ export function SwipeRow({ children, label }: { children: ReactNode; label: stri
   return (
     <div className="relative">
       {!edge.start && (
-        <button type="button" onClick={() => move(-1)} aria-label={`${label} 앞으로`} className={`${side} -left-3`}>
+        <button type="button" onClick={() => move(-1)} aria-label={t.common.prev(label)} className={`${side} -left-3`}>
           <ChevronLeft size={18} aria-hidden="true" />
         </button>
       )}
@@ -44,7 +46,7 @@ export function SwipeRow({ children, label }: { children: ReactNode; label: stri
         {children}
       </div>
       {!edge.end && (
-        <button type="button" onClick={() => move(1)} aria-label={`${label} 다음으로`} className={`${side} -right-3`}>
+        <button type="button" onClick={() => move(1)} aria-label={t.common.next(label)} className={`${side} -right-3`}>
           <ChevronRight size={18} aria-hidden="true" />
         </button>
       )}

@@ -4,6 +4,7 @@
 // 고른 곳까지 점선을 긋습니다(판매처 찾기 · 양조장 여행 함께 씀). 양조장 여행은 가볼 만한 명소(★)도 함께 찍습니다.
 // 지도 SDK 준비는 useKakaoMaps 가, 계산(거리 · 순서)은 서버가 합니다. 이 파일은 그리기만 합니다.
 import { useEffect, useRef } from "react";
+import { useT } from "@/hooks/useI18n";
 import type { KakaoMapInstance, KakaoMaps, KakaoOverlay } from "@/lib/kakaoMap";
 
 type Point = { lat: number; lng: number };
@@ -37,6 +38,7 @@ function pin(text: string, className: string, onClick?: () => void): HTMLElement
 const NO_SPOTS: Place[] = [];
 
 export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spots = NO_SPOTS, className = "h-72 w-full lg:h-[26rem]" }: Props) {
+  const t = useT();
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<KakaoMapInstance | null>(null);
 
@@ -77,7 +79,7 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spo
         new maps.CustomOverlay({
           map,
           position: new maps.LatLng(origin.lat, origin.lng),
-          content: pin(origin.label ?? "나", "rounded-pill border-2 border-white bg-olive px-2.5 py-1 text-xs font-bold text-white shadow-md"),
+          content: pin(origin.label ?? t.seller.me, "rounded-pill border-2 border-white bg-olive px-2.5 py-1 text-xs font-bold text-white shadow-md"),
           zIndex: 3,
         }),
       );
@@ -108,7 +110,7 @@ export function KakaoNearbyMap({ maps, origin, places, selectedId, onSelect, spo
       ),
     );
     return () => drawn.forEach((o) => o.setMap(null));
-  }, [maps, origin, places, selectedId, onSelect, spots]);
+  }, [maps, origin, places, selectedId, onSelect, spots, t]);
 
-  return <div ref={boxRef} className={className} role="application" aria-label="가까운 양조장 지도" />;
+  return <div ref={boxRef} className={className} role="application" aria-label={t.seller.mapAria} />;
 }

@@ -8,19 +8,12 @@ export const BRAND = {
   author: "임명준",
 };
 
-/** 사이트 메뉴. '내 위치로 찾기'는 없애고, 술 사기(판매처)는 '취향으로 찾기' 결과 아래로 옮김 */
-export const NOTE_MENU = [
-  { href: "/taste", label: "취향으로 찾기", short: "① 취향", adultOnly: true },
-  { href: "/products", label: "제주 술 도감", short: "② 도감", adultOnly: true },
-  { href: "/brewery", label: "양조장 이야기", short: "③ 양조장", adultOnly: false },
-  { href: "/trip", label: "양조장 여행", short: "④ 여행", adultOnly: true },
-] as const;
+// 화면 문구(메뉴 이름, 챗봇 문구 등)는 언어마다 달라서 i18n/ko.ts · en.ts · zh.ts 에 있습니다. 여기에는 언어와 상관없는 값만 둡니다.
 
-/** 술길 안내 챗봇(모든 화면 오른쪽 아래 버튼) 문구 */
-export const GUIDE = {
-  name: "술길 안내",
-  subtitle: "양조장 · 구매처 · 체험을 노트 자료로 답해요",
-  placeholder: "예: 맑은바당 서귀포 근처에서 살 수 있어?",
-  locate: "내 위치 쓰기",
-  located: "내 위치 쓰는 중",
-} as const;
+/** 사이트 메뉴. 이름은 사전의 nav[key] 에서 가져옵니다. 술 사기(판매처)는 '취향으로 찾기' 결과 아래에 있음 */
+export const NOTE_MENU = [
+  { href: "/taste", key: "taste", adultOnly: true },
+  { href: "/products", key: "products", adultOnly: true },
+  { href: "/brewery", key: "brewery", adultOnly: false },
+  { href: "/trip", key: "trip", adultOnly: true },
+] as const;

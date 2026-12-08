@@ -5,6 +5,7 @@
 // 시 구절과 꽃 이야기는 서버(GET /note)에서 받고, 받기 전에도 첫 화면이 비지 않도록 제목·사진은 바로 그립니다.
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useLang, useT } from "@/hooks/useI18n";
 import { useNoteHome } from "@/hooks/useNote";
 import { BRAND, NOTE_MENU } from "@/lib/brand";
 import { BAND_PHOTO, photoSrcSet } from "@/lib/note/photos";
@@ -15,10 +16,11 @@ const PANEL = "relative overflow-hidden rounded-card";
 // 첫 화면만 창 너비 전체로 펼칩니다(메뉴 줄 뒤까지). 100vw 는 스크롤바 폭까지 포함해 밀리므로 body(@container) 기준 cqw 를 씁니다.
 const FULL_BLEED = "relative ml-[calc(50%-50cqw)] w-[100cqw]";
 
+// 번호와 이어지는 메뉴만 여기에 두고, 제목 · 설명은 사전(t.home.flows)에서 같은 순서로 가져옵니다
 const FLOWS = [
-  { no: "01", title: "알다", body: "어렵게 느껴지던 전통주를 맛과 제주 이야기, 양조장의 역사로 알아 갑니다.", menus: [1, 2] },
-  { no: "02", title: "찾다", body: "내 취향에 맞는 술을 찾고, 내 위치 근처에서 그 술을 살 수 있는 곳까지 찾아봅니다.", menus: [0] },
-  { no: "03", title: "경험하다", body: "내 위치에서 가기 좋은 양조장에서 견학 · 클래스를 경험합니다.", menus: [3] },
+  { no: "01", menus: [1, 2] },
+  { no: "02", menus: [0] },
+  { no: "03", menus: [3] },
 ];
 
 // 예전 꽃 달력의 세 점 색을 그대로 — 뽀얀 탁주 · 맑은 금빛 약주 · 붉은 동백빛 증류주
@@ -28,14 +30,8 @@ const KIND_DOT: Record<string, string> = {
   soju: "bg-[#c2414b]",
 };
 
-const MENU_NOTES = [
-  "맛 구조와 도수로 고르는 나의 제주 술 · 내 위치 근처 판매처",
-  "꽃술 3종과 푸드페어링 4종의 테이스팅 노트",
-  "탐라와 아락, 고려에서 이어진 증류주의 길",
-  "내 위치에서 가기 좋은 양조장 찾기",
-];
-
 function PhotoCredit({ photo, className = "" }: { photo: typeof BAND_PHOTO; className?: string }) {
+  const t = useT();
   return (
     <a
       href={photo.source}
@@ -43,13 +39,16 @@ function PhotoCredit({ photo, className = "" }: { photo: typeof BAND_PHOTO; clas
       rel="noopener noreferrer"
       className={`text-[0.625rem] tracking-wide text-white/60 hover:text-white ${className}`}
     >
-      사진: {photo.credit}
+      {t.home.photoCredit(photo.credit)}
     </a>
   );
 }
 
 export function HomeView() {
   const { data } = useNoteHome();
+  const t = useT();
+  // 서버의 첫 화면 제목은 한국어라서, 다른 언어일 때는 사전의 서비스 이름을 씁니다
+  const lang = useLang();
   const band = photoSrcSet(BAND_PHOTO);
 
   return (
@@ -62,7 +61,7 @@ export function HomeView() {
       <section className={`${FULL_BLEED} -mt-8 flex h-[min(86svh,760px)] min-h-[560px] items-center overflow-hidden bg-[#efe6db] md:aspect-[1672/941] md:h-auto md:max-h-[72svh] md:min-h-[480px] 3xl:ml-0 3xl:mt-0 3xl:aspect-auto 3xl:h-auto 3xl:max-h-none 3xl:w-full 3xl:rounded-card`}>
         <img
           src="/hero/jeju-brewery.webp"
-          alt="한라산과 제주 바다가 보이는 현무암 해안 위에 놓인 술병과 맑은 술 한 잔, 귤"
+          alt={t.home.heroAlt}
           fetchPriority="high"
           className="hero-zoom absolute inset-0 h-full w-full object-cover object-[78%_50%] md:object-center"
         />
@@ -71,9 +70,9 @@ export function HomeView() {
         <div className="relative mx-auto w-full max-w-6xl px-6 pt-24 md:px-8 lg:pt-16">
           <div className="rise-in max-w-xl space-y-6 border-l border-olive/50 pl-6 text-olive [text-shadow:0_0_6px_rgba(255,255,255,0.85)] md:pl-8 md:[text-shadow:none]">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">
-              Jeju<span className="hidden sm:inline"> · {BRAND.tagline}</span>
+              Jeju<span className="hidden sm:inline"> · {t.brand.tagline}</span>
             </p>
-            <h1 className="break-keep text-3xl font-bold leading-[1.15] sm:text-4xl md:text-5xl xl:text-6xl">{data?.hero.title ?? BRAND.name}</h1>
+            <h1 className="break-keep text-3xl font-bold leading-[1.15] sm:text-4xl md:text-5xl xl:text-6xl">{(lang === "ko" ? data?.hero.title : null) ?? t.brand.name}</h1>
             <div className="space-y-1 break-keep font-serif text-base leading-relaxed font-semibold text-olive-dark [text-shadow:0_0_4px_rgba(255,255,255,0.8),0_0_1px_rgba(255,255,255,1)] sm:text-lg">
               {(data?.hero.poem ?? []).map((line) => (
                 <p key={line}>{line}</p>
@@ -84,13 +83,13 @@ export function HomeView() {
                 href="/taste"
                 className="inline-flex items-center gap-2 rounded-pill bg-olive px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-olive-dark"
               >
-                내 취향의 제주 술 찾기 <ArrowRight size={16} aria-hidden="true" />
+                {t.home.ctaTaste} <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link
                 href="/trip"
                 className="inline-flex items-center gap-2 rounded-pill border border-olive/60 bg-white/85 px-6 py-3 text-sm font-semibold text-olive transition-colors hover:bg-white"
               >
-                양조장 여행
+                {t.nav.trip}
               </Link>
             </div>
           </div>
@@ -102,27 +101,27 @@ export function HomeView() {
       <section className="mx-auto max-w-3xl space-y-6 text-center 3xl:mx-0 3xl:space-y-4 3xl:text-left">
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Our Note</p>
         <h2 className="break-keep text-2xl font-bold leading-snug sm:text-3xl md:text-4xl 3xl:text-[1.75rem]">
-          술 한 병에 담긴 제주의 계절,
+          {t.home.introTitle1}
           <br />
-          그 이야기를 한 편의 시로 읽습니다.
+          {t.home.introTitle2}
         </h2>
         <p className="text-muted 3xl:text-sm 3xl:leading-relaxed">
-          많이 마시는 법이 아니라, 이해하고 고르고 경험하는 법을 이야기합니다. 제주의 꽃과 신화, 바다와 사람의 이야기로 전통주를 만나 보세요.
+          {t.home.introBody}
         </p>
-        <p className="text-xs text-muted">만든 사람 · {BRAND.author}</p>
+        <p className="text-xs text-muted">{t.home.madeBy} · {BRAND.author}</p>
       </section>
 
       {/* ── 알기 · 찾기 · 경험하기 ── */}
-      <section aria-label="알기 · 찾기 · 경험하기" className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3 3xl:grid-cols-1">
-        {FLOWS.map(({ no, title, body, menus }) => (
-          <article key={title} className="flex flex-col gap-4 bg-surface p-8 md:p-10 3xl:gap-1.5 3xl:px-6 3xl:py-4">
+      <section aria-label={t.home.flowsTitle} className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3 3xl:grid-cols-1">
+        {FLOWS.map(({ no, menus }, flowIdx) => (
+          <article key={no} className="flex flex-col gap-4 bg-surface p-8 md:p-10 3xl:gap-1.5 3xl:px-6 3xl:py-4">
             {/* 넓은 화면 오른쪽 칸에서는 번호와 제목을 한 줄로 줄여 사진 높이 안에 들어가게 */}
             <p className="font-serif text-4xl text-gold 3xl:hidden">{no}</p>
             <h2 className="text-2xl font-bold 3xl:text-lg">
               <span className="mr-2 hidden font-serif text-gold 3xl:inline">{no}</span>
-              {title}
+              {t.home.flows[flowIdx].title}
             </h2>
-            <p className="text-sm leading-relaxed text-muted">{body}</p>
+            <p className="text-sm leading-relaxed text-muted">{t.home.flows[flowIdx].body}</p>
             <div className="mt-auto flex flex-col gap-2 pt-4 3xl:flex-row 3xl:gap-6 3xl:pt-1">
               {menus.map((index) => (
                 <Link
@@ -130,7 +129,7 @@ export function HomeView() {
                   href={NOTE_MENU[index].href}
                   className="group inline-flex items-center justify-between border-t border-line pt-3 text-sm font-semibold hover:text-primary"
                 >
-                  {NOTE_MENU[index].label}
+                  {t.nav[NOTE_MENU[index].key]}
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </Link>
               ))}
@@ -156,18 +155,18 @@ export function HomeView() {
           <div className="max-w-xl space-y-5 text-white">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Brewery Journey</p>
             <h2 className="break-keep text-2xl font-bold leading-snug md:text-4xl">
-              섬을 빚은 거인의 치맛자락을 따라,
+              {t.home.bandTitle1}
               <br />
-              양조장으로 가는 길
+              {t.home.bandTitle2}
             </h2>
             <p className="text-white/80">
-              성산의 해돋이, 구좌의 오름과 바다를 지나 술이 익어 가는 곳까지. 시음이 있는 날은 버스와 택시로 여유 있게 다녀오세요.
+              {t.home.bandBody}
             </p>
             <Link
               href="/trip"
               className="inline-flex items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-white hover:text-gold"
             >
-              나에게 맞는 양조장 찾기 <ArrowRight size={16} aria-hidden="true" />
+              {t.home.bandCta} <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -181,8 +180,8 @@ export function HomeView() {
         <div className="space-y-10">
           <div className="space-y-3 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Three Ways of Jeju Sool</p>
-            <h2 className="text-3xl font-bold md:text-4xl">제주 술의 세 갈래</h2>
-            <p className="text-white/70">거르지 않고, 맑게 거르고, 끓여 내리고 — 만드는 방법으로 나뉘는 제주 술</p>
+            <h2 className="text-3xl font-bold md:text-4xl">{t.home.kindsTitle}</h2>
+            <p className="text-white/70">{t.home.kindsLead}</p>
           </div>
           <ol className="grid gap-8 md:grid-cols-3">
             {(data?.sool_kinds ?? []).map((kind, i) => (
@@ -193,7 +192,7 @@ export function HomeView() {
                 </p>
                 <h3 className="font-serif text-3xl font-bold text-gold">{kind.name}</h3>
                 <p className="text-sm leading-relaxed text-white/75">{kind.story}</p>
-                <p className="text-xs text-white/55">예: {kind.examples.join(" · ")}</p>
+                <p className="text-xs text-white/55">{t.home.examples} {kind.examples.join(" · ")}</p>
               </li>
             ))}
           </ol>
@@ -203,7 +202,7 @@ export function HomeView() {
       {/* ── 메뉴 목차 ── */}
       <section className="space-y-6">
         <div className="flex items-end justify-between border-b border-ink pb-4">
-          <h2 className="text-2xl font-bold md:text-3xl">노트의 차례</h2>
+          <h2 className="text-2xl font-bold md:text-3xl">{t.home.tocTitle}</h2>
           <p className="text-xs uppercase tracking-[0.3em] text-gold">Contents</p>
         </div>
         <ol>
@@ -211,8 +210,8 @@ export function HomeView() {
             <li key={item.href} className="border-b border-line">
               <Link href={item.href} className="group grid grid-cols-[3rem_1fr_auto] items-center gap-4 py-5 md:grid-cols-[4rem_14rem_1fr_auto]">
                 <span className="font-serif text-xl text-gold">{String(i + 1).padStart(2, "0")}</span>
-                <span className="font-serif text-lg font-bold group-hover:text-primary">{item.label}</span>
-                <span className="hidden text-sm text-muted md:block">{MENU_NOTES[i]}</span>
+                <span className="font-serif text-lg font-bold group-hover:text-primary">{t.nav[item.key]}</span>
+                <span className="hidden text-sm text-muted md:block">{t.home.menuNotes[i]}</span>
                 <ArrowRight size={18} className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true" />
               </Link>
             </li>

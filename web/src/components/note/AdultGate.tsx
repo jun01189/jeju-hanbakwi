@@ -3,11 +3,13 @@
 // 기획안 6-2 — 첫 방문 때 "만 19세 이상입니까?"를 묻습니다.
 // '아니오'면 술 정보(취향 찾기 · 맛 프로필 · 판매처)는 잠그고 제주 이야기 콘텐츠만 볼 수 있게 합니다.
 import { usePathname } from "next/navigation";
+import { useT } from "@/hooks/useI18n";
 import { useAdult } from "@/hooks/useNote";
 import { setAdult } from "@/lib/note/storage";
 
 export function AdultGate() {
   const answer = useAdult();
+  const t = useT();
   // 관리자 화면은 술 정보를 보여 주는 곳이 아니고, 구글 로그인으로 따로 막으므로 묻지 않습니다(요청)
   const isAdminPage = usePathname()?.startsWith("/admin") ?? false;
   if (isAdminPage) return null;
@@ -25,11 +27,11 @@ export function AdultGate() {
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/50">Adults only</p>
             <h2 id="adult-title" className="text-2xl font-extrabold">
-              만 19세 이상입니까?
+              {t.adultGate.question}
             </h2>
           </div>
           <p className="break-keep text-sm leading-relaxed text-white/70">
-            이 사이트에는 전통주 정보가 있습니다. 19세 미만이면 제주 신화 · 꽃 · 오름 이야기만 볼 수 있어요.
+            {t.adultGate.body}
           </p>
           <div className="grid grid-cols-2 gap-2 pt-1">
             <button
@@ -37,14 +39,14 @@ export function AdultGate() {
               onClick={() => setAdult("no")}
               className="rounded-pill border border-white/25 px-4 py-2.5 text-sm font-semibold text-white/85 hover:border-white/60 hover:text-white"
             >
-              아니오
+              {t.adultGate.no}
             </button>
             <button
               type="button"
               onClick={() => setAdult("yes")}
               className="rounded-pill bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark"
             >
-              예, 만 19세 이상
+              {t.adultGate.yes}
             </button>
           </div>
         </div>

@@ -5,32 +5,26 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ServerStatusBadge } from "@/components/ServerStatusBadge";
+import { useLang, useT } from "@/hooks/useI18n";
 import { useNoteHome } from "@/hooks/useNote";
-import { BRAND } from "@/lib/brand";
 import { pageWidthClass } from "@/lib/note/pure";
 import { setAdult } from "@/lib/note/storage";
 import { BAND_PHOTO } from "@/lib/note/photos";
-import type { NoteNotice } from "@/lib/types";
-
-const FALLBACK: NoteNotice = {
-  learning: "학습용 결과물(공식 안내 아님)",
-  health: "지나친 음주는 건강을 해칩니다. 음주 후에는 운전하지 마세요.",
-  source: "제품 정보 출처: 탐라아라길 농업회사법인(주) 제공 (확인일 표기)",
-  brand_use: "탐라아라길 로고·제품 사진은 과제용으로만 사용",
-  adult: "술 정보는 만 19세 이상 성인을 위한 안내입니다.",
-};
 
 export function SiteFooter() {
   const { data } = useNoteHome();
   const pathname = usePathname();
-  const notice = data?.notice ?? FALLBACK;
+  const t = useT();
+  // 서버 문구는 한국어라서, 다른 언어일 때는 사전의 같은 문구(건강 경고 · 성인 안내 포함)를 씁니다
+  const notice = (useLang() === "ko" ? data?.notice : null) ?? t.footer.notice;
 
   return (
     <footer className="bg-cellar bg-[radial-gradient(900px_400px_at_0%_0%,rgb(161_156_113/0.22),transparent_60%)] text-white/70">
       <div className={`mx-auto grid ${pageWidthClass(pathname)} gap-8 px-4 py-12 md:grid-cols-[1.2fr_1fr]`}>
         <div className="space-y-3">
-          <p className="font-serif text-2xl font-bold text-white">{BRAND.name}</p>
-          <p className="text-sm">{BRAND.description}</p>
+          <p className="font-serif text-2xl font-bold text-white">{t.brand.name}</p>
+          <p className="text-sm">{t.brand.description}</p>
+          {t.footer.dataNote && <p className="text-xs text-white/60">{t.footer.dataNote}</p>}
           <p className="inline-block border border-gold/60 px-3 py-1 text-xs font-semibold tracking-wide text-gold">{notice.learning}</p>
         </div>
         <div className="space-y-1.5 text-xs leading-relaxed">
@@ -39,7 +33,7 @@ export function SiteFooter() {
           <p>{notice.source}</p>
           <p>{notice.brand_use}</p>
           <p>
-            사진:{" "}
+            {t.footer.photo}:{" "}
             <a href={BAND_PHOTO.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
               {BAND_PHOTO.credit}
             </a>
@@ -47,10 +41,10 @@ export function SiteFooter() {
           <div className="flex flex-wrap items-center gap-3 pt-3">
             <ServerStatusBadge />
             <Link href="/sool" className="underline hover:text-white">
-              전통주 기초 · 축제 (참고)
+              {t.footer.soolBasics}
             </Link>
             <button type="button" onClick={() => setAdult(null)} className="underline hover:text-white">
-              나이 확인 다시 하기
+              {t.footer.adultAgain}
             </button>
           </div>
         </div>

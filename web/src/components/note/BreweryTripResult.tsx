@@ -10,11 +10,13 @@
 import { useMemo, useState } from "react";
 import { Car, ExternalLink, MapPin, Navigation, Phone } from "lucide-react";
 import { useKakaoMaps } from "@/hooks/useKakaoMaps";
-import { directionsEmbedUrl, formatMinutes, kakaoDirectionsUrl, kakaoToUrl } from "@/lib/note/pure";
+import { useT } from "@/hooks/useI18n";
+import { directionsEmbedUrl, kakaoDirectionsUrl, kakaoToUrl } from "@/lib/note/pure";
 import type { NoteBreweryTripPlan, NoteBreweryTripVisit, NoteTripSpot } from "@/lib/types";
 import { KakaoNearbyMap } from "./KakaoNearbyMap";
 
 function TripMap({ plan, selectedId, onSelect }: { plan: NoteBreweryTripPlan; selectedId: string; onSelect: (id: string) => void }) {
+  const t = useT();
   const kakao = useKakaoMaps();
   const places = useMemo(() => [plan.pick, ...plan.others].map((v) => v.place), [plan]);
   // 지역으로 찾았으면 출발점이 없으니 지도에 찍지 않습니다(지역 가운데는 손님 위치가 아님)
@@ -28,13 +30,14 @@ function TripMap({ plan, selectedId, onSelect }: { plan: NoteBreweryTripPlan; se
   if (kakao.status === "ready") {
     return <KakaoNearbyMap maps={kakao.maps} origin={origin} places={places} selectedId={selectedId} onSelect={onSelect} spots={spots} />;
   }
-  if (kakao.status === "loading") return <div className="h-72 w-full animate-pulse bg-sand lg:h-[26rem]" aria-label="지도 불러오는 중" />;
-  return <iframe title={`${selected.name} 가는 길 지도`} src={directionsEmbedUrl(origin ?? selected, selected)} className="h-72 w-full lg:h-[26rem]" loading="lazy" />;
+  if (kakao.status === "loading") return <div className="h-72 w-full animate-pulse bg-sand lg:h-[26rem]" aria-label={t.trip.mapLoading} />;
+  return <iframe title={t.trip.mapTitle(selected.name)} src={directionsEmbedUrl(origin ?? selected, selected)} className="h-72 w-full lg:h-[26rem]" loading="lazy" />;
 }
 
 /** 내 위치에서 차로 걸리는 거리 · 시간 + 머무는 시간. 지역으로 찾았으면 머무는 시간만 */
 function TravelLine({ visit }: { visit: NoteBreweryTripVisit }) {
-  const stay = `머무는 시간 약 ${formatMinutes(visit.stay_min)}`;
+  const t = useT();
+  const stay = t.trip.stay(t.trip.duration(Math.floor(visit.stay_min / 60), visit.stay_min % 60));
   if (visit.travel_km === null || visit.travel_min === null) {
     return <span className="block text-sm text-muted">{stay}</span>;
   }
@@ -42,7 +45,7 @@ function TravelLine({ visit }: { visit: NoteBreweryTripVisit }) {
     <span className="inline-flex flex-wrap items-center gap-x-2 text-sm text-primary">
       <Car size={14} aria-hidden="true" />
       <span className="font-semibold">
-        {visit.travel_km}km · 차로 약 {formatMinutes(visit.travel_min)}
+        {t.trip.travel(String(visit.travel_km), t.trip.duration(Math.floor(visit.travel_min / 60), visit.travel_min % 60))}
       </span>
       <span className="text-muted">{stay}</span>
     </span>
@@ -69,27 +72,30 @@ function Reasons({ reasons }: { reasons: string[] }) {
 }
 
 function PhoneLink({ phone }: { phone: string }) {
+  const t = useT();
   return (
     <a href={`tel:${phone.replace(/[^0-9]/g, "")}`} className="inline-flex items-center gap-1 rounded-pill border border-line px-3 py-1.5 font-semibold hover:border-primary">
-      <Phone size={12} aria-hidden="true" /> {phone} · 방문 전 확인
+      <Phone size={12} aria-hidden="true" /> {t.trip.phoneCheck(phone)}
     </a>
   );
 }
 
 /** 사진 아래 출처 한 줄 — CC 라이선스는 찍은 사람 · 라이선스 · 출처를 밝혀야 합니다 */
 function PhotoCredit({ photo }: { photo: NoteTripSpot["photo"] }) {
+  const t = useT();
   return (
     <a href={photo.source_url} target="_blank" rel="noopener noreferrer" className="block truncate text-[0.7rem] text-muted underline-offset-2 hover:underline">
-      사진: {photo.credit} · {photo.license} · 위키미디어 공용
+      {t.trip.photoCredit(photo.credit, photo.license)}
     </a>
   );
 }
 
 /** 양조장에 들른 뒤 가볼 만한 곳 — 사진 · 한 줄 소개 · 양조장에서 걸리는 시간 · 길찾기 */
 function SpotCard({ spot, from }: { spot: NoteTripSpot; from: { name: string; lat: number; lng: number } }) {
+  const t = useT();
   return (
     <li className="flex overflow-hidden rounded-card border border-line bg-surface">
-      <img src={spot.photo.url} alt={`${spot.name} 풍경`} loading="lazy" className="w-28 shrink-0 object-cover sm:w-44" />
+      <img src={spot.photo.url} alt={t.trip.spotAlt(spot.name)} loading="lazy" className="w-28 shrink-0 object-cover sm:w-44" />
       <div className="min-w-0 flex-1 space-y-1.5 p-3">
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-bold">{spot.name}</span>
@@ -97,9 +103,9 @@ function SpotCard({ spot, from }: { spot: NoteTripSpot; from: { name: string; la
         </p>
         <p className="text-sm leading-relaxed text-ink">{spot.intro}</p>
         <p className="flex flex-wrap items-center gap-x-2 text-xs">
-          <span className="font-semibold text-primary">양조장에서 차로 약 {formatMinutes(spot.travel_min)}</span>
+          <span className="font-semibold text-primary">{t.trip.spotDrive(t.trip.duration(Math.floor(spot.travel_min / 60), spot.travel_min % 60))}</span>
           <a href={kakaoDirectionsUrl(from, spot)} target="_blank" rel="noopener noreferrer" className="font-semibold text-olive underline-offset-2 hover:underline">
-            카카오맵 길찾기
+            {t.trip.kakaoDirections}
           </a>
         </p>
         <PhotoCredit photo={spot.photo} />
@@ -112,12 +118,13 @@ type CardProps = { visit: NoteBreweryTripVisit; plan: NoteBreweryTripPlan; activ
 
 /** 추천 한 곳 — 손님이 가기 전에 알아야 할 것을 모두 보여 줍니다 */
 function PickCard({ visit, plan, active, onSelect }: CardProps) {
+  const t = useT();
   const p = visit.place;
   return (
     <article className={`space-y-3 rounded-card border bg-surface p-4 shadow-sm md:p-5 ${active ? "border-primary" : "border-line"}`}>
       <button type="button" onClick={onSelect} aria-pressed={active} className="block w-full space-y-1.5 text-left">
         <span className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="rounded-pill bg-primary px-2.5 py-0.5 font-semibold text-white">추천</span>
+          <span className="rounded-pill bg-primary px-2.5 py-0.5 font-semibold text-white">{t.trip.recommended}</span>
           <span className="text-xs text-muted">{p.area}</span>
         </span>
         <span className="block text-xl font-bold">{p.name}</span>
@@ -127,24 +134,24 @@ function PickCard({ visit, plan, active, onSelect }: CardProps) {
 
       <dl className="grid gap-1.5 text-sm">
         <div className="flex gap-2">
-          <dt className="w-24 shrink-0 whitespace-nowrap text-muted">할 수 있는 것</dt>
+          <dt className="w-24 shrink-0 whitespace-nowrap text-muted">{t.trip.activities}</dt>
           <dd>{p.activities.length ? p.activities.map((a) => plan.activity_labels[a]).join(" · ") : <span className="text-primary-dark">{plan.unknown_visit}</span>}</dd>
         </div>
         {p.closed_days.length > 0 && (
           <div className="flex gap-2">
-            <dt className="w-24 shrink-0 whitespace-nowrap text-muted">휴무</dt>
-            <dd>매주 {p.closed_days.join(", ")}요일 (알려진 정보)</dd>
+            <dt className="w-24 shrink-0 whitespace-nowrap text-muted">{t.trip.closed}</dt>
+            <dd>{t.trip.closedDays(p.closed_days.map((day) => t.trip.dayNames[day] ?? day).join(", "))}</dd>
           </div>
         )}
         <div className="flex gap-2">
-          <dt className="w-24 shrink-0 whitespace-nowrap text-muted">빚는 술</dt>
+          <dt className="w-24 shrink-0 whitespace-nowrap text-muted">{t.trip.drinks}</dt>
           <dd>
             {p.drinks.join(", ")}
-            {p.drink_types.length > 0 && <span className="text-muted"> ({p.drink_types.map((t) => plan.drink_type_labels[t]).join(" · ")})</span>}
+            {p.drink_types.length > 0 && <span className="text-muted"> ({p.drink_types.map((dt) => plan.drink_type_labels[dt]).join(" · ")})</span>}
           </dd>
         </div>
         <div className="flex gap-2">
-          <dt className="w-24 shrink-0 whitespace-nowrap text-muted">주소</dt>
+          <dt className="w-24 shrink-0 whitespace-nowrap text-muted">{t.trip.address}</dt>
           <dd className="flex items-start gap-1 break-keep">
             <MapPin size={13} className="mt-1 shrink-0 text-muted" aria-hidden="true" />
             <span>
@@ -162,18 +169,18 @@ function PickCard({ visit, plan, active, onSelect }: CardProps) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 rounded-pill bg-olive px-4 py-2 text-sm font-semibold text-white hover:bg-olive-dark"
         >
-          <Navigation size={14} aria-hidden="true" /> 카카오맵 길찾기
+          <Navigation size={14} aria-hidden="true" /> {t.trip.kakaoDirections}
         </a>
         <PhoneLink phone={p.phone} />
       </div>
       <div className="flex flex-wrap gap-x-3 text-xs text-muted">
         {p.visit_source?.url && (
           <a href={p.visit_source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline-offset-2 hover:underline">
-            방문 정보: {p.visit_source.label} <ExternalLink size={11} aria-hidden="true" />
+            {t.trip.visitInfo(p.visit_source.label)} <ExternalLink size={11} aria-hidden="true" />
           </a>
         )}
         <a href={p.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline-offset-2 hover:underline">
-          주소 출처: {p.source_label} <ExternalLink size={11} aria-hidden="true" />
+          {t.trip.addressSource(p.source_label)} <ExternalLink size={11} aria-hidden="true" />
         </a>
       </div>
     </article>
@@ -182,6 +189,7 @@ function PickCard({ visit, plan, active, onSelect }: CardProps) {
 
 /** 다른 후보 — 이름 · 거리 · 고른 까닭 · 전화 · 길찾기만 짧게 */
 function OtherCard({ visit, plan, active, onSelect }: CardProps) {
+  const t = useT();
   const p = visit.place;
   return (
     <li className={`space-y-2 rounded-card border bg-surface p-4 ${active ? "border-primary" : "border-line"}`}>
@@ -196,7 +204,7 @@ function OtherCard({ visit, plan, active, onSelect }: CardProps) {
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <PhoneLink phone={p.phone} />
         <a href={directionsUrl(plan, p)} target="_blank" rel="noopener noreferrer" className="font-semibold text-olive underline-offset-2 hover:underline">
-          카카오맵 길찾기
+          {t.trip.kakaoDirections}
         </a>
       </div>
     </li>
@@ -204,6 +212,7 @@ function OtherCard({ visit, plan, active, onSelect }: CardProps) {
 }
 
 export function BreweryTripResult({ plan }: { plan: NoteBreweryTripPlan }) {
+  const t = useT();
   const [selectedId, setSelectedId] = useState(plan.pick.place.id);
   const select = (id: string) => () => setSelectedId(id);
 
@@ -225,7 +234,7 @@ export function BreweryTripResult({ plan }: { plan: NoteBreweryTripPlan }) {
           <PickCard visit={plan.pick} plan={plan} active={selectedId === plan.pick.place.id} onSelect={select(plan.pick.place.id)} />
           {plan.spots.length > 0 && (
             <div className="space-y-2">
-              <h3 className="font-semibold">{plan.pick.place.name}에 들른 뒤 가볼 만한 곳</h3>
+              <h3 className="font-semibold">{t.trip.spotsHeading(plan.pick.place.name)}</h3>
               <ul className="space-y-3">
                 {plan.spots.map((spot) => (
                   <SpotCard key={spot.id} spot={spot} from={plan.pick.place} />
@@ -235,7 +244,7 @@ export function BreweryTripResult({ plan }: { plan: NoteBreweryTripPlan }) {
             </div>
           )}
           <div className="space-y-2">
-            <h3 className="font-semibold">다른 후보</h3>
+            <h3 className="font-semibold">{t.trip.others}</h3>
             {plan.others.length > 0 ? (
               <ul className="space-y-2">
                 {plan.others.map((v) => (
@@ -244,7 +253,7 @@ export function BreweryTripResult({ plan }: { plan: NoteBreweryTripPlan }) {
               </ul>
             ) : (
               <p className="rounded-card bg-sand p-3 text-sm text-muted">
-                {plan.mode === "gps" ? "다른 양조장이 없어요." : "이 지역에는 다른 양조장이 없어요. 다른 지역도 골라 보세요."}
+                {plan.mode === "gps" ? t.trip.noOthersGps : t.trip.noOthersRegion}
               </p>
             )}
           </div>
@@ -255,7 +264,7 @@ export function BreweryTripResult({ plan }: { plan: NoteBreweryTripPlan }) {
             <TripMap plan={plan} selectedId={selectedId} onSelect={setSelectedId} />
           </div>
           <p className="mt-2 text-xs text-muted">
-            {plan.mode === "gps" ? "지도의 번호를 누르면 그 양조장까지 점선으로 보여 줘요. " : ""}1이 추천, ★은 가볼 만한 곳이에요.
+            {plan.mode === "gps" ? t.trip.mapHintGps : ""}{t.trip.mapHint}
           </p>
         </div>
       </div>

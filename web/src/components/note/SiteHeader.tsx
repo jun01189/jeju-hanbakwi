@@ -7,14 +7,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BRAND } from "@/lib/brand";
+import { useT } from "@/hooks/useI18n";
 import { pageWidthClass } from "@/lib/note/pure";
+import { LangSelect } from "./LangSelect";
 import { SiteNav } from "./SiteNav";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
+  const t = useT();
 
   useEffect(() => {
     if (!isHome) return;
@@ -32,12 +34,13 @@ export function SiteHeader() {
         overPhoto ? "border-olive/25 bg-transparent" : "border-line bg-page/90 backdrop-blur-md"
       }`}
     >
-      <div className={`mx-auto flex ${pageWidthClass(pathname)} flex-col gap-2 px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:py-4`}>
-        <Link href="/" className="group flex items-baseline gap-2 whitespace-nowrap">
-          <span className={`font-serif text-xl font-bold tracking-tight ${overPhoto ? "text-olive" : "text-ink"}`}>{BRAND.name}</span>
-          <span className="text-[0.625rem] font-semibold uppercase tracking-[0.3em] text-gold">Jeju Sool Note</span>
+      <div className={`mx-auto flex ${pageWidthClass(pathname)} flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 lg:flex-nowrap lg:py-4`}>
+        <Link href="/" className="group order-1 flex min-w-0 items-baseline gap-2 whitespace-nowrap">
+          <span className={`font-serif text-xl font-bold tracking-tight ${overPhoto ? "text-olive" : "text-ink"}`}>{t.brand.name}</span>
+          <span className="hidden text-[0.625rem] font-semibold uppercase tracking-[0.3em] text-gold sm:inline">Jeju Sool Note</span>
         </Link>
         <SiteNav />
+        <LangSelect overPhoto={overPhoto} className="order-2 ml-auto lg:order-3 lg:ml-0" />
       </div>
     </header>
   );

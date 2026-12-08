@@ -10,6 +10,7 @@ import { Loadable } from "@/components/sool/Loadable";
 import { chip } from "@/components/ui";
 import { useApi } from "@/hooks/useApi";
 import { useGeolocation } from "@/hooks/useGeolocation";
+import { useT } from "@/hooks/useI18n";
 import { useNoteBreweryTrip } from "@/hooks/useNote";
 import { postNoteBreweryTrip } from "@/lib/api";
 import type { NoteBreweryTripAnswer, NoteBreweryTripChoice, NoteBreweryTripInfo } from "@/lib/types";
@@ -18,15 +19,17 @@ import { BreweryTripResult } from "./BreweryTripResult";
 type Choice = Partial<NoteBreweryTripChoice>;
 
 function TripResult({ answer }: { answer: NoteBreweryTripAnswer }) {
+  const t = useT();
   const state = useApi(`note:brewery-trip:${JSON.stringify(answer)}`, () => postNoteBreweryTrip(answer));
   return (
-    <Loadable {...state} empty="조건에 맞는 양조장을 찾지 못했어요. 조건을 바꿔 보세요.">
+    <Loadable {...state} empty={t.trip.emptyResult}>
       {(plan) => <BreweryTripResult plan={plan} />}
     </Loadable>
   );
 }
 
 function TripForm({ info }: { info: NoteBreweryTripInfo }) {
+  const t = useT();
   const [choice, setChoice] = useState<Choice>({});
   const [submitted, setSubmitted] = useState<NoteBreweryTripChoice | null>(null);
   const [startId, setStartId] = useState<string | null>(null);
@@ -56,8 +59,8 @@ function TripForm({ info }: { info: NoteBreweryTripInfo }) {
       <section className="space-y-5 rounded-card border border-line bg-surface p-5 shadow-sm md:p-8">
         <div className="space-y-1">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Brewery Trip</p>
-          <h2 className="text-xl font-bold">가기 좋은 양조장 찾기</h2>
-          <p className="text-sm text-muted">세 가지만 고르면, 내 위치나 고른 지역에서 가기 좋은 양조장 한 곳과 다른 후보를 골라 드려요.</p>
+          <h2 className="text-xl font-bold">{t.trip.heading}</h2>
+          <p className="text-sm text-muted">{t.trip.intro}</p>
         </div>
         {info.questions.map((q, index) => (
           <fieldset key={q.key} className="space-y-2">
@@ -87,7 +90,7 @@ function TripForm({ info }: { info: NoteBreweryTripInfo }) {
           className="inline-flex items-center gap-2 rounded-pill bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
           {byGps ? <LocateFixed size={16} aria-hidden="true" /> : <Search size={16} aria-hidden="true" />}
-          {!byGps ? "이 지역에서 양조장 찾기" : geo.status === "locating" ? "내 위치 찾는 중…" : "내 위치에서 양조장 찾기"}
+          {!byGps ? t.trip.findByRegion : geo.status === "locating" ? t.trip.locating : t.trip.findByGps}
         </button>
         <p className="text-xs text-muted">{info.notice}</p>
       </section>

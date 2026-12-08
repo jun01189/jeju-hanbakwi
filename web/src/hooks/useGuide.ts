@@ -12,6 +12,7 @@ import { getNoteGuide, postNoteGuide } from "@/lib/api";
 import { toGuideHistory } from "@/lib/note/pure";
 import type { NoteGuideReply } from "@/lib/types";
 import { useApi } from "./useApi";
+import { useT } from "./useI18n";
 
 type NewMessage =
   | { role: "user"; text: string }
@@ -47,6 +48,7 @@ export const useGuideDrink = () =>
 export const useGuideInfo = () => useApi("note:guide", getNoteGuide);
 
 export function useGuideChat() {
+  const t = useT();
   const [messages, setMessages] = useState<GuideMessage[]>([]);
   const [sending, setSending] = useState(false);
   const nextId = useRef(0);
@@ -80,13 +82,13 @@ export function useGuideChat() {
       } catch (error) {
         add({
           role: "error",
-          text: error instanceof Error ? error.message : "답을 받지 못했어요.",
+          text: error instanceof Error ? error.message : t.guide.noAnswer,
         });
       } finally {
         setSending(false);
       }
     },
-    [],
+    [t],
   );
 
   return { messages, sending, send };

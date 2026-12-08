@@ -5,8 +5,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Loadable } from "@/components/sool/Loadable";
+import { useT } from "@/hooks/useI18n";
 import { useNoteProduct } from "@/hooks/useNote";
-import { orPending } from "@/lib/note/pure";
 import { TasteRadar } from "./TasteRadar";
 
 function Block({ no, title, source, children }: { no: string; title: string; source: string; children: ReactNode }) {
@@ -24,12 +24,13 @@ function Block({ no, title, source, children }: { no: string; title: string; sou
 }
 
 function Rows({ rows }: { rows: [string, string | null][] }) {
+  const t = useT();
   return (
     <dl className="divide-y divide-line text-sm">
       {rows.map(([label, value]) => (
         <div key={label} className="flex justify-between gap-4 py-1.5">
           <dt className="text-muted">{label}</dt>
-          <dd className={value ? "text-right" : "text-right text-primary-dark"}>{orPending(value)}</dd>
+          <dd className={value ? "text-right" : "text-right text-primary-dark"}>{value ? value : t.products.pending}</dd>
         </div>
       ))}
     </dl>
@@ -38,54 +39,55 @@ function Rows({ rows }: { rows: [string, string | null][] }) {
 
 export function ProductDetailView({ id }: { id: string }) {
   const state = useNoteProduct(id);
+  const t = useT();
 
   return (
     <Loadable {...state}>
       {(p) => (
         <div className="space-y-4">
           <Link href="/taste" className="text-sm text-secondary underline">
-            ← 탐라아라길 제품 둘러보기
+            {t.products.back}
           </Link>
           <header className="space-y-1">
-            <p className="text-sm font-semibold text-secondary">{p.series}</p>
+            <p className="text-sm font-semibold text-secondary">{t.products.series[p.series]}</p>
             <h1 className="text-2xl font-extrabold md:text-3xl">{p.name}</h1>
           </header>
 
-          <Block no="①" title="한 줄 시" source="창작">
+          <Block no="①" title={t.products.poemTitle} source={t.products.srcCreated}>
             <p className="text-lg italic">“{p.poem}”</p>
           </Block>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <Block no="②" title="기본 정보" source="기업 확인 필수">
-              <Rows rows={[["제품명", p.name], ["주종", p.kind], ["도수", p.abv], ["원료", p.ingredients], ["원료 산지", p.origin], ["용량", p.volume]]} />
+            <Block no="②" title={t.products.basicTitle} source={t.products.srcCompanyRequired}>
+              <Rows rows={[[t.products.rowName, p.name], [t.products.rowKind, p.kind], [t.products.rowAbv, p.abv], [t.products.rowIngredients, p.ingredients], [t.products.rowOrigin, p.origin], [t.products.rowVolume, p.volume]]} />
             </Block>
-            <Block no="③" title="맛 프로필" source="기업 제공 값 사용">
+            <Block no="③" title={t.products.tasteTitle} source={t.products.srcCompanyValue}>
               <TasteRadar taste={p.taste} />
             </Block>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <Block no="④" title="향 노트" source="기업 설명 기반">
-              <Rows rows={[["첫 향", p.notes.first], ["입안", p.notes.palate], ["마무리", p.notes.finish]]} />
+            <Block no="④" title={t.products.notesTitle} source={t.products.srcCompanyDesc}>
+              <Rows rows={[[t.products.rowFirst, p.notes.first], [t.products.rowPalate, p.notes.palate], [t.products.rowFinish, p.notes.finish]]} />
             </Block>
-            <Block no="⑤" title="어울리는 제주 음식" source="기업 확인">
-              <Rows rows={[["푸드페어링", p.pairing]]} />
+            <Block no="⑤" title={t.products.pairingTitle} source={t.products.srcCompanyChecked}>
+              <Rows rows={[[t.products.rowPairing, p.pairing]]} />
             </Block>
           </div>
 
-          <Block no="⑥" title="제주 이야기" source="창작 + 공식 자료">
+          <Block no="⑥" title={t.products.storyTitle} source={t.products.srcCreatedOfficial}>
             <p className="text-sm">{p.story}</p>
           </Block>
 
-          <Block no="⑦" title="즐기는 방법" source="기업 확인">
-            <Rows rows={[["권장 온도", p.serving.temperature], ["잔", p.serving.glass], ["보관법", p.serving.storage]]} />
+          <Block no="⑦" title={t.products.servingTitle} source={t.products.srcCompanyChecked}>
+            <Rows rows={[[t.products.rowTemp, p.serving.temperature], [t.products.rowGlass, p.serving.glass], [t.products.rowStorage, p.serving.storage]]} />
           </Block>
 
-          <Block no="⑧" title="책임 음주 안내" source="고정">
-            <p className="text-sm">지나친 음주는 건강을 해칩니다. 음주 후에는 운전하지 마세요. 술 정보는 만 19세 이상 성인을 위한 안내입니다.</p>
+          <Block no="⑧" title={t.products.responsibleTitle} source={t.products.srcFixed}>
+            <p className="text-sm">{t.products.responsibleBody}</p>
           </Block>
 
-          <p className="text-xs text-muted">정보 출처: 탐라아라길 농업회사법인(주) 제공 · 확인일 {orPending(p.checked_at)}</p>
+          <p className="text-xs text-muted">{t.products.sourceLine(p.checked_at || t.products.pending)}</p>
         </div>
       )}
     </Loadable>

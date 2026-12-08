@@ -5,6 +5,7 @@
 // 자료는 취향 찾기와 같은 서버 주소(GET /note/taste)의 분류별 술 목록.
 import { useState } from "react";
 import { Loadable } from "@/components/sool/Loadable";
+import { useT } from "@/hooks/useI18n";
 import { useNoteTaste } from "@/hooks/useNote";
 import { dexEntries } from "@/lib/note/pure";
 import { DrinkPhoto } from "./TasteView";
@@ -13,6 +14,7 @@ const chip = "shrink-0 rounded-pill border px-3 py-1 text-xs font-semibold trans
 
 export function SoolDex() {
   const state = useNoteTaste();
+  const t = useT();
   const [categoryId, setCategoryId] = useState<string | null>(null);
 
   return (
@@ -23,14 +25,14 @@ export function SoolDex() {
         return (
           <div className="space-y-5">
             {/* 분류 고르기 — 고르지 않으면 전부. 휴대폰은 손가락으로 밀고, 넓은 화면은 마우스로 밀 수 없으니 줄을 바꿔 다 보여 줌 */}
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="취향 분류로 거르기">
+            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t.products.filterAria}>
               <button
                 type="button"
                 onClick={() => setCategoryId(null)}
                 aria-pressed={categoryId === null}
                 className={`${chip} ${categoryId === null ? "border-primary bg-primary text-white" : "border-line hover:border-primary"}`}
               >
-                전체 {all.length}
+                {t.products.all} {all.length}
               </button>
               {data.categories.map((c) => (
                 <button
@@ -46,7 +48,7 @@ export function SoolDex() {
             </div>
 
             {list.length === 0 ? (
-              <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">이 분류에는 아직 술이 없어요.</p>
+              <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">{t.products.dexEmpty}</p>
             ) : (
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {list.map((d) => (
@@ -60,7 +62,7 @@ export function SoolDex() {
                         {d.name}
                       </h3>
                       <p className="truncate text-xs text-muted">
-                        {d.abv === null ? "도수 미확인" : `${d.abv}%`}
+                        {d.abv === null ? t.products.abvUnknown : `${d.abv}%`}
                         {d.maker && ` · ${d.maker}`}
                       </p>
                       <p className="truncate text-xs text-primary" title={d.categoryName}>
@@ -73,7 +75,7 @@ export function SoolDex() {
                           rel="noopener noreferrer"
                           className="inline-block pt-1 text-[0.6875rem] text-muted underline-offset-2 hover:text-primary hover:underline"
                         >
-                          더술닷컴에서 자세히
+                          {t.products.moreAtTheSool}
                         </a>
                       )}
                     </div>

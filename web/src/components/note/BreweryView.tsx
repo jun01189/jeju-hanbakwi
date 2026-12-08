@@ -6,6 +6,7 @@
 import type { ReactNode } from "react";
 import { PlayCircle } from "lucide-react";
 import { Loadable } from "@/components/sool/Loadable";
+import { useT } from "@/hooks/useI18n";
 import { useNoteBrewery } from "@/hooks/useNote";
 import type { NoteBrewery } from "@/lib/types";
 
@@ -53,6 +54,7 @@ function VideoSlot({ video }: { video: NoteBrewery["video"] }) {
 /** intro: 화면 제목과 소개 문구(page.tsx). 영상 옆 왼쪽 칸 맨 위에 두어, 제목부터 연혁 끝까지가 영상과 같은 높이가 됩니다 */
 export function BreweryView({ intro }: { intro: ReactNode }) {
   const state = useNoteBrewery();
+  const t = useT();
 
   // 불러오는 중 · 오류일 때도 제목은 보이게(자료가 오기 전에는 영상 칸이 없으니 제목 아래에 상태 안내)
   if (!state.data) {
@@ -88,15 +90,15 @@ export function BreweryView({ intro }: { intro: ReactNode }) {
                 <p className="text-sm text-muted">{b.about}</p>
               </div>
               <ol className="relative space-y-3 border-l-2 border-primary pl-6">
-                {b.timeline.map((t) => (
-                  <li key={t.era} className="relative">
+                {b.timeline.map((item) => (
+                  <li key={item.era} className="relative">
                     <span className="absolute -left-[33px] top-1 h-4 w-4 rounded-pill border-2 border-primary bg-surface" aria-hidden="true" />
                     {/* 시대와 제목을 한 줄에 — 줄 수를 줄여 글 칸을 짧게 */}
                     <h3 className="font-bold">
-                      <span className="mr-2 text-xs font-semibold text-secondary">{t.era}</span>
-                      {t.title}
+                      <span className="mr-2 text-xs font-semibold text-secondary">{item.era}</span>
+                      {item.title}
                     </h3>
-                    <p className="text-sm">{t.body}</p>
+                    <p className="text-sm">{item.body}</p>
                   </li>
                 ))}
               </ol>
@@ -109,7 +111,7 @@ export function BreweryView({ intro }: { intro: ReactNode }) {
           <section className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
             <img
               src="/images/brewery-process-b.svg"
-              alt={`술이 만들어지는 과정: ${b.process.map((s) => s.step).join(" → ")}. ${b.process_note}`}
+              alt={t.brewery.processAlt(b.process.map((s) => s.step).join(" → "), b.process_note)}
               width={1600}
               height={640}
               loading="lazy"

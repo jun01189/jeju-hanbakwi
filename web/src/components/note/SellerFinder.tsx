@@ -14,6 +14,7 @@ import {
 import { Loadable } from "@/components/sool/Loadable";
 import { chip } from "@/components/ui";
 import { useApi } from "@/hooks/useApi";
+import { useT } from "@/hooks/useI18n";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { setGuideDrink } from "@/hooks/useGuide";
 import { useKakaoMaps } from "@/hooks/useKakaoMaps";
@@ -22,10 +23,10 @@ import { postNoteNearby } from "@/lib/api";
 import {
   directionsEmbedUrl,
   formatDistance,
-  formatMinutes,
   kakaoDirectionsUrl,
 } from "@/lib/note/pure";
 import type { NoteSeller, NoteSellerKind } from "@/lib/types";
+import type { Dict } from "@/i18n";
 import { KakaoNearbyMap } from "./KakaoNearbyMap";
 
 type Origin = { lat: number; lng: number; label?: string };
@@ -48,6 +49,7 @@ function SellerMap({
   selected: NoteSeller;
   onSelect: (id: string) => void;
 }) {
+  const t = useT();
   const kakao = useKakaoMaps();
   if (kakao.status === "ready") {
     return (
@@ -65,20 +67,20 @@ function SellerMap({
     return (
       <div
         className="h-72 w-full animate-pulse bg-sand"
-        aria-label="지도 불러오는 중"
+        aria-label={t.seller.mapLoading}
       />
     );
   return (
     <>
       <iframe
         key={`${selected.id}-${origin.lat}-${origin.lng}`}
-        title={`${origin.label ?? "내 위치"}에서 ${selected.name}까지 길`}
+        title={t.seller.routeTitle(origin.label ?? t.seller.myLocation, selected.name)}
         src={directionsEmbedUrl(origin, selected)}
         className="h-72 w-full"
         loading="lazy"
       />
       <p className="border-t border-line px-4 py-2 text-xs text-muted">
-        카카오 지도를 불러오지 못해 구글 지도로 보여 드려요.
+        {t.seller.googleFallback}
       </p>
     </>
   );
@@ -99,6 +101,7 @@ function SellerCard({
   kindLabel: string;
   onSelect: () => void;
 }) {
+  const t = useT();
   // 카드는 짧게: 이름 · 종류 · 차로 시간 · 한 줄 이유 · 전화/길찾기. 주소는 길찾기에서 보면 돼 뺍니다.
   return (
     <li
@@ -120,7 +123,7 @@ function SellerCard({
           </span>
         </span>
         <span className="shrink-0 font-serif text-primary">
-          차로 약 {formatMinutes(seller.travel_min)}
+          {t.seller.driveAbout(minutesText(seller.travel_min, t))}
         </span>
       </button>
       <p
@@ -133,16 +136,16 @@ function SellerCard({
         {seller.phone && (
           <a
             href={`tel:${seller.phone.replace(/[^0-9]/g, "")}`}
-            aria-label={`${seller.name} 전화 ${seller.phone}`}
+            aria-label={t.seller.callAria(seller.name, seller.phone)}
             className="inline-flex items-center gap-1 rounded-pill border border-line px-3 py-1 font-semibold hover:border-primary"
           >
-            <Phone size={12} aria-hidden="true" /> 전화
+            <Phone size={12} aria-hidden="true" /> {t.seller.call}
           </a>
         )}
         <a
           href={kakaoDirectionsUrl(
             {
-              name: origin.label ?? "내 위치",
+              name: origin.label ?? t.seller.myLocation,
               lat: origin.lat,
               lng: origin.lng,
             },
@@ -152,7 +155,7 @@ function SellerCard({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 rounded-pill bg-olive px-3 py-1 font-semibold text-white hover:bg-olive-dark"
         >
-          <Navigation size={12} aria-hidden="true" /> 길찾기
+          <Navigation size={12} aria-hidden="true" /> {t.seller.directions}
         </a>
         {seller.source.url && (
           <a
@@ -162,12 +165,17 @@ function SellerCard({
             title={seller.source.label}
             className="inline-flex items-center gap-1 px-1 py-1 text-muted underline-offset-2 hover:underline"
           >
-            출처 <ExternalLink size={11} aria-hidden="true" />
+            {t.seller.source} <ExternalLink size={11} aria-hidden="true" />
           </a>
         )}
       </div>
     </li>
   );
+}
+
+/** 이동 시간(분) → 글 (pure.ts 의 formatMinutes 는 한국어 고정이라 사전으로 만듭니다) */
+function minutesText(min: number, t: Dict): string {
+  return t.seller.duration(Math.floor(min / 60), min % 60);
 }
 
 function SellerResults({
@@ -177,6 +185,7 @@ function SellerResults({
   origin: Origin;
   drinks: string[];
 }) {
+  const t = useT();
   const state = useApi(
     `note:sellers:${origin.lat},${origin.lng},${origin.label ?? ""},${drinks.join("|")}`,
     () =>
@@ -196,7 +205,7 @@ function SellerResults({
   );
 
   return (
-    <Loadable {...state} empty="가까운 판매처를 찾지 못했어요.">
+    <Loadable {...state} empty={t.seller.noResults}>
       {(res) => {
         const selected =
           res.sellers.find((s) => s.id === selectedId) ?? res.sellers[0];
@@ -204,8 +213,7 @@ function SellerResults({
           <div className="space-y-4">
             {res.outside_jeju && (
               <p className="rounded-card border border-gold/50 bg-sand p-4 text-sm">
-                지금 위치가 제주에서 멀어요. 제주에 도착한 뒤 다시 찾거나,
-                출발점(예: 제주국제공항)을 골라 보세요.
+                {t.seller.outsideJeju}
               </p>
             )}
             <div className="grid gap-4">
@@ -232,9 +240,9 @@ function SellerResults({
                       onSelect={setSelectedId}
                     />
                     <p className="border-t border-line px-4 py-2 text-sm">
-                      <strong>{origin.label ?? "내 위치"}</strong> →{" "}
-                      <strong>{selected.name}</strong> · 차로 약{" "}
-                      {formatMinutes(selected.travel_min)}
+                      <strong>{origin.label ?? t.seller.myLocation}</strong> →{" "}
+                      <strong>{selected.name}</strong> ·{" "}
+                      {t.seller.driveAbout(minutesText(selected.travel_min, t))}
                     </p>
                   </div>
                 </div>
@@ -257,6 +265,7 @@ export function SellerFinder({
   drinks: string[];
   topName: string;
 }) {
+  const t = useT();
   const info = useNoteNearbyInfo();
   // 취향 결과 술을 챗봇에 알려 줘, "이 술 어디서 사?"를 이 술로 알아듣게 합니다
   useEffect(() => {
@@ -280,7 +289,7 @@ export function SellerFinder({
         return (
           <section
             className="space-y-6"
-            aria-label="내 위치 근처에서 살 수 있는 곳"
+            aria-label={t.seller.sectionAria}
           >
             <div className="space-y-4 rounded-card border border-line bg-surface p-5 shadow-sm md:p-7">
               <div className="flex flex-col gap-4">
@@ -294,13 +303,14 @@ export function SellerFinder({
                       className="text-primary"
                       aria-hidden="true"
                     />{" "}
-                    {topName}, 내 위치 근처에서 살 수 있는 곳
+                    {t.seller.heading(topName)}
                   </h2>
                   <p className="text-sm text-muted">
-                    제주 술을 확실히 파는 {data.kind_labels.sool} ·{" "}
-                    {data.kind_labels.brewery} {data.total}곳 가운데 가까운 세
-                    곳을 골라 드려요. 체험은 &lsquo;양조장 여행&rsquo;에서
-                    찾아보세요.
+                    {t.seller.intro(
+                      data.kind_labels.sool,
+                      data.kind_labels.brewery,
+                      data.total,
+                    )}
                   </p>
                 </div>
                 <button
@@ -314,8 +324,8 @@ export function SellerFinder({
                 >
                   <LocateFixed size={16} aria-hidden="true" />
                   {geo.status === "locating"
-                    ? "위치 찾는 중…"
-                    : "내 위치 근처 판매처 찾기"}
+                    ? t.seller.locating
+                    : t.seller.findNearby}
                 </button>
               </div>
 
@@ -326,13 +336,13 @@ export function SellerFinder({
               )}
               {mode === "gps" && geo.status === "ok" && (
                 <p className="text-xs text-secondary">
-                  위치를 찾았어요 (오차 약 {geo.accuracy}m).
+                  {t.seller.located(geo.accuracy)}
                 </p>
               )}
 
               <div className="space-y-2">
                 <p className="text-xs font-semibold text-muted">
-                  GPS 대신 출발점 고르기
+                  {t.seller.pickStart}
                 </p>
                 <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
                   {data.start_points.map((s) => (
@@ -349,18 +359,17 @@ export function SellerFinder({
                 </div>
               </div>
               <div className="rounded-card bg-sand p-4 text-sm">
-                <p className="font-semibold">이렇게 골라 드려요</p>
+                <p className="font-semibold">{t.seller.howTitle}</p>
                 <ul className="mt-2 space-y-1.5 text-muted">
                   <li>
-                    제주 술이 있다고 확인된{" "}
+                    {t.seller.howOnlyPre}
                     <span className="font-semibold text-primary">
                       {data.kind_labels.sool} · {data.kind_labels.brewery}
                     </span>
-                    만 추천해요. 바틀샵 · 맥주 가게는 빼요.
+                    {t.seller.howOnlyPost}
                   </li>
                   <li>
-                    차로 가까운 순서이고, 취향 술을 빚는 양조장이면 맨 앞에
-                    와요.
+                    {t.seller.howOrder}
                   </li>
                 </ul>
                 {/* 어떤 곳 가운데서 고르는지 미리 보여 줍니다 */}
