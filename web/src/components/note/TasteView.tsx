@@ -177,6 +177,11 @@ function AxisBars({ label, mine, drink }: { label: string; mine: number; drink: 
         {/* 점이 양 끝(0 · 5)에서 잘리지 않게 좌우 여백 안에 둡니다 */}
         <div className="relative mx-1.5 h-1.5 rounded-pill bg-line">
           <span className="absolute inset-y-0 left-0 rounded-pill bg-secondary/70" style={{ width: `${axisPercent(drink)}%` }} />
+          {/* 점과 막대 끝 사이(취향 차이)는 옅은 버건디로 채워 빈 칸처럼 보이지 않게 */}
+          <span
+            className="absolute inset-y-0 rounded-pill bg-primary/25"
+            style={{ left: `${axisPercent(Math.min(mine, drink))}%`, width: `${Math.abs(axisPercent(mine) - axisPercent(drink))}%` }}
+          />
           <span
             className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-pill border-2 border-white bg-primary shadow-sm"
             style={{ left: `${axisPercent(mine)}%` }}
