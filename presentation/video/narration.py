@@ -108,6 +108,17 @@ def speak(client, text):
     raise SystemExit("음성을 만들지 못했습니다: " + text[:30])
 
 
+def pcm_only(data):
+    """응답에 WAV 머리말과 끝의 C2PA 표식이 함께 오는데, 이를 소리로 틀면 '지직' 잡음이 나므로 소리 부분만 남깁니다."""
+    if data[:4] == b"RIFF":
+        i = data.find(b"data", 12)
+        data = data[i + 8 : i + 8 + int.from_bytes(data[i + 4 : i + 8], "little")]
+    j = data.find(b"C2PA")
+    if j > 0:
+        data = data[:j]
+    return data[: len(data) // 2 * 2]
+
+
 def main():
     only = set(sys.argv[1:])  # 장면 id 를 주면 그 장면만 다시 만듭니다
     key = dotenv_values(HERE.parent.parent / "api" / ".env").get("GEMINI_API_KEY")
@@ -118,7 +129,7 @@ def main():
         path = OUT / f"{sid}.wav"
         if not path.exists() or sid in only:
             print("만드는 중:", sid)
-            pcm = speak(client, speech)
+            pcm = pcm_only(speak(client, speech))
             with wave.open(str(path), "wb") as w:
                 w.setnchannels(1)
                 w.setsampwidth(2)
