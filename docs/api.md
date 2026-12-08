@@ -218,6 +218,7 @@
 | 주소 | 응답 |
 |---|---|
 | `GET /note` | `{ notice{learning, health, source, brand_use, adult}, hero{title, poem[], poem_note}, sool_kinds[{id, name, label, story, examples[]}] }` — `sool_kinds` 는 첫 화면 '제주 술의 세 갈래'(탁주 · 약주 · 증류주, 예전 꽃 달력 자리). `examples` 는 도감에 있는 술 이름만 |
+| `GET /note/festivals` | (2026-12-08 추가) 홈 화면 '제주의 축제' 슬라이드: `{ note, source, festivals[{id, name, season, period, place, summary, url, photo{src, alt, credit, source_url}}] }` — 자료는 `api/data/festivals.json`(공식 누리집 · 비짓제주 · VISITKOREA 에서 확인해 적음). `url` 은 축제 공식 안내, `period` 는 가장 최근(또는 다가오는) 회차. 사진은 위키미디어 공용 CC 사진만, `credit`(저작자 · 라이선스)을 화면에 표시. `?lang=en\|zh` 면 글만 번역(`url` · `photo.src` · `credit` · `source_url` 은 그대로) |
 | `GET /note/products` | `[{ id, series("꽃술"·"푸드페어링"), name, tags{flower, season, situation[], story}, poem, headline }]` 7종 |
 | `GET /note/products/{id}` | 위 + `story, kind, abv, ingredients, origin, volume, taste{sweet, sour, aroma, body, finish}, notes{first, palate, finish}, pairing, serving{temperature, glass, storage}, checked_at` (확인 전 `null`). 없으면 404 |
 | `GET /note/taste` | 와인처럼 고르는 취향 찾기: `{ rule[], axes[{key, label, low, high}], abv_levels[{level, label, target}], aroma_types[], categories[{id, name, like, profile{sweet, sour, body, intensity} \| null, aroma, drinks[{no, id, name, abv}]}], note, filters[] }` — 취향 분류 8가지 · 술 33종. `abv` 미확인은 `null`, 기타 분류는 `profile: null` |

@@ -46,7 +46,7 @@ def collect(client: TestClient) -> set[str]:
     """화면이 부르는 /note 주소를 여러 답으로 불러 보고 나오는 글을 모두 모읍니다."""
     found: set[str] = set()
     grab = lambda response: visible_strings(response.json(), None, found)  # noqa: E731
-    for path in ("", "/products", "/taste", "/shops", "/shops/nearby", "/guide", "/brewery", "/brewery-trip"):
+    for path in ("", "/products", "/taste", "/shops", "/shops/nearby", "/guide", "/brewery", "/brewery-trip", "/festivals"):
         grab(client.get(f"/note{path}"))
     for product in client.get("/note/products").json():
         grab(client.get(f"/note/products/{product['id']}"))

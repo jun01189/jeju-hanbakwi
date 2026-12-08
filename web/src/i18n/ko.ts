@@ -80,7 +80,6 @@ export const ko = {
     dataNote: null as string | null,
   },
   home: {
-    bandAlt: "하늘에서 내려다본 성산일출봉과 제주 동쪽 바다",
     // 첫 화면 사진 대체 글 · 버튼
     heroAlt: "한라산과 제주 바다가 보이는 현무암 해안 위에 놓인 술병과 맑은 술 한 잔, 귤",
     ctaTaste: "내 취향의 제주 술 찾기",
@@ -96,11 +95,22 @@ export const ko = {
       { title: "찾다", body: "내 취향에 맞는 술을 찾고, 내 위치 근처에서 그 술을 살 수 있는 곳까지 찾아봅니다." },
       { title: "경험하다", body: "내 위치에서 가기 좋은 양조장에서 견학 · 클래스를 경험합니다." },
     ],
-    // 풍경 띠
-    bandTitle1: "섬을 빚은 거인의 치맛자락을 따라,",
-    bandTitle2: "양조장으로 가는 길",
-    bandBody: "성산의 해돋이, 구좌의 오름과 바다를 지나 술이 익어 가는 곳까지. 시음이 있는 날은 버스와 택시로 여유 있게 다녀오세요.",
-    bandCta: "나에게 맞는 양조장 찾기",
+    // 제주의 축제 슬라이드(예전 '양조장으로 가는 길' 풍경 띠 자리)
+    festivals: {
+      title: "제주의 축제",
+      lead: "계절마다 섬이 여는 잔치. 사진이나 카드를 누르면 축제 공식 안내가 새 탭으로 열립니다.",
+      label: "제주의 축제 슬라이드",
+      season: "열리는 때",
+      period: "최근 회차",
+      place: "곳",
+      open: "공식 안내 보기",
+      newTab: "(새 탭)",
+      prev: "앞 축제",
+      next: "다음 축제",
+      goTo: (n: number) => `${n}번째 축제 보기`,
+      position: (n: number, total: number) => `${total}개 중 ${n}번째`,
+      empty: "소개할 축제가 아직 없어요.",
+    },
     photoCredit: (credit: string) => `사진: ${credit}`,
     // 제주 술의 세 갈래
     kindsTitle: "제주 술의 세 갈래",

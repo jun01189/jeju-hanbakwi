@@ -186,6 +186,19 @@ export type NoteHome = {
   sool_kinds: { id: string; name: string; label: string; story: string; examples: string[] }[];
 };
 
+/** 홈 화면 '제주의 축제' 슬라이드(GET /note/festivals). url 은 공식 안내, photo 는 위키미디어 공용 CC 사진 */
+export type NoteFestival = {
+  id: string;
+  name: string;
+  season: string;
+  period: string;
+  place: string;
+  summary: string;
+  url: string;
+  photo: { src: string; alt: string; credit: string; source_url: string };
+};
+export type NoteFestivals = { note: string; source: string; festivals: NoteFestival[] };
+
 export type NoteProductSummary = {
   id: string;
   series: "꽃술" | "푸드페어링";

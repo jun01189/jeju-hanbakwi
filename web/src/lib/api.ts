@@ -18,6 +18,7 @@ import type {
   NoteGuideInfo,
   NoteGuideQuery,
   NoteGuideReply,
+  NoteFestivals,
   NoteHome,
   NoteProductDetail,
   NoteProductSummary,
@@ -123,6 +124,7 @@ export const postSoolFinder = (answer: Taste) =>
 
 // ── 제주 술 이야기 노트 ── 모두 lang(화면에서 고른 언어)을 붙여 보냅니다. 서버가 자료 글을 그 언어로 돌려줍니다(docs/api.md)
 export const getNoteHome = (lang: Lang = "ko") => request<NoteHome>(withLang("/note", lang));
+export const getNoteFestivals = (lang: Lang = "ko") => request<NoteFestivals>(withLang("/note/festivals", lang));
 export const getNoteProducts = (lang: Lang = "ko") => request<NoteProductSummary[]>(withLang("/note/products", lang));
 export const getNoteProduct = (id: string, lang: Lang = "ko") =>
   request<NoteProductDetail>(withLang(`/note/products/${encodeURIComponent(id)}`, lang));

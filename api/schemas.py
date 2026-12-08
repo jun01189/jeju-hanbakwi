@@ -1197,3 +1197,28 @@ class NoteGuideReply(BaseModel):
     spots: list[NoteGuideSpot] = []
     suggestions: list[str]
     notice: str
+
+
+# ---------- 제주의 축제 (홈 화면 슬라이드) ----------
+class NoteFestivalPhoto(BaseModel):
+    src: str
+    alt: str
+    credit: str  # 저작자 · 라이선스 — CC BY-SA 라 화면에 꼭 보여 줍니다
+    source_url: str
+
+
+class NoteFestival(BaseModel):
+    id: str
+    name: str
+    season: str  # 해마다 열리는 때
+    period: str  # 가장 최근(또는 다가오는) 회차의 날짜
+    place: str
+    summary: str
+    url: str  # 공식 안내 주소
+    photo: NoteFestivalPhoto
+
+
+class NoteFestivals(BaseModel):
+    note: str
+    source: str
+    festivals: list[NoteFestival]

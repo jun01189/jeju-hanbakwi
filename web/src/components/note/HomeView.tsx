@@ -1,14 +1,14 @@
 "use client";
 
 // 홈 — 기획안 6-1 "제주 술 이야기 한 편의 시 — 메인 비주얼".
-// 제주 풍경(성산일출봉) 첫 화면 → 소개 한 줄 → 알기·찾기·경험하기 → 풍경 띠(여행) → 사계절 꽃 달력 → 메뉴 목차.
+// 제주 풍경(성산일출봉) 첫 화면 → 소개 한 줄 → 알기·찾기·경험하기 → 제주의 축제 슬라이드 → 사계절 꽃 달력 → 메뉴 목차.
 // 시 구절과 꽃 이야기는 서버(GET /note)에서 받고, 받기 전에도 첫 화면이 비지 않도록 제목·사진은 바로 그립니다.
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLang, useT } from "@/hooks/useI18n";
 import { useNoteHome } from "@/hooks/useNote";
 import { BRAND, NOTE_MENU } from "@/lib/brand";
-import { BAND_PHOTO, photoSrcSet } from "@/lib/note/photos";
+import { FestivalSlider } from "./FestivalSlider";
 
 // 사진 · 어두운 띠는 화면 끝까지 펼치지 않고, 다른 구역과 같은 본문 폭 안에 둥근 모서리 상자로 둡니다.
 // (창 전체 폭 · 화면 높이 88% 로 두었더니 배경이 너무 커서 구역끼리 균형이 맞지 않았습니다)
@@ -30,26 +30,11 @@ const KIND_DOT: Record<string, string> = {
   soju: "bg-[#c2414b]",
 };
 
-function PhotoCredit({ photo, className = "" }: { photo: typeof BAND_PHOTO; className?: string }) {
-  const t = useT();
-  return (
-    <a
-      href={photo.source}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`text-[0.625rem] tracking-wide text-white/60 hover:text-white ${className}`}
-    >
-      {t.home.photoCredit(photo.credit)}
-    </a>
-  );
-}
-
 export function HomeView() {
   const { data } = useNoteHome();
   const t = useT();
   // 서버의 첫 화면 제목은 한국어라서, 다른 언어일 때는 사전의 서비스 이름을 씁니다
   const lang = useLang();
-  const band = photoSrcSet(BAND_PHOTO);
 
   return (
     <div className="space-y-14 md:space-y-20">
@@ -140,38 +125,8 @@ export function HomeView() {
       </div>
       </div>
 
-      {/* ── 풍경 띠 ── */}
-      <section className={`${PANEL} flex min-h-[340px] items-center bg-basalt md:min-h-[380px]`}>
-        <img
-          src={band.src}
-          srcSet={band.srcSet}
-          sizes="100vw"
-          alt={t.home.bandAlt}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-basalt/55" aria-hidden="true" />
-        <div className="relative w-full px-6 py-12 md:px-12">
-          <div className="max-w-xl space-y-5 text-white">
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Brewery Journey</p>
-            <h2 className="break-keep text-2xl font-bold leading-snug md:text-4xl">
-              {t.home.bandTitle1}
-              <br />
-              {t.home.bandTitle2}
-            </h2>
-            <p className="text-white/80">
-              {t.home.bandBody}
-            </p>
-            <Link
-              href="/trip"
-              className="inline-flex items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-white hover:text-gold"
-            >
-              {t.home.bandCta} <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-        <PhotoCredit photo={BAND_PHOTO} className="absolute bottom-3 right-4" />
-      </section>
+      {/* ── 제주의 축제 슬라이드(예전 '양조장으로 가는 길' 풍경 띠 자리) ── */}
+      <FestivalSlider />
 
       {/* ── 제주 술의 세 갈래(예전 꽃 달력 자리 · 같은 틀과 색) — 와인 저장고처럼 깊은 버건디 띠 위에 샴페인 골드 글자 ── */}
       <section

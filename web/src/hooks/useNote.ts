@@ -8,6 +8,7 @@ import { useLang } from "./useI18n";
 import {
   getNoteBrewery,
   getNoteBreweryTrip,
+  getNoteFestivals,
   getNoteHome,
   getNoteProduct,
   getNoteProducts,
@@ -20,6 +21,10 @@ import { getAdult, getAdultOnServer, subscribe } from "@/lib/note/storage";
 export const useNoteHome = () => {
   const lang = useLang();
   return useApi(`note:home:${lang}`, () => getNoteHome(lang));
+};
+export const useNoteFestivals = () => {
+  const lang = useLang();
+  return useApi(`note:festivals:${lang}`, () => getNoteFestivals(lang));
 };
 export const useNoteProducts = () => {
   const lang = useLang();
