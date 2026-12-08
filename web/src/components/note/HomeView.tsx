@@ -1,7 +1,7 @@
 "use client";
 
 // 홈 — 기획안 6-1 "제주 술 이야기 한 편의 시 — 메인 비주얼".
-// 제주 풍경(성산일출봉) 첫 화면 → 소개 한 줄 → 알기·찾기·경험하기 → 제주의 축제 슬라이드 → 사계절 꽃 달력 → 메뉴 목차.
+// 제주 풍경(성산일출봉) 첫 화면 → 소개 한 줄 → 알기·찾기·경험하기 → 제주 술의 세 갈래 → 제주의 축제 슬라이드 → 메뉴 목차.
 // 시 구절과 꽃 이야기는 서버(GET /note)에서 받고, 받기 전에도 첫 화면이 비지 않도록 제목·사진은 바로 그립니다.
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -124,9 +124,6 @@ export function HomeView() {
       </div>
       </div>
 
-      {/* ── 제주의 축제 슬라이드(예전 '양조장으로 가는 길' 풍경 띠 자리) ── */}
-      <FestivalSlider />
-
       {/* ── 제주 술의 세 갈래(예전 꽃 달력 자리 · 같은 틀과 색) — 와인 저장고처럼 깊은 버건디 띠 위에 샴페인 골드 글자 ── */}
       <section
         className={`${PANEL} bg-cellar bg-[radial-gradient(900px_500px_at_15%_0%,rgb(161_156_113/0.28),transparent_60%),radial-gradient(800px_500px_at_100%_100%,rgb(214_140_60/0.22),transparent_65%)] px-6 py-14 text-white md:px-12 md:py-16`}
@@ -152,6 +149,9 @@ export function HomeView() {
           </ol>
         </div>
       </section>
+
+      {/* ── 제주의 축제 슬라이드(예전 '양조장으로 가는 길' 풍경 띠 자리) ── */}
+      <FestivalSlider />
 
       {/* ── 메뉴 목차 ── */}
       <section className="space-y-6">
