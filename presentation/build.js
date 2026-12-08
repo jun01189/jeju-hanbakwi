@@ -14,6 +14,7 @@ const PT = (px) => px * 0.75;
 const A = (f) => path.join(__dirname, "assets", f);
 
 const TOTAL = 16;
+const DARK = "142F28"; // 14 · 15쪽과 같은 진한 녹색 — 5 · 7 · 9 · 11 · 13쪽 바탕
 const SERIF = "Noto Serif KR";
 const SANS = "Noto Sans KR";
 const LATIN = "Inter";
@@ -57,19 +58,21 @@ function browser(s, shots) {
 function featureSlide(n, bg, eyebrowText, title, desc, items, caption, link, shots, frame = true) {
   const s = pres.addSlide();
   s.background = { color: bg };
-  eyebrow(s, eyebrowText, 72, 72, "366456", 2);
-  text(s, title, 69, 159, 419, 146, { font: SERIF, size: 61, bold: true, color: "142F28", track: -3, lead: 73 });
-  text(s, desc, 73, 328, 393, 68, { size: 22, color: "142F28", track: -0.45, lead: 34 });
+  // 진한 녹색(142F28) 바탕 쪽은 14 · 15쪽처럼 밝은 글자 · 어두운 선으로
+  const P = bg === DARK ? { eb: "B3CFC2", ink: "F5F0E4", line: "49665D", cap: "B3CFC2" } : { eb: "366456", ink: "142F28", line: "CDD1C3", cap: "52675D" };
+  eyebrow(s, eyebrowText, 72, 72, P.eb, 2);
+  text(s, title, 69, 159, 419, 146, { font: SERIF, size: 61, bold: true, color: P.ink, track: -3, lead: 73 });
+  text(s, desc, 73, 328, 393, 68, { size: 22, color: P.ink, track: -0.45, lead: 34 });
   items.forEach((t, i) => {
     const y = 450 + i * 49;
-    line(s, 72, y, 364, "CDD1C3");
-    text(s, `0${i + 1}`, 73, y + 15, 30, 16, { font: LATIN, size: 13, bold: true, color: "366456", track: 2, lead: 16 });
-    text(s, t, 113, y + 11, 330, 25, { size: 18, color: "142F28", track: -0.4, lead: 25 });
+    line(s, 72, y, 364, P.line);
+    text(s, `0${i + 1}`, 73, y + 15, 30, 16, { font: LATIN, size: 13, bold: true, color: P.eb, track: 2, lead: 16 });
+    text(s, t, 113, y + 11, 330, 25, { size: 18, color: P.ink, track: -0.4, lead: 25 });
   });
   if (frame) browser(s, shots);
-  else shots(s);
-  text(s, caption, 481, 592, 700, 20, { size: 14, color: "52675D", track: -0.1, lead: 20, link });
-  footer(s, n, "366456", "CDD1C3", true);
+  else shots(s, P);
+  text(s, caption, 481, 592, 700, 20, { size: 14, color: P.cap, track: -0.1, lead: 20, link });
+  footer(s, n, P.eb, P.line, true);
 }
 
 // 01 표지
@@ -181,20 +184,20 @@ const shot = (f, w = 1456, h = 819) => (s) => img(s, f, 481, 166, 726, 408, w, h
 featureSlide(4, "F5F0E4", "02   /   HOME", "첫 화면", "제주의 계절 이야기로 문을 열고,\n알다 · 찾다 · 경험하다 세 길로 안내합니다.",
   ["알다 · 찾다 · 경험하다 길 안내", "탁주 · 약주 · 증류주 세 갈래", "만 19세 확인 뒤 술 정보 열기"], "실제 서비스 화면  /  첫 화면", "https://jeju-sool-note-web-three.vercel.app/", shot("cap-home.jpg"));
 
-featureSlide(5, "E8EFEB", "03   /   FESTIVALS", "제주의\n축제", "지금 열리거나 곧 열릴 축제를\n첫 화면에서 바로 안내합니다.",
+featureSlide(5, DARK, "03   /   FESTIVALS", "제주의\n축제", "지금 열리거나 곧 열릴 축제를\n첫 화면에서 바로 안내합니다.",
   ["진행 중 · 예정 축제만 자동으로", "누르면 공식 안내로 바로 연결", "축제 사진은 저작권 확인된 CC 사진"], "실제 서비스 화면  /  첫 화면 · 제주의 축제", "https://jeju-sool-note-web-three.vercel.app/", shot("cap-festivals.jpg"));
 
 featureSlide(6, "F5F0E4", "04   /   CATALOG", "제주 술\n도감", "제주에서 빚은 술 29종을\n사진으로 가볍게 둘러봅니다.",
   ["제주 전통주 29종 사진 도감", "맛 유형별로 골라 보기"], "실제 서비스 화면  /  제주 술 도감", "https://jeju-sool-note-web-three.vercel.app/products", shot("cap-products.jpg"));
 
-featureSlide(7, "E8EFEB", "05   /   STORIES", "양조장\n이야기", "고려에서 오늘까지,\n제주 증류주의 길을 읽습니다.",
+featureSlide(7, DARK, "05   /   STORIES", "양조장\n이야기", "고려에서 오늘까지,\n제주 증류주의 길을 읽습니다.",
   ["오메기 · 고소리와 증류주의 역사", "양조장 영상 · 술이 만들어지는 과정"], "실제 서비스 화면  /  양조장 이야기", "https://jeju-sool-note-web-three.vercel.app/brewery", shot("cap-brewery.jpg"));
 
 featureSlide(8, "F5F0E4", "06   /   DISCOVER", "취향으로\n찾기", "맛의 네 가지 기준과 도수로\n내 취향에 맞는 제주 술을 찾습니다.",
   ["제주 전통주 29종에서 한 가지 추천", "내 취향과 이 술의 맛 비교", "내 위치 근처 판매처 세 곳"], "실제 서비스 화면  /  취향으로 찾기", "https://jeju-sool-note-web-three.vercel.app/taste", shot("cap-taste.jpg"));
 
 // 07 결과 카드 — 화면 틀 대신 실제로 만들어진 카드(1080×1350) 한 장을 그대로
-featureSlide(9, "E8EFEB", "07   /   SHARE CARD", "결과\n카드", "추천받은 술을 카드 한 장으로\n저장하고 나눕니다.",
+featureSlide(9, DARK, "07   /   SHARE CARD", "결과\n카드", "추천받은 술을 카드 한 장으로\n저장하고 나눕니다.",
   ["인스타그램 세로 비율 카드", "이미지 저장 · 휴대폰 공유", "만 19세 · 건강한 음주 안내 표기"], "실제 서비스 화면  /  취향 결과 → 결과 카드 만들기", "https://jeju-sool-note-web-three.vercel.app/taste",
   (s) => {
     s.addShape(pres.shapes.RECTANGLE, {
@@ -207,7 +210,7 @@ featureSlide(9, "E8EFEB", "07   /   SHARE CARD", "결과\n카드", "추천받은
 featureSlide(10, "F5F0E4", "08   /   VISIT", "양조장\n여행", "어디에서 찾을지 고르면\n양조장과 근처 명소를 묶어 줍니다.",
   ["내 위치 · 동네 이름으로 추천", "양조장 근처 가볼 만한 곳"], "실제 서비스 화면  /  양조장 여행", "https://jeju-sool-note-web-three.vercel.app/trip", shot("cap-trip.jpg"));
 
-featureSlide(11, "E8EFEB", "09   /   GUIDE", "술길 안내", "어느 화면에서나 물어보면\n노트 자료로 답해 줍니다.",
+featureSlide(11, DARK, "09   /   GUIDE", "술길 안내", "어느 화면에서나 물어보면\n노트 자료로 답해 줍니다.",
   ["양조장 · 판매처 · 체험을 묻고 답하기", "내 위치 근처 장소와 길찾기"], "실제 서비스 화면  /  술길 안내 (오른쪽 아래 단추)", "https://jeju-sool-note-web-three.vercel.app/taste", shot("cap-guide.png"));
 
 // 10 관리자 · AI 도우미 — 로그인이 필요한 화면이라 캡처 대신 일의 흐름을 네 칸으로(→ ↓ ←)
@@ -235,20 +238,20 @@ featureSlide(12, "F5F0E4", "10   /   ADMIN", "관리자 ·\nAI 도우미", "AI�
   }, false);
 
 // 11 세 나라 말 · 공유 — 영어 · 중국어 첫 화면, 주소를 보냈을 때의 미리보기 사진
-featureSlide(13, "E8EFEB", "11   /   FOR EVERYONE", "세 나라 말 ·\n공유", "외국인 여행객도 같은 경험을 하고,\n주소 하나로 쉽게 나눕니다.",
+featureSlide(13, DARK, "11   /   FOR EVERYONE", "세 나라 말 ·\n공유", "외국인 여행객도 같은 경험을 하고,\n주소 하나로 쉽게 나눕니다.",
   ["한국어 · English · 中文", "주소를 보내면 미리보기 사진", "나이 확인은 탭을 닫기 전까지 기억"], "실제 서비스 화면  /  영어 · 중국어 첫 화면, 링크 미리보기 사진", "https://jeju-sool-note-web-three.vercel.app/",
-  (s) => {
+  (s, P) => {
     const framed = (f, x, y, w, h, iw, ih) => {
       s.addShape(pres.shapes.RECTANGLE, { x: I(x - 1), y: I(y - 1), w: I(w + 2), h: I(h + 2), fill: { color: "FFFFFF" }, line: { color: "CDD1C3", width: 0.75 } });
       img(s, f, x, y, w, h, iw, ih, "contain");
     };
-    eyebrow(s, "ENGLISH", 480, 100, "366456", 2);
-    eyebrow(s, "中文", 864, 100, "366456", 2);
+    eyebrow(s, "ENGLISH", 480, 100, P.eb, 2);
+    eyebrow(s, "中文", 864, 100, P.eb, 2);
     framed("cap-home-en.jpg", 480, 124, 344, 194, 1456, 819);
     framed("cap-home-zh.jpg", 864, 124, 344, 194, 1456, 819);
-    eyebrow(s, "LINK PREVIEW", 480, 352, "366456", 2);
+    eyebrow(s, "LINK PREVIEW", 480, 352, P.eb, 2);
     framed("og-image.jpg", 480, 376, 344, 181, 1200, 630);
-    text(s, "카카오톡 · SNS에 주소를 보내면\n대표 사진 · 제목 · 설명이\n함께 보입니다.", 864, 392, 344, 100, { size: 18, color: "142F28", track: -0.4, lead: 28 });
+    text(s, "카카오톡 · SNS에 주소를 보내면\n대표 사진 · 제목 · 설명이\n함께 보입니다.", 864, 392, 344, 100, { size: 18, color: P.ink, track: -0.4, lead: 28 });
   }, false);
 
 // 10 흐름과 구조 (어두운 바탕)
