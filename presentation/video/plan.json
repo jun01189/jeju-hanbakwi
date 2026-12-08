@@ -1,0 +1,78 @@
+[
+ {
+  "id": "cover",
+  "seconds": 3.84
+ },
+ {
+  "id": "home",
+  "seconds": 16.44
+ },
+ {
+  "id": "taste-form",
+  "seconds": 11.72
+ },
+ {
+  "id": "products",
+  "seconds": 9.27
+ },
+ {
+  "id": "taste-result",
+  "seconds": 4.37
+ },
+ {
+  "id": "share-card",
+  "seconds": 6.39
+ },
+ {
+  "id": "brewery",
+  "seconds": 6.38
+ },
+ {
+  "id": "sellers",
+  "seconds": 15.41
+ },
+ {
+  "id": "sellers-map",
+  "seconds": 9.92
+ },
+ {
+  "id": "trip",
+  "seconds": 5.96
+ },
+ {
+  "id": "festivals",
+  "seconds": 3.69
+ },
+ {
+  "id": "trip-result",
+  "seconds": 13.08
+ },
+ {
+  "id": "guide",
+  "seconds": 7.74
+ },
+ {
+  "id": "admin",
+  "seconds": 11.61
+ },
+ {
+  "id": "admin-why",
+  "seconds": 7.74
+ },
+ {
+  "id": "admin-trust",
+  "seconds": 7.09
+ },
+ {
+  "id": "languages",
+  "seconds": 6.02
+ },
+ {
+  "id": "adult",
+  "seconds": 10.1
+ },
+ {
+  "id": "closing",
+  "seconds": 8.38
+ }
+]

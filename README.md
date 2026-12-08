@@ -49,7 +49,7 @@
 |---|---|
 | 웹 (Vercel) | <https://jeju-sool-note-web-three.vercel.app> |
 | 서버 (Vercel, 주소 목록) | <https://jeju-sool-note-api-eight.vercel.app/docs> |
-| 소개 영상 (화면 녹화 · 자막 · 음성 해설) | [portfolio/jeju_sool_intro.mp4](portfolio/jeju_sool_intro.mp4) |
+| 소개 영상 (실제 사이트 마우스 시연 · 자막 · 음성 해설, 2분 59초) | [portfolio/제주술이야기노트_발표영상.mp4](portfolio/제주술이야기노트_발표영상.mp4) |
 | 포트폴리오 PDF (16쪽) | [portfolio/제주술이야기노트_발표.pdf](portfolio/제주술이야기노트_발표.pdf) |
 | 포트폴리오 PPT (16장) | [portfolio/제주술이야기노트_발표.pptx](portfolio/제주술이야기노트_발표.pptx) |
 | QR 코드 (웹으로 가기) | [portfolio/qr_web.png](portfolio/qr_web.png) |

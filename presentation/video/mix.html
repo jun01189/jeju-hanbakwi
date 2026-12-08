@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- 합치기(2단계): 소리 없이 녹화한 시연 영상(out/silent.mp4)을 틀면서, 장면이 시작한 시각(marks)에 맞춰
+     목소리를 얹고 자막을 그려 다시 녹화합니다. mix.mjs 가 이 페이지의 함수를 부릅니다. -->
+<meta charset="utf-8" />
+<body style="margin:0;background:#000">
+<video id="v" muted playsinline style="display:none"></video>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+const W = 1280, H = 720;
+const v = document.getElementById("v"), c = document.getElementById("c"), g = c.getContext("2d");
+const ac = new AudioContext(), dest = ac.createMediaStreamDestination();
+let segs = [], scenes = [], parts = [], blob = null;
+
+// segs: [{ src, scenes: [{ id, mark, seconds, captions, starts, wav }] }] — 녹화 조각들을 순서대로 이어 틉니다
+window.setup = async (list) => {
+  segs = list;
+  for (const g of segs) for (const s of g.scenes) s.buf = await ac.decodeAudioData(await (await fetch(s.wav)).arrayBuffer());
+  return segs.length;
+};
+window.run = () => new Promise(async (done) => {
+  await ac.resume();
+  const rec = new MediaRecorder(new MediaStream([...c.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]),
+    { mimeType: "video/mp4;codecs=avc1.42E01F,mp4a.40.2", videoBitsPerSecond: 650000, audioBitsPerSecond: 96000 });
+  rec.ondataavailable = (e) => parts.push(e.data);
+  rec.onstop = () => { blob = new Blob(parts, { type: "video/mp4" }); done(blob.size); };
+  rec.start(1000); rec.pause();
+  for (const g of segs) {
+    v.src = g.src;
+    await new Promise((r) => (v.oncanplaythrough = r));
+    scenes = g.scenes;
+    await v.play(); rec.resume();
+    const t0 = ac.currentTime - v.currentTime;
+    for (const s of scenes) { const src = ac.createBufferSource(); src.buffer = s.buf; src.connect(dest); src.start(t0 + s.mark + 0.15); }
+    await new Promise((r) => { v.onended = r; if (g.end) { const t = setInterval(() => { if (v.currentTime >= g.end) { clearInterval(t); v.pause(); r(); } }, 20); } });
+    await new Promise((r) => setTimeout(r, 150));
+    rec.pause();
+  }
+  rec.stop();
+});
+window.part = async (i, n) => { const b = new Uint8Array(await blob.slice(i * n, (i + 1) * n).arrayBuffer()); let s = ""; for (let k = 0; k < b.length; k += 32768) s += String.fromCharCode(...b.subarray(k, k + 32768)); return btoa(s); };
+
+function pill(text) {
+  g.font = "500 24px 'Noto Sans KR', 'Malgun Gothic', sans-serif";
+  const w = g.measureText(text).width + 44, h = 46, x = (W - w) / 2, y = H - 34 - h;
+  g.fillStyle = "rgba(20,47,40,0.92)"; g.beginPath(); g.roundRect(x, y, w, h, 23); g.fill();
+  g.fillStyle = "#fff"; g.textBaseline = "middle"; g.fillText(text, x + 22, y + h / 2 + 1);
+}
+setInterval(() => {
+  g.drawImage(v, 0, 0, W, H);
+  const vt = v.currentTime;
+  const s = [...scenes].reverse().find((x) => vt >= x.mark);
+  if (!s) return;
+  const t = vt - s.mark - 0.15;
+  let i = -1; s.starts.forEach((st, k) => { if (t >= st) i = k; });
+  if (i >= 0 && t < s.seconds + 0.1) pill(s.captions[i]);
+}, 1000 / 30);
+</script>
+</body>
