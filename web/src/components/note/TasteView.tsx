@@ -177,13 +177,13 @@ function AxisBars({ label, mine, drink }: { label: string; mine: number; drink: 
         {/* 점이 양 끝(0 · 5)에서 잘리지 않게 좌우 여백 안에 둡니다 */}
         <div className="relative mx-1.5 h-1.5 rounded-pill bg-line">
           <span className="absolute inset-y-0 left-0 rounded-pill bg-secondary/70" style={{ width: `${axisPercent(drink)}%` }} />
-          {/* 점과 막대 끝 사이(취향 차이)는 옅은 버건디로 채워 빈 칸처럼 보이지 않게 */}
+          {/* 점과 막대 끝 사이(취향 차이)는 옅은 샴페인 골드로 — 청록 막대 · 버건디 점과 다투지 않게 */}
           <span
-            className="absolute inset-y-0 rounded-pill bg-primary/25"
+            className="absolute inset-y-0 rounded-pill bg-gold/35"
             style={{ left: `${axisPercent(Math.min(mine, drink))}%`, width: `${Math.abs(axisPercent(mine) - axisPercent(drink))}%` }}
           />
           <span
-            className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-pill border-2 border-white bg-primary shadow-sm"
+            className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-pill border-[3px] border-primary bg-white shadow-sm"
             style={{ left: `${axisPercent(mine)}%` }}
           />
         </div>
@@ -291,7 +291,7 @@ function TasteResult({
 
                 <div>
                   <p className="mb-1 flex items-center gap-3 text-[0.6875rem] text-muted">
-                    <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-pill bg-primary" aria-hidden="true" />{t.taste.mine}</span>
+                    <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-pill border-2 border-primary bg-white" aria-hidden="true" />{t.taste.mine}</span>
                     <span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-pill bg-secondary/70" aria-hidden="true" />{t.taste.thisDrink}</span>
                   </p>
                   <dl className="divide-y divide-line border-y border-line">
