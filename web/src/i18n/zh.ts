@@ -177,7 +177,7 @@ export const zh: Dict = {
     factIngredients: "原料",
     factVolumeAbv: "容量 · 酒精度",
     needCheck: "待确认",
-    axesNote: "条形：我选的值 · 这款酒所属分类的口味结构 (0~5)",
+    axesNote: "圆点：我选的值 · 条形：这款酒所属分类的口味结构 (0~5)",
     mine: "我的选择",
     thisDrink: "这款酒",
     alsoFit: "这些酒也很合适",

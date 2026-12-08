@@ -166,24 +166,22 @@ function MoreInfo({ children, className = "" }: { children: React.ReactNode; cla
   );
 }
 
-/** 맛 구조 한 줄: 내 선택 · 이 술(분류) 두 막대를 나란히 — 숫자 "2 / 1" 보다 한눈에 비교됩니다 */
+/** 맛 구조 한 줄: 막대 하나에 '이 술'(청록 막대)과 '내 선택'(버건디 점)을 함께 — 두 줄로 나란히 두면 복잡해 보여 한 줄로 합쳤습니다 */
 function AxisBars({ label, mine, drink }: { label: string; mine: number; drink: number }) {
   const t = useT();
+  const desc = `${t.taste.mine} ${mine} · ${t.taste.thisDrink} ${drink} (0~5)`;
   return (
-    <div className="grid grid-cols-[6.5rem_1fr] items-center gap-3 py-2 xl:py-1.5">
+    <div className="grid grid-cols-[6.5rem_1fr] items-center gap-3 py-2.5 xl:py-2">
       <dt className="text-xs text-muted">{label}</dt>
-      <dd className="space-y-1" aria-label={`${label}: ${t.taste.mine} ${mine}, ${t.taste.thisDrink} ${drink} (0~5)`}>
-        {[
-          { v: mine, tone: "bg-primary" },
-          { v: drink, tone: "bg-secondary" },
-        ].map((bar, i) => (
-          <div key={i} className="flex items-center gap-2">
-            <span className="h-1.5 flex-1 overflow-hidden rounded-pill bg-line">
-              <span className={`block h-full rounded-pill ${bar.tone}`} style={{ width: `${axisPercent(bar.v)}%` }} />
-            </span>
-            <span className="w-3 text-right font-serif text-xs text-muted">{bar.v}</span>
-          </div>
-        ))}
+      <dd aria-label={`${label}: ${desc}`} title={desc}>
+        {/* 점이 양 끝(0 · 5)에서 잘리지 않게 좌우 여백 안에 둡니다 */}
+        <div className="relative mx-1.5 h-1.5 rounded-pill bg-line">
+          <span className="absolute inset-y-0 left-0 rounded-pill bg-secondary/70" style={{ width: `${axisPercent(drink)}%` }} />
+          <span
+            className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-pill border-2 border-white bg-primary shadow-sm"
+            style={{ left: `${axisPercent(mine)}%` }}
+          />
+        </div>
       </dd>
     </div>
   );
@@ -288,8 +286,8 @@ function TasteResult({
 
                 <div>
                   <p className="mb-1 flex items-center gap-3 text-[0.6875rem] text-muted">
-                    <span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-pill bg-primary" aria-hidden="true" />{t.taste.mine}</span>
-                    <span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-pill bg-secondary" aria-hidden="true" />{t.taste.thisDrink}</span>
+                    <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-pill bg-primary" aria-hidden="true" />{t.taste.mine}</span>
+                    <span className="inline-flex items-center gap-1"><span className="h-1.5 w-4 rounded-pill bg-secondary/70" aria-hidden="true" />{t.taste.thisDrink}</span>
                   </p>
                   <dl className="divide-y divide-line border-y border-line">
                     {info.axes.map((axis) => (

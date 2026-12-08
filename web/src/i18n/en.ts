@@ -177,7 +177,7 @@ export const en: Dict = {
     factIngredients: "Ingredients",
     factVolumeAbv: "Volume · ABV",
     needCheck: "To be confirmed",
-    axesNote: "Bars: your pick · taste profile of this drink's category (0-5)",
+    axesNote: "Dot: your pick · Bar: taste profile of this drink's category (0-5)",
     mine: "You",
     thisDrink: "This drink",
     alsoFit: "Also a good match",

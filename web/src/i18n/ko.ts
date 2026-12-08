@@ -191,7 +191,7 @@ export const ko = {
     factIngredients: "원재료",
     factVolumeAbv: "용량 · 도수",
     needCheck: "확인 필요",
-    axesNote: "막대: 내가 고른 값 · 이 술이 속한 분류의 맛 구조 (0~5)",
+    axesNote: "점: 내가 고른 값 · 막대: 이 술이 속한 분류의 맛 구조 (0~5)",
     mine: "내 선택",
     thisDrink: "이 술",
     alsoFit: "이런 술도 맞아요",
