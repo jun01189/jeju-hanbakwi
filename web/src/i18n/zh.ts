@@ -124,7 +124,6 @@ export const zh: Dict = {
     all: "全部",
     dexEmpty: "这个分类下暂时还没有酒。",
     abvUnknown: "酒精度未确认",
-    moreAtTheSool: "在 Thesool.com 查看详情",
     listEmpty: "暂无登记的产品。",
     series: { 꽃술: "花酒", 푸드페어링: "餐酒搭配" },
     count: (n: number) => `${n}款`,

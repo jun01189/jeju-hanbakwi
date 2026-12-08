@@ -135,7 +135,6 @@ export const ko = {
     all: "전체",
     dexEmpty: "이 분류에는 아직 술이 없어요.",
     abvUnknown: "도수 미확인",
-    moreAtTheSool: "더술닷컴에서 자세히",
     // 제품 목록 · 카드 (series 키는 서버가 주는 값 그대로)
     listEmpty: "등록된 제품이 없어요.",
     series: { 꽃술: "꽃술", 푸드페어링: "푸드페어링" },

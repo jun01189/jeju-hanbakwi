@@ -124,7 +124,6 @@ export const en: Dict = {
     all: "All",
     dexEmpty: "There is no liquor in this category yet.",
     abvUnknown: "ABV unconfirmed",
-    moreAtTheSool: "More at Thesool.com",
     listEmpty: "No products registered.",
     series: { 꽃술: "Flower liquor", 푸드페어링: "Food pairing" },
     count: (n: number) => `${n} kinds`,

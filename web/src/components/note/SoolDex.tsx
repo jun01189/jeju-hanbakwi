@@ -68,16 +68,6 @@ export function SoolDex() {
                       <p className="truncate text-xs text-primary" title={d.categoryName}>
                         {d.categoryName}
                       </p>
-                      {d.photo && (
-                        <a
-                          href={d.photo.product_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-block pt-1 text-[0.6875rem] text-muted underline-offset-2 hover:text-primary hover:underline"
-                        >
-                          {t.products.moreAtTheSool}
-                        </a>
-                      )}
                     </div>
                   </li>
                 ))}
