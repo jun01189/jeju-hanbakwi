@@ -9,7 +9,6 @@ import { useLang, useT } from "@/hooks/useI18n";
 import { useNoteHome } from "@/hooks/useNote";
 import { pageWidthClass } from "@/lib/note/pure";
 import { setAdult } from "@/lib/note/storage";
-import { BAND_PHOTO } from "@/lib/note/photos";
 
 export function SiteFooter() {
   const { data } = useNoteHome();
@@ -32,12 +31,6 @@ export function SiteFooter() {
           <p>{notice.adult}</p>
           <p>{notice.source}</p>
           <p>{notice.brand_use}</p>
-          <p>
-            {t.footer.photo}:{" "}
-            <a href={BAND_PHOTO.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-              {BAND_PHOTO.credit}
-            </a>
-          </p>
           <div className="flex flex-wrap items-center gap-3 pt-3">
             <ServerStatusBadge />
             <Link href="/sool" className="underline hover:text-white">

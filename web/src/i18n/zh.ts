@@ -5,7 +5,7 @@ export const zh: Dict = {
   brand: {
     name: "济州酒故事笔记",
     tagline: "用济州故事读懂传统酒",
-    description: "通过济州的花、神话与大海，认识、寻找并体验韩国传统酒的学习网站。",
+    description: "通过济州的花、神话与大海，介绍济州传统酒、酒厂与节庆的笔记。",
   },
   lang: { label: "语言" },
   nav: {
@@ -82,7 +82,6 @@ export const zh: Dict = {
     introTitle1: "一瓶酒里装着济州的四季,",
     introTitle2: "把它当作一首诗来读。",
     introBody: "我们讲的不是如何多喝,而是如何了解、挑选和体验。透过济州的花、神话、大海与人的故事,认识传统酒。",
-    madeBy: "制作者",
     flowsTitle: "了解 · 寻找 · 体验",
     flows: [
       { title: "了解", body: "从口味、济州故事和酒厂历史入手,认识原本觉得陌生的传统酒。" },
@@ -111,7 +110,7 @@ export const zh: Dict = {
     tocTitle: "笔记目录",
     menuNotes: [
       "按口味结构与酒精度挑选我的济州酒 · 附近的销售点",
-      "3款花酒与4款餐酒搭配的品鉴笔记",
+      "通过照片与风味，轻松浏览济州酿造的酒",
       "耽罗与阿拉克,高丽传承下来的蒸馏酒之路",
       "寻找离我所在位置便于前往的酒厂",
     ],
@@ -194,9 +193,6 @@ export const zh: Dict = {
     swipeLabel: "口味分类",
     applyProfile: "套用此口味结构",
     noProfile: "口味信息确认中 · 不参与推荐",
-    browseTitle: "浏览耽罗阿拉吉产品",
-    all: "全部",
-    noProducts: "没有带此标签的产品。",
     // 雷达图
     axes: { sweet: "甜度", sour: "酸度", aroma: "香气强度", body: "酒体", finish: "余韵" },
     chartAria: "口味概况图表",

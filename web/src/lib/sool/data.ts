@@ -14,9 +14,6 @@ export const SOOL_MENU = [
   { href: "/sool", label: "홈" },
   { href: "/sool/about", label: "전통주란" },
   { href: "/sool/festivals", label: "축제·행사" },
-  { href: "/sool/shops", label: "판매처" },
-  { href: "/sool/breweries", label: "양조장 지도" },
-  { href: "/sool/finder", label: "나만의 술 찾기" },
 ] as const;
 
 export const EVENT_STATUS_LABEL: Record<SoolEventStatus, string> = {

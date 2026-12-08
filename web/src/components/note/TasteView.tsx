@@ -6,20 +6,17 @@
 import { useRef, useState } from "react";
 import { ArrowRight, RotateCcw, Sparkles } from "lucide-react";
 import { Loadable } from "@/components/sool/Loadable";
-import { chip } from "@/components/ui";
 import { useApi } from "@/hooks/useApi";
 import { useLang, useT } from "@/hooks/useI18n";
 import type { Dict } from "@/i18n";
-import { useNoteProducts, useNoteTaste } from "@/hooks/useNote";
+import { useNoteTaste } from "@/hooks/useNote";
 import { postNoteTaste } from "@/lib/api";
-import { filterProducts, type ProductFilter } from "@/lib/note/pure";
 import type {
   NoteAxisKey,
   NoteDrink,
   NoteTasteAnswer,
   NoteTasteInfo,
 } from "@/lib/types";
-import { ProductCard } from "./ProductCard";
 import { SellerFinder } from "./SellerFinder";
 import { SwipeRow } from "./SwipeRow";
 
@@ -293,10 +290,8 @@ function TasteResult({
 export function TasteView() {
   const t = useT();
   const info = useNoteTaste();
-  const products = useNoteProducts();
   const [answer, setAnswer] = useState<NoteTasteAnswer>(START);
   const [checked, setChecked] = useState<NoteTasteAnswer | null>(null); // [확인]을 누른 순간의 값
-  const [filter, setFilter] = useState<ProductFilter>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const set = (key: keyof NoteTasteAnswer, value: number | string) =>
@@ -519,52 +514,6 @@ export function TasteView() {
               </p>
             </section>
 
-            {/* ── 탐라아라길 제품 둘러보기 ── */}
-            <section className="space-y-4">
-              <h2 className="text-2xl font-bold">{t.taste.browseTitle}</h2>
-              <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
-                <button
-                  type="button"
-                  onClick={() => setFilter(null)}
-                  className={chip(filter === null)}
-                >
-                  {t.taste.all}
-                </button>
-                {data.filters.flatMap((group) =>
-                  group.values.map((value) => {
-                    const active =
-                      filter?.axis === group.axis && filter.value === value;
-                    return (
-                      <button
-                        key={`${group.axis}-${value}`}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setFilter({ axis: group.axis, value })}
-                        className={chip(active)}
-                      >
-                        {value}
-                      </button>
-                    );
-                  }),
-                )}
-              </div>
-              <Loadable {...products}>
-                {(list) => {
-                  const shown = filterProducts(list, filter);
-                  return shown.length === 0 ? (
-                    <p className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
-                      {t.taste.noProducts}
-                    </p>
-                  ) : (
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                      {shown.map((p) => (
-                        <ProductCard key={p.id} product={p} />
-                      ))}
-                    </div>
-                  );
-                }}
-              </Loadable>
-            </section>
           </>
         )}
       </Loadable>

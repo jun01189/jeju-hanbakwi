@@ -4,7 +4,7 @@ import { SoolSubNav } from "@/components/sool/SoolSubNav";
 
 export const metadata: Metadata = {
   title: { default: "제주 전통주", template: "%s | 제주 전통주" },
-  description: "제주 전통주의 정의와 이야기, 축제, 판매처, 양조장 지도, 나만의 술 찾기",
+  description: "제주 전통주의 정의와 이야기, 축제 · 행사",
 };
 
 export default function SoolLayout({ children }: { children: React.ReactNode }) {

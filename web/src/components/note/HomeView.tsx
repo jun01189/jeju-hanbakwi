@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLang, useT } from "@/hooks/useI18n";
 import { useNoteHome } from "@/hooks/useNote";
-import { BRAND, NOTE_MENU } from "@/lib/brand";
+import { NOTE_MENU } from "@/lib/brand";
 import { FestivalSlider } from "./FestivalSlider";
 
 // 사진 · 어두운 띠는 화면 끝까지 펼치지 않고, 다른 구역과 같은 본문 폭 안에 둥근 모서리 상자로 둡니다.
@@ -93,7 +93,6 @@ export function HomeView() {
         <p className="text-muted 3xl:text-sm 3xl:leading-relaxed">
           {t.home.introBody}
         </p>
-        <p className="text-xs text-muted">{t.home.madeBy} · {BRAND.author}</p>
       </section>
 
       {/* ── 알기 · 찾기 · 경험하기 ── */}

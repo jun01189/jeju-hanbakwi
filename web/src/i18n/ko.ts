@@ -87,7 +87,6 @@ export const ko = {
     introTitle1: "술 한 병에 담긴 제주의 계절,",
     introTitle2: "그 이야기를 한 편의 시로 읽습니다.",
     introBody: "많이 마시는 법이 아니라, 이해하고 고르고 경험하는 법을 이야기합니다. 제주의 꽃과 신화, 바다와 사람의 이야기로 전통주를 만나 보세요.",
-    madeBy: "만든 사람",
     // 알기 · 찾기 · 경험하기 (순서는 HomeView 의 FLOWS 와 같음)
     flowsTitle: "알기 · 찾기 · 경험하기",
     flows: [
@@ -120,7 +119,7 @@ export const ko = {
     tocTitle: "노트의 차례",
     menuNotes: [
       "맛 구조와 도수로 고르는 나의 제주 술 · 내 위치 근처 판매처",
-      "꽃술 3종과 푸드페어링 4종의 테이스팅 노트",
+      "제주에서 빚은 술을 사진과 맛 결로 가볍게 둘러보기",
       "탐라와 아락, 고려에서 이어진 증류주의 길",
       "내 위치에서 가기 좋은 양조장 찾기",
     ],
@@ -208,9 +207,6 @@ export const ko = {
     swipeLabel: "취향 분류",
     applyProfile: "이 맛 구조로 맞추기",
     noProfile: "맛 정보 확인 중 · 추천 제외",
-    browseTitle: "탐라아라길 제품 둘러보기",
-    all: "전체",
-    noProducts: "이 태그의 제품이 없어요.",
     // 레이더 차트
     axes: { sweet: "단맛", sour: "산미", aroma: "향 강도", body: "바디감", finish: "여운" },
     chartAria: "맛 프로필 차트",

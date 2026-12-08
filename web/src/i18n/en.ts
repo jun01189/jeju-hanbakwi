@@ -5,7 +5,7 @@ export const en: Dict = {
   brand: {
     name: "Jeju Sool Story Note",
     tagline: "Traditional Korean liquor through Jeju stories",
-    description: "A learning website to know, find and experience traditional Korean liquor through Jeju's flowers, myths and sea.",
+    description: "A note that introduces Jeju's traditional liquor, breweries and festivals through the island's flowers, myths and sea.",
   },
   lang: { label: "Language" },
   nav: {
@@ -82,7 +82,6 @@ export const en: Dict = {
     introTitle1: "The seasons of Jeju held in a single bottle,",
     introTitle2: "read as one poem.",
     introBody: "This is not about drinking more. It is about understanding, choosing and experiencing traditional liquor through Jeju's flowers, myths, sea and people.",
-    madeBy: "Made by",
     flowsTitle: "Learn · Find · Experience",
     flows: [
       { title: "Learn", body: "Get to know traditional liquor, once hard to approach, through its flavors, Jeju stories and brewery history." },
@@ -111,7 +110,7 @@ export const en: Dict = {
     tocTitle: "Contents",
     menuNotes: [
       "Pick your Jeju sool by flavor and ABV, plus shops near you",
-      "Tasting notes for 3 flower liquors and 4 food pairings",
+      "Browse liquors made in Jeju by photo and flavor",
       "Tamna and arak: the road of distilled liquor from Goryeo",
       "Find a brewery that is easy to reach from where you are",
     ],
@@ -194,9 +193,6 @@ export const en: Dict = {
     swipeLabel: "Taste categories",
     applyProfile: "Use this taste profile",
     noProfile: "Taste data pending · not recommended",
-    browseTitle: "Browse Tamna Aragil products",
-    all: "All",
-    noProducts: "No products with this tag.",
     // Radar chart
     axes: { sweet: "Sweetness", sour: "Acidity", aroma: "Aroma", body: "Body", finish: "Finish" },
     chartAria: "Taste profile chart",
