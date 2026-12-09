@@ -34,6 +34,8 @@ for (const g of segs) {
   const lastMark = Math.max(...g.scenes.map((s) => s.mark));
   g.end = all.find((m) => m > lastMark) ?? null;
 }
+// 중간에 끼운 조각(다시 찍은 한 장면)은 목소리가 끝나고 1초 뒤에 끊어 전체가 3분을 넘지 않게 합니다
+for (const g of segs.slice(0, -1)) if (g.end === null) { const s = g.scenes[g.scenes.length - 1]; g.end = s.mark + 0.15 + s.seconds + 1.0; }
 console.log("조각:", segs.map((g) => path.basename(g.f) + "(" + g.scenes.length + ")").join(" → "));
 
 const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${process.env.TEMP}/jeju-mix-chrome`,

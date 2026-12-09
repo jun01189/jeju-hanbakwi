@@ -28,6 +28,8 @@ window.run = () => new Promise(async (done) => {
     v.src = g.src;
     await new Promise((r) => (v.oncanplaythrough = r));
     scenes = g.scenes;
+    // 다시 찍은 장면 뒤를 이어 갈 때는 조각의 처음이 아니라 첫 장면 시각부터 틉니다
+    if (scenes[0].mark > 0) { v.currentTime = scenes[0].mark; await new Promise((r) => (v.onseeked = r)); }
     await v.play(); rec.resume();
     const t0 = ac.currentTime - v.currentTime;
     for (const s of scenes) { const src = ac.createBufferSource(); src.buffer = s.buf; src.connect(dest); src.start(t0 + s.mark + 0.15); }

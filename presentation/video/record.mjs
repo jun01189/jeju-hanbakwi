@@ -32,7 +32,8 @@ if (!targets) {
   for (let i = 0; i < 40 && !targets; i++) { await sleep(500); try { targets = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); } catch {} }
 }
 targets = targets.filter((t) => t.type === "page" && !t.url.startsWith("chrome"));
-if (targets.length < 2) { await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: "PUT" }); targets = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).filter((t) => t.type === "page" && !t.url.startsWith("chrome")); }
+// 열어 둔 창의 탭을 닫았으면 모자란 만큼 새 탭을 엽니다
+while (targets.length < 2) { await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: "PUT" }); targets = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).filter((t) => t.type === "page" && !t.url.startsWith("chrome")); }
 const demoT = targets.find((t) => t.url.startsWith(SITE)) || targets.find((t) => !t.url.includes("studio.html"));
 const studioT = targets.find((t) => t !== demoT);
 
@@ -126,8 +127,11 @@ try {
     "taste-result": { prep: async () => { await go("/taste", 6000); await demo.ev(`${TASTE_BTN}.scrollIntoView({block:'center'}), 1`); },
       act: async () => { await click(TASTE_BTN); await until($("button", "결과 카드 만들기")); await sleep(300); await scroll(250, 900); } },
     "share-card": { act: async () => { await click($("button", "결과 카드 만들기")); await until(`document.querySelector('[role=dialog] img')`); await hover(`document.querySelector('[role=dialog] img')`); } },
-    brewery: { prep: async () => { await go("/brewery", 6000); },
-      act: async () => { await scroll(380, 1800); await move(520, 420, 900); await sleep(500); await scroll(320, 1600); } },
+    // 위쪽 동영상이 다 불러와져 선명하게 재생된 뒤에 녹화를 시작하고, 3초쯤 보여 준 다음 만드는 과정으로 내려갑니다
+    brewery: { prep: async () => { await go("/brewery", 3000);
+        for (let i = 0; i < 40 && !(await demo.ev(`(() => { const v = document.querySelector('video'); return !!v && v.readyState >= 3 && v.currentTime > 2 })()`)); i++) await sleep(500);
+        await move(260, 560, 10); await sleep(400); },
+      act: async () => { await move(330, 470, 2600); await sleep(300); await scroll(380, 1500); await move(520, 420, 700); } },
     sellers: { prep: async () => { await go("/taste", 6000); await demo.ev(`${TASTE_BTN}.click(), 1`); await sleep(5000);
         await demo.ev(`(() => { const p = ${$("p", "Where to Buy")}; window.scrollTo(0, p.getBoundingClientRect().top + scrollY - 100); return 1 })()`); await sleep(1200); },
       act: async () => { await click(`${$("p", "Where to Buy")}.closest('section').querySelector('button')`); await until(`document.querySelectorAll('[aria-label] li, section ol li').length > 2`); await sleep(400); await scroll(330, 1400); } },
